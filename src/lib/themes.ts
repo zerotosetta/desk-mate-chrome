@@ -86,7 +86,7 @@ export function contrastRatio(first: string, second: string): number { const a =
 export function themeStyle(design: ThemeDesign): CSSProperties {
   return {
     '--calendar-saturday-ink': design.calendarSaturdayColor, '--calendar-sunday-ink': design.calendarSundayColor,
-    '--calendar-glass-tint': luminance(design.calendarTextColor) > 0.5 ? '#10202e99' : '#ffffffe0', '--calendar-glass-solid': luminance(design.calendarTextColor) > 0.5 ? '#1c2d3b' : '#f5f7f9',
+    '--calendar-glass-tint': luminance(design.calendarTextColor) > 0.5 ? '#10202e24' : '#ffffff38', '--calendar-glass-solid': luminance(design.calendarTextColor) > 0.5 ? '#1c2d3b' : '#f5f7f9',
     '--theme-bg': design.backgroundColor, '--surface': design.surfaceColor, '--surface-soft': mixColor(design.accentColor, design.surfaceColor, 0.08),
     '--ink': design.textColor, '--muted': mixColor(design.textColor, design.surfaceColor, 0.74), '--subtle': mixColor(design.textColor, design.surfaceColor, 0.6),
     '--border': mixColor(design.textColor, design.surfaceColor, 0.18), '--accent': design.accentColor, '--accent-light': mixColor(design.accentColor, design.surfaceColor, 0.15),

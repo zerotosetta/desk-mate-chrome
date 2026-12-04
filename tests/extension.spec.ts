@@ -89,8 +89,25 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     await page.getByRole('button', { name: '완료', exact: true }).click()
     await expect(second.locator('.app')).toHaveAttribute('data-theme-id', 'preset:wooriwibee')
     await expect(second.locator('.hero-calendar')).toHaveCSS('color', 'rgb(245, 244, 238)')
-    await expect(second.locator('.hero-calendar')).toHaveCSS('backdrop-filter', /blur\(18px\)/)
+    await expect(second.locator('.hero-calendar')).toHaveCSS('backdrop-filter', /url\("#calendar-glass-refraction"\)/)
     await expect(second.locator('.calendar-date').first()).toHaveCSS('text-shadow', 'none')
+    await second.locator('.hero-art').evaluate(image => (image as HTMLImageElement).decode())
+    // SVG backdrop filters can parse successfully without painting. Check both optical effects in the installed extension.
+    const glass = second.locator('.hero-calendar')
+    const renderedGlass = await glass.screenshot()
+    for (const [primitive, attribute, restored] of [['feDisplacementMap', 'scale', '16'], ['feGaussianBlur', 'stdDeviation', '12']]) {
+      const effect = second.locator(`#calendar-glass-refraction ${primitive}`)
+      try {
+        await effect.evaluate((element, attribute) => element.setAttribute(attribute, '0'), attribute)
+        expect(renderedGlass.equals(await glass.screenshot()), `${primitive} must change backdrop pixels`).toBe(false)
+      } finally { await effect.evaluate((element, values) => element.setAttribute(values.attribute, values.restored), { attribute, restored }) }
+    }
+    const media = await context.newCDPSession(second)
+    await media.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] })
+    await expect(glass).toHaveCSS('backdrop-filter', 'none')
+    await expect(glass).toHaveCSS('background-color', 'rgb(28, 45, 59)')
+    await media.send('Emulation.setEmulatedMedia', { features: [] })
+    await media.detach()
     await context.setOffline(true)
     await second.reload()
     await expect(second.getByRole('heading', { level: 1 })).toHaveText(dailyText!)

@@ -1,7 +1,26 @@
 .hero .hero-content { padding-right: 284px; }
 .hero .daily-wisdom { max-width: 760px; }
 .hero-calendar { position: absolute; top: 18px; right: 20px; width: 252px; padding: 12px; color: var(--calendar-ink, #f5f4ee); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-weight: 600; }
-.hero-calendar, .theme-preview-calendar { border: 1px solid #ffffff45; border-radius: 22px; background: linear-gradient(135deg, #ffffff1c, #ffffff00 42%), var(--calendar-glass-tint, #10202e99); backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 1px 0 #ffffff52, inset 0 -1px 0 #ffffff12, 0 8px 24px #06121f14; text-shadow: none; }
+.calendar-glass-filter { position: absolute; pointer-events: none; }
+.hero-calendar, .theme-preview-calendar {
+  border: 1px solid #ffffff26;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff12, #ffffff00 42%, #ffffff06), var(--calendar-glass-tint, #10202e24);
+  backdrop-filter: url("#calendar-glass-refraction") saturate(1.15);
+  box-shadow: inset 0 1px 0 #ffffff45, inset 0 -1px 0 #ffffff1a, 0 4px 16px #06121f0d;
+  text-shadow: none;
+}
+.hero-calendar::after, .theme-preview-calendar::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ffffffa8, #ffffff14 24%, #ffffff08 55%, #ffffff70 80%, #ffffff20);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
 .hero-calendar button, .hero-calendar h2, .calendar-weekdays > span, .theme-preview-calendar span { font-family: inherit; text-shadow: none; }
 .theme-preview-calendar { border-radius: 12px; }
 .calendar-month-heading { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 6px; }
@@ -73,4 +92,5 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   .hero-calendar, .theme-preview-calendar { background: var(--calendar-glass-solid, #1c2d3b); backdrop-filter: none; }
+  .hero-calendar::after, .theme-preview-calendar::after { display: none; }
 }
