@@ -9,7 +9,7 @@ import { CalendarGlassFilter } from './CalendarGlassFilter'
 
 function ThemePreview({ design, assets }: { design: ThemeDesign; assets: Record<string, ThemeAsset> }) {
   return <div className="theme-preview" style={themeStyle(design)} aria-label="테마 미리보기">
-    <CalendarGlassFilter id="calendar-glass-preview" blur={design.calendarBlur} refraction={14} />
+    <CalendarGlassFilter id="calendar-glass-preview" blur={design.calendarBlur} />
     <div className="theme-preview-pattern" style={themeBackdropStyle(design, assets)} />
     <div className="theme-preview-top"><span>teum.</span><span>나만의 작은 세계</span></div>
     <div className="theme-preview-hero" style={{ backgroundImage: `linear-gradient(90deg, #000000${Math.round(design.heroShade / 100 * 255).toString(16).padStart(2, '0')}, transparent), url("${themeImage(design.mainImage, assets) || 'art/grove.svg'}")` }}><strong>08:24</strong><span>나의 속도로 머무는 시간.</span><div className="theme-preview-calendar" role="img" aria-label="달력 글자색 미리보기"><div>{['일', '월', '화', '수', '목', '금', '토'].map((day, index) => <span key={day} className={index === 0 ? 'calendar-sunday' : index === 6 ? 'calendar-saturday' : undefined}>{day}</span>)}</div><div>{Array.from({ length: 28 }, (_, index) => <span key={index} className={index % 7 === 0 ? 'calendar-sunday' : index % 7 === 6 ? 'calendar-saturday' : undefined}>{index + 1}</span>)}</div></div></div>
