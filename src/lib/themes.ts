@@ -17,16 +17,16 @@ export const THEME_FONTS: { id: ThemeFont; name: string; family: string }[] = [
 ]
 export const THEME_PATTERNS: { id: ThemePattern; name: string }[] = [{ id: 'stars', name: '별자리' }, { id: 'leaves', name: '엘프의 잎사귀' }, { id: 'runes', name: '마법진' }, { id: 'scales', name: '용의 비늘' }, { id: 'honeycomb', name: '벌집' }]
 export const BASE_DESIGN: ThemeDesign = {
-  calendarSaturdayColor: '#9bd5ff', calendarSundayColor: '#ffabb3',
+  calendarSaturdayColor: '#c5d9ed', calendarSundayColor: '#e9bdc3',
   backgroundMode: 'pattern', backgroundColor: '#0c211d', backgroundPattern: 'leaves', backgroundImage: null, backgroundOpacity: 12,
-  mainImage: 'themes/moonwood.png', heroShade: 32, heroTextColor: '#f4f3dc', calendarTextColor: '#fff0b3', surfaceColor: '#17312b', textColor: '#e4eddd', accentColor: '#b6d796', bodyFont: 'batang', headingFont: 'cinzel',
+  mainImage: 'themes/moonwood.png', heroShade: 32, heroTextColor: '#f4f3dc', calendarTextColor: '#f5f4ee', surfaceColor: '#17312b', textColor: '#e4eddd', accentColor: '#b6d796', bodyFont: 'batang', headingFont: 'cinzel',
 }
 export const THEME_PRESETS: ThemeSet[] = [
-  { id: 'preset:quietgrove', name: '고요한 숲의 아침', description: '크림색 햇살과 세이지빛 풍경, 자연의 편안한 여백.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#f5f4ec', backgroundPattern: 'leaves', backgroundOpacity: 5, mainImage: 'art/grove.svg', heroShade: 0, heroTextColor: '#394b35', calendarTextColor: '#172b16', calendarSaturdayColor: '#1452a3', calendarSundayColor: '#aa1d34', surfaceColor: '#fdfef9', textColor: '#354132', accentColor: '#536b49', bodyFont: 'dodum', headingFont: 'batang' } },
+  { id: 'preset:quietgrove', name: '고요한 숲의 아침', description: '크림색 햇살과 세이지빛 풍경, 자연의 편안한 여백.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#f5f4ec', backgroundPattern: 'leaves', backgroundOpacity: 5, mainImage: 'art/grove.svg', heroShade: 0, heroTextColor: '#394b35', calendarTextColor: '#f5f4ee', calendarSaturdayColor: '#c5d9ed', calendarSundayColor: '#e9bdc3', surfaceColor: '#fdfef9', textColor: '#354132', accentColor: '#536b49', bodyFont: 'dodum', headingFont: 'batang' } },
   { id: 'preset:moonwood', name: '달빛 엘프의 숲', description: '은빛 달과 깊은 초록, 잎사귀 사이의 작은 휴식.', updatedAt: 0, design: { ...BASE_DESIGN } },
-  { id: 'preset:stararchive', name: '별의 마법서고', description: '별을 읽는 서재, 남보라색 밤과 오래된 황동빛.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#13182c', backgroundPattern: 'runes', mainImage: 'themes/stararchive.png', heroTextColor: '#fff2d6', calendarTextColor: '#bfe6ff', surfaceColor: '#202740', textColor: '#e6e8f7', accentColor: '#dfc086', bodyFont: 'dodum', headingFont: 'cinzel', backgroundOpacity: 10 } },
-  { id: 'preset:dragonkeep', name: '황금빛 용의 성', description: '새벽의 성채, 따뜻한 양피지와 금빛 비늘의 기록.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#f0e6d0', backgroundPattern: 'scales', mainImage: 'themes/dragonkeep.png', heroTextColor: '#fff6e3', calendarTextColor: '#fff4d2', surfaceColor: '#fff7e8', textColor: '#4a3828', accentColor: '#865027', bodyFont: 'batang', headingFont: 'batang', backgroundOpacity: 9, heroShade: 44 } },
-  { id: 'preset:wooriwibee', name: '위비와 푸른 아침', description: '우리은행 블루와 위비, 맑은 하늘 아래 기분 좋은 시작.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#eff8fd', backgroundPattern: 'honeycomb', backgroundOpacity: 6, mainImage: 'themes/woori-wibee.png', heroShade: 0, heroTextColor: '#005187', calendarTextColor: '#10263b', calendarSaturdayColor: '#064eb4', calendarSundayColor: '#b11934', surfaceColor: '#ffffff', textColor: '#163e59', accentColor: '#0067ac', bodyFont: 'dodum', headingFont: 'dodum' } },
+  { id: 'preset:stararchive', name: '별의 마법서고', description: '별을 읽는 서재, 남보라색 밤과 오래된 황동빛.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#13182c', backgroundPattern: 'runes', mainImage: 'themes/stararchive.png', heroTextColor: '#fff2d6', calendarTextColor: '#f5f4ee', surfaceColor: '#202740', textColor: '#e6e8f7', accentColor: '#dfc086', bodyFont: 'dodum', headingFont: 'cinzel', backgroundOpacity: 10 } },
+  { id: 'preset:dragonkeep', name: '황금빛 용의 성', description: '새벽의 성채, 따뜻한 양피지와 금빛 비늘의 기록.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#f0e6d0', backgroundPattern: 'scales', mainImage: 'themes/dragonkeep.png', heroTextColor: '#fff6e3', calendarTextColor: '#f5f4ee', surfaceColor: '#fff7e8', textColor: '#4a3828', accentColor: '#865027', bodyFont: 'batang', headingFont: 'batang', backgroundOpacity: 9, heroShade: 44 } },
+  { id: 'preset:wooriwibee', name: '위비와 푸른 아침', description: '우리은행 블루와 위비, 맑은 하늘 아래 기분 좋은 시작.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#eff8fd', backgroundPattern: 'honeycomb', backgroundOpacity: 6, mainImage: 'themes/woori-wibee.png', heroShade: 0, heroTextColor: '#005187', calendarTextColor: '#f5f4ee', calendarSaturdayColor: '#c5d9ed', calendarSundayColor: '#e9bdc3', surfaceColor: '#ffffff', textColor: '#163e59', accentColor: '#0067ac', bodyFont: 'dodum', headingFont: 'dodum' } },
 ]
 export const isHexColor = (value: unknown): value is string => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value)
 export const isThemeImage = (value: unknown): value is string => typeof value === 'string' && (THEME_ART.some(art => art.value === value) || /^theme-asset:[\da-f]{64}$/.test(value))
@@ -35,8 +35,7 @@ export function parseThemeDesign(value: unknown): ThemeDesign {
   const data = value && typeof value === 'object' ? value as Partial<ThemeDesign> : {}
   const color = (value: unknown, fallback: string) => isHexColor(value) ? value.toLowerCase() : fallback
   const font = (value: unknown, fallback: ThemeFont) => THEME_FONTS.some(font => font.id === value) ? value as ThemeFont : fallback
-  const calendarTextColor = color(data.calendarTextColor, color(data.heroTextColor, BASE_DESIGN.calendarTextColor))
-  const lightCalendar = luminance(calendarTextColor) > 0.5
+  const calendarTextColor = color(data.calendarTextColor, BASE_DESIGN.calendarTextColor)
   return {
     backgroundMode: ['color', 'pattern', 'image'].includes(data.backgroundMode ?? '') ? data.backgroundMode! : BASE_DESIGN.backgroundMode,
     backgroundColor: color(data.backgroundColor, BASE_DESIGN.backgroundColor),
@@ -47,8 +46,8 @@ export function parseThemeDesign(value: unknown): ThemeDesign {
     heroShade: numberIn(data.heroShade, 0, 85, BASE_DESIGN.heroShade),
     heroTextColor: color(data.heroTextColor, BASE_DESIGN.heroTextColor), surfaceColor: color(data.surfaceColor, BASE_DESIGN.surfaceColor),
     calendarTextColor,
-    calendarSaturdayColor: color(data.calendarSaturdayColor, lightCalendar ? '#9bd5ff' : '#1452a3'),
-    calendarSundayColor: color(data.calendarSundayColor, lightCalendar ? '#ffabb3' : '#aa1d34'),
+    calendarSaturdayColor: color(data.calendarSaturdayColor, BASE_DESIGN.calendarSaturdayColor),
+    calendarSundayColor: color(data.calendarSundayColor, BASE_DESIGN.calendarSundayColor),
     textColor: color(data.textColor, BASE_DESIGN.textColor), accentColor: color(data.accentColor, BASE_DESIGN.accentColor),
     bodyFont: font(data.bodyFont, BASE_DESIGN.bodyFont), headingFont: font(data.headingFont, BASE_DESIGN.headingFont),
   }

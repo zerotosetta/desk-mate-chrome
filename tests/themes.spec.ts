@@ -32,11 +32,11 @@ test('five complete presets persist and restore the original artwork, colors and
   await page.getByRole('button', { name: '테라코타', exact: true }).click()
   await page.getByRole('button', { name: '테마 세트 관리', exact: true }).click()
   for (const [id, name, art, font, color, calendarColor] of [
-    ['quietgrove', '고요한 숲의 아침', 'art/grove.svg', 'Gowun Dodum', 'rgb(245, 244, 236)', 'rgb(23, 43, 22)'],
-    ['moonwood', '달빛 엘프의 숲', 'themes/moonwood.png', 'Gowun Batang', 'rgb(12, 33, 29)', 'rgb(255, 240, 179)'],
-    ['stararchive', '별의 마법서고', 'themes/stararchive.png', 'Gowun Dodum', 'rgb(19, 24, 44)', 'rgb(191, 230, 255)'],
-    ['dragonkeep', '황금빛 용의 성', 'themes/dragonkeep.png', 'Gowun Batang', 'rgb(240, 230, 208)', 'rgb(255, 244, 210)'],
-    ['wooriwibee', '위비와 푸른 아침', 'themes/woori-wibee.png', 'Gowun Dodum', 'rgb(239, 248, 253)', 'rgb(16, 38, 59)'],
+    ['quietgrove', '고요한 숲의 아침', 'art/grove.svg', 'Gowun Dodum', 'rgb(245, 244, 236)', 'rgb(245, 244, 238)'],
+    ['moonwood', '달빛 엘프의 숲', 'themes/moonwood.png', 'Gowun Batang', 'rgb(12, 33, 29)', 'rgb(245, 244, 238)'],
+    ['stararchive', '별의 마법서고', 'themes/stararchive.png', 'Gowun Dodum', 'rgb(19, 24, 44)', 'rgb(245, 244, 238)'],
+    ['dragonkeep', '황금빛 용의 성', 'themes/dragonkeep.png', 'Gowun Batang', 'rgb(240, 230, 208)', 'rgb(245, 244, 238)'],
+    ['wooriwibee', '위비와 푸른 아침', 'themes/woori-wibee.png', 'Gowun Dodum', 'rgb(239, 248, 253)', 'rgb(245, 244, 238)'],
   ]) {
     await page.getByRole('button', { name: `${name} 적용`, exact: true }).click()
     await expect(page.locator('.app')).toHaveAttribute('data-theme-id', `preset:${id}`)
@@ -84,7 +84,7 @@ test('custom themes save uploaded assets once, sync, edit independently, and und
   await expect(page.locator('.theme-preview-calendar .calendar-saturday').first()).toHaveCSS('color', 'rgb(53, 125, 222)')
   await expect(page.locator('.theme-preview-calendar .calendar-sunday').first()).toHaveCSS('color', 'rgb(235, 100, 120)')
   await expect(page.getByRole('img', { name: '달력 글자색 미리보기', exact: true })).toHaveCSS('color', 'rgb(255, 210, 120)')
-  await expect(page.locator('.hero-calendar')).toHaveCSS('color', 'rgb(23, 43, 22)')
+  await expect(page.locator('.hero-calendar')).toHaveCSS('color', 'rgb(245, 244, 238)')
   await expect(page.locator('.theme-preview')).toHaveCSS('color', 'rgb(32, 53, 43)')
   await expect(page.locator('.app')).not.toHaveClass(/theme-set/)
   await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()

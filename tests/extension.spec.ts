@@ -88,7 +88,7 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     await page.getByRole('button', { name: '위비와 푸른 아침 적용', exact: true }).click()
     await page.getByRole('button', { name: '완료', exact: true }).click()
     await expect(second.locator('.app')).toHaveAttribute('data-theme-id', 'preset:wooriwibee')
-    await expect(second.locator('.hero-calendar')).toHaveCSS('color', 'rgb(16, 38, 59)')
+    await expect(second.locator('.hero-calendar')).toHaveCSS('color', 'rgb(245, 244, 238)')
     await context.setOffline(true)
     await second.reload()
     await expect(second.getByRole('heading', { level: 1 })).toHaveText(dailyText!)

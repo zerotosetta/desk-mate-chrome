@@ -1,8 +1,7 @@
 .hero .hero-content { padding-right: 284px; }
 .hero .daily-wisdom { max-width: 760px; }
-.hero-calendar { --calendar-default-shadow: 0 1px 1px #ffffffeb, 0 -1px 1px #ffffffeb, 1px 0 1px #ffffffeb, -1px 0 1px #ffffffeb; position: absolute; top: 28px; right: 30px; width: 224px; color: var(--calendar-ink, #172b16); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-weight: 600; }
+.hero-calendar { --calendar-default-shadow: 0 1px 1px #111827eb, 0 -1px 1px #111827eb, 1px 0 1px #111827eb, -1px 0 1px #111827eb; position: absolute; top: 28px; right: 30px; width: 224px; color: var(--calendar-ink, #f5f4ee); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-weight: 600; }
 .hero-calendar button, .hero-calendar h2, .calendar-weekdays > span, .theme-preview-calendar span { font-family: inherit; text-shadow: var(--calendar-shadow, var(--calendar-default-shadow, none)); }
-.hero-custom .hero-calendar { --calendar-ink: #fff; --calendar-saturday-ink: #9bd5ff; --calendar-sunday-ink: #ffabb3; --calendar-default-shadow: 0 1px 1px #111827eb, 0 -1px 1px #111827eb, 1px 0 1px #111827eb, -1px 0 1px #111827eb; }
 .calendar-month-heading { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 6px; }
 .calendar-month-heading h2 { color: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .calendar-month-heading > div { display: flex; }
@@ -13,8 +12,8 @@
 .calendar-date.outside-month { opacity: .75; }
 .calendar-date:hover > span:first-child, .calendar-date.is-today > span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .calendar-date.is-today { font-weight: 700; }
-.calendar-saturday { color: var(--calendar-saturday-ink, #1452a3); --calendar-shadow: var(--calendar-saturday-shadow, var(--calendar-default-shadow, none)); }
-.calendar-sunday { color: var(--calendar-sunday-ink, #aa1d34); --calendar-shadow: var(--calendar-sunday-shadow, var(--calendar-default-shadow, none)); }
+.calendar-saturday { color: var(--calendar-saturday-ink, #c5d9ed); --calendar-shadow: var(--calendar-saturday-shadow, var(--calendar-default-shadow, none)); }
+.calendar-sunday { color: var(--calendar-sunday-ink, #e9bdc3); --calendar-shadow: var(--calendar-sunday-shadow, var(--calendar-default-shadow, none)); }
 .calendar-date-dots { display: flex; gap: 2px; height: 3px; }
 .event-blue { --event-color: #4386d1; }
 .event-sage { --event-color: #6b9b58; }
