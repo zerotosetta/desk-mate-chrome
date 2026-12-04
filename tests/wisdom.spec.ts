@@ -53,6 +53,11 @@ test('long sayings fit mobile themes with the clock on/off, nickname and reduced
     expect(content!.y + content!.height).toBeLessThanOrEqual(footer!.y + 1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     expect(await page.locator('.daily-wisdom').evaluate(element => parseFloat(getComputedStyle(element).animationDuration))).toBeLessThan(0.01)
+    const quote = (await page.locator('.daily-wisdom').boundingBox())!
+    const text = (await page.locator('.wisdom-quote-row h1').boundingBox())!
+    const star = (await page.locator('.wisdom-quote-row .wisdom-bookmark').boundingBox())!
+    expect(star.x).toBeGreaterThanOrEqual(text.x + text.width)
+    expect(star.x + star.width).toBeLessThanOrEqual(quote.x + quote.width + 1)
   }
   await checkBounds()
   await mkdir('artifacts', { recursive: true })
@@ -64,4 +69,62 @@ test('long sayings fit mobile themes with the clock on/off, nickname and reduced
   await checkBounds()
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.screenshot({ path: 'artifacts/daily-wisdom-desktop.png' })
+})
+
+test('star bookmarks persist across tabs and dates, and the collection can remove both quotes and proverbs', async ({ page, context }) => {
+  await page.clock.install({ time: new Date('2026-12-04T14:59:55Z') })
+  await page.goto('/')
+  const star = page.locator('.wisdom-quote-row .wisdom-bookmark')
+  const originalText = await page.getByRole('heading', { level: 1 }).textContent()
+  await expect(star).toHaveAttribute('aria-pressed', 'false')
+  await star.focus()
+  await page.keyboard.press('Space')
+  await expect(star).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: '모아둔 문장 1개 보기' })).toBeVisible()
+  await page.reload()
+  await expect(star).toHaveAttribute('aria-pressed', 'true')
+  const second = await context.newPage()
+  await second.goto('/')
+  await expect(second.locator('.wisdom-quote-row .wisdom-bookmark')).toHaveAttribute('aria-pressed', 'true')
+  await page.clock.runFor(6000)
+  await expect(page.locator('.daily-wisdom')).toHaveAttribute('data-kind', 'proverb')
+  await expect(star).toHaveAttribute('aria-pressed', 'false')
+  await star.click()
+  await expect(second.getByRole('button', { name: '모아둔 문장 2개 보기' })).toBeVisible()
+  await page.getByRole('button', { name: '모아둔 문장 2개 보기' }).click()
+  const dialog = page.getByRole('dialog', { name: '모아둔 문장', exact: true })
+  await expect(dialog.locator('li')).toHaveCount(2)
+  await expect(dialog.locator('li').first()).toContainText('천 리 길도 한 걸음부터.')
+  await expect(dialog).toContainText(originalText!)
+  await page.screenshot({ path: 'artifacts/wisdom-bookmarks-collection.png' })
+  await dialog.getByRole('button', { name: '천 리 길도 한 걸음부터. 북마크 해제', exact: true }).click()
+  await expect(second.locator('.wisdom-quote-row .wisdom-bookmark')).toHaveAttribute('aria-pressed', 'false')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: '모아둔 문장 1개 보기' })).toBeFocused()
+  await context.setOffline(true)
+  await second.getByRole('button', { name: '모아둔 문장 1개 보기' }).click()
+  await expect(second.getByRole('dialog')).toContainText(originalText!)
+  await second.locator('.wisdom-bookmark-list button').click()
+  await expect(second.getByText('아직 모아둔 문장이 없어요')).toBeVisible()
+  await expect(page.getByRole('button', { name: '모아둔 문장 0개 보기' })).toBeVisible()
+})
+
+test('a failed star save can be retried without losing the selected saying', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem
+    let fail = true
+    Storage.prototype.setItem = function(key, value) {
+      if (fail && key.startsWith('teum:wisdom-bookmark:')) { fail = false; throw new DOMException('Storage full', 'QuotaExceededError') }
+      original.call(this, key, value)
+    }
+  })
+  await page.locator('.wisdom-quote-row .wisdom-bookmark').click()
+  await expect(page.getByRole('alert')).toContainText('저장하지 못했어요')
+  await page.getByRole('button', { name: '모아둔 문장 1개 보기' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '다시 시도', exact: true }).click()
+  await expect(page.getByRole('dialog').getByRole('status')).toContainText('1개의 문장')
+  await page.reload()
+  await expect(page.locator('.wisdom-quote-row .wisdom-bookmark')).toHaveAttribute('aria-pressed', 'true')
+  await page.screenshot({ path: 'artifacts/wisdom-bookmark-saved.png' })
 })

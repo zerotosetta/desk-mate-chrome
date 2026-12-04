@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Leaf, Palette } from 'lucide-react'
+import { ArrowUpRight, Leaf, Palette, Star } from 'lucide-react'
 import { ARTWORKS } from '../lib/constants'
 import type { Settings } from '../types'
 import { useArtwork } from '../hooks/useArtwork'
@@ -8,7 +8,7 @@ import type { ThemeAsset, ThemeSet } from '../types'
 import { themeImage } from '../lib/themes'
 import { dailyWisdom } from '../lib/wisdom'
 
-export function Hero({ settings, customImage, onCustomize, ready, theme, themeAssets, calendar }: { settings: Settings; customImage: string | null; onCustomize: () => void; ready: boolean; theme: ThemeSet | null; themeAssets: Record<string, ThemeAsset>; calendar: ReactNode }) {
+export function Hero({ settings, customImage, onCustomize, ready, theme, themeAssets, calendar, savedWisdomIds, onBookmarkWisdom, onOpenWisdomBookmarks }: { settings: Settings; customImage: string | null; onCustomize: () => void; ready: boolean; theme: ThemeSet | null; themeAssets: Record<string, ThemeAsset>; calendar: ReactNode; savedWisdomIds: ReadonlySet<string>; onBookmarkWisdom: (id: string) => void; onOpenWisdomBookmarks: () => void }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const update = () => setNow(new Date())
@@ -28,6 +28,8 @@ export function Hero({ settings, customImage, onCustomize, ready, theme, themeAs
   const hour = now.getHours()
   const greeting = hour < 6 ? '고요한 새벽이에요' : hour < 12 ? '좋은 아침이에요' : hour < 18 ? '여유로운 오후 보내세요' : '오늘 하루도 수고했어요'
   const wisdom = dailyWisdom(now)
+  const bookmarked = savedWisdomIds.has(wisdom.id)
+  const bookmarkLabel = `오늘의 ${wisdom.kind === 'quote' ? '명언' : '속담'} 북마크 ${bookmarked ? '해제' : '저장'}`
   const clockText = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
   const [clockHour, clockMinute] = clockText.split(':')
   return <section className={`hero ${theme ? 'hero-theme' : custom ? 'hero-custom' : ''} ${theme?.design.mainImage === 'themes/woori-wibee.png' ? 'hero-wibee' : ''}`} aria-label="나만의 아트">
@@ -37,10 +39,11 @@ export function Hero({ settings, customImage, onCustomize, ready, theme, themeAs
       <div className="hero-eyebrow"><Leaf size={14} strokeWidth={1.6} /><span>A LITTLE SPACE FOR YOU</span></div>
       {settings.showClock && <time className="clock" dateTime={now.toISOString()} aria-label={clockText}>{clockHour}<span className={`clock-separator ${now.getSeconds() % 2 ? 'clock-separator-off' : ''}`} aria-hidden="true">:</span>{clockMinute}</time>}
       <figure className="daily-wisdom" key={wisdom.id} data-wisdom-id={wisdom.id} data-kind={wisdom.kind} aria-label="오늘의 한 문장">
-        <blockquote cite={wisdom.sourceUrl}><h1>{wisdom.text}</h1></blockquote>
+        <div className="wisdom-quote-row"><blockquote cite={wisdom.sourceUrl}><h1>{wisdom.text}</h1></blockquote><button className="wisdom-bookmark" type="button" aria-label={bookmarkLabel} title={bookmarkLabel} aria-pressed={bookmarked} disabled={!ready} onClick={() => onBookmarkWisdom(wisdom.id)}><Star size={20} strokeWidth={1.6} aria-hidden="true" /></button></div>
         <figcaption className="wisdom-credit">
           <span>{wisdom.kind === 'quote' ? '오늘의 명언' : '오늘의 속담'}</span><span aria-hidden="true">·</span>
           {wisdom.sourceUrl ? <a href={wisdom.sourceUrl} target="_blank" rel="noopener noreferrer" title={`${wisdom.source} · 한국어 옮김`} aria-label={`${wisdom.author}, ${wisdom.source} 원문 보기`}>{wisdom.author}<ArrowUpRight size={12} aria-hidden="true" /></a> : <span>{wisdom.author}</span>}
+          <button className="wisdom-collection-link" disabled={!ready} onClick={onOpenWisdomBookmarks} aria-label={`모아둔 문장 ${savedWisdomIds.size}개 보기`}>모아둔 문장<span>{savedWisdomIds.size}</span></button>
         </figcaption>
       </figure>
       <p className="hero-greeting">{settings.name && `${settings.name}님, `}{greeting}.</p>

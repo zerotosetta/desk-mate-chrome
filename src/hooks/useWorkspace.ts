@@ -11,6 +11,7 @@ import { isThemeAsset, parseThemeSet, THEME_PRESETS } from '../lib/themes'
 import type { ThemeAsset, ThemeSet } from '../types'
 import { parseWeatherPreferences } from '../lib/weather'
 import type { WeatherPreferences } from '../lib/weather'
+import { DAILY_WISDOM, savedWisdom, WISDOM_BOOKMARK_PREFIX } from '../lib/wisdom'
 
 export function isNote(value: unknown): value is Note {
   if (!value || typeof value !== 'object') return false
@@ -91,6 +92,14 @@ export function useWorkspace() {
   const activeTheme = [...THEME_PRESETS, ...themes].find(theme => theme.id === values.activeThemeId) ?? null
   return {
     ready, loadError, saveError, saving: pending > 0, settings, notes, bookmarks, shortcuts, folders, todos, events, readArticles, themes, themeAssets, activeTheme,
+    wisdomBookmarks: savedWisdom(values),
+    toggleWisdomBookmark: (id: string) => {
+      if (!DAILY_WISDOM.some(wisdom => wisdom.id === id)) return Promise.resolve(false)
+      const key = WISDOM_BOOKMARK_PREFIX + id
+      const savedAt = valuesRef.current[key]
+      const exists = typeof savedAt === 'number' && Number.isFinite(savedAt) && savedAt >= 0
+      return write(key, exists ? undefined : Date.now())
+    },
     weatherPreferences: parseWeatherPreferences(values.weatherPreferences),
     updateWeatherPreferences: (patch: Partial<WeatherPreferences>) => write('weatherPreferences', parseWeatherPreferences({ ...parseWeatherPreferences(valuesRef.current.weatherPreferences), ...patch })),
     applyTheme: (id: string | null) => write('activeThemeId', id ?? undefined),

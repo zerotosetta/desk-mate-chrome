@@ -1,0 +1,31 @@
+.wisdom-quote-row { display: flex; align-items: flex-start; gap: 14px; width: fit-content; max-width: 100%; }
+.wisdom-quote-row blockquote { min-width: 0; }
+.hero-theme .wisdom-quote-row { color: var(--hero-ink); }
+.hero-custom .wisdom-quote-row { color: #fff; }
+.wisdom-bookmark { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 50%; color: inherit; background: color-mix(in srgb, currentColor 5%, transparent); cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.wisdom-quote-row > .wisdom-bookmark { margin-top: 10px; }
+.hero-content:not(:has(.clock)) .wisdom-quote-row > .wisdom-bookmark { margin-top: 24px; }
+.wisdom-bookmark > svg { fill: transparent; transition: fill .2s, transform .2s; }
+.wisdom-bookmark:hover:not(:disabled) { transform: translateY(-1px); border-color: currentColor; background: color-mix(in srgb, currentColor 12%, transparent); }
+.wisdom-bookmark:active:not(:disabled) { transform: scale(.93); }
+.wisdom-bookmark[aria-pressed='true'] { color: #805813; border-color: #edcd89; background: linear-gradient(145deg, #fff4d8, #f4d28b); box-shadow: 0 2px 10px #58340814, inset 0 1px 0 #fff8; }
+.wisdom-bookmark[aria-pressed='true'] > svg { fill: #e7ad38; animation: wisdom-star-pop .3s ease-out; }
+.wisdom-collection-link { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; margin-left: 4px; padding: 0 0 0 12px; border: 0; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); color: inherit; background: transparent; font: inherit; text-shadow: inherit; }
+.wisdom-collection-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wisdom-collection-link > span { min-width: 16px; font-variant-numeric: tabular-nums; opacity: .8; }
+.wisdom-bookmark-list { list-style: none; margin: 24px 0; padding: 0; }
+.wisdom-bookmark-list > li { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.wisdom-bookmark-list > li:first-child { padding-top: 0; }
+.wisdom-bookmark-list > li > div { flex: 1; min-width: 0; }
+.saved-wisdom-kind { color: var(--muted); font-size: 10px; letter-spacing: .8px; }
+.wisdom-bookmark-list blockquote { margin: 8px 0; }
+.wisdom-bookmark-list blockquote p { margin: 0; color: var(--ink); font-family: var(--font-display, Georgia, 'Malgun Gothic', serif); font-size: 17px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.saved-wisdom-credit { color: var(--muted); font-size: 11px; line-height: 1.8; }
+.saved-wisdom-credit a { display: inline-flex; gap: 3px; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+.wisdom-bookmarks-empty { padding: 44px 8px; text-align: center; }
+.wisdom-bookmarks-empty > svg { color: #bc9853; margin-bottom: 12px; }
+.wisdom-bookmarks-empty h3 { font-size: 16px; font-weight: 500; }
+.wisdom-bookmarks-empty p { color: var(--muted); font-size: 12px; line-height: 1.9; }
+@keyframes wisdom-star-pop { 0% { transform: scale(.75) rotate(-12deg); } 65% { transform: scale(1.18) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+@media (max-width: 500px) { .wisdom-quote-row { gap: 10px; }.wisdom-quote-row .wisdom-bookmark { width: 32px; height: 32px; flex-basis: 32px; }.wisdom-collection-link { margin-left: 0; padding-left: 8px; }.wisdom-bookmark-list > li { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .wisdom-bookmark, .wisdom-bookmark > svg { transition: none; animation: none; }.wisdom-bookmark[aria-pressed='true'] > svg { animation: none; } }

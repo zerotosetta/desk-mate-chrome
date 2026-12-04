@@ -7,6 +7,8 @@ Test account: not required. Install the package and open a new tab. All main fea
 Suggested review flow:
 The hero includes 30 world quotations rendered in Korean and 30 Korean proverbs, alternating once per local calendar day. All text is bundled; there is no quote API request or new host permission. Author links open historical source texts only when clicked. See DAILY_WISDOM_SOURCES.md inside the package.
 
+The star at the right of the saying toggles its bookmark and becomes gold when selected. 모아둔 문장 opens a newest-first collection where saved quotes and proverbs remain available after daily rotation, including offline. Entries can be removed there. Only bundled IDs and save timestamps are stored locally, one key per saying; changes synchronize across tabs. Keyboard operation, reduced motion and save-error retry are supported. No new permission or network request is used.
+
 The right column also includes 오늘의 한자 (daily Hanja): 30 bundled characters with Korean readings, meanings and example words. The character changes at local midnight, including offline, and is consistent across tabs. Its dictionary link opens the National Institute of Korean Language's Basic Korean Dictionary only when clicked. There is no dictionary API request or new permission. See DAILY_HANJA_SOURCES.txt. Visibility, position and width are configurable in 화면 편집; existing notes and layouts are preserved.
 
 1. Open a new tab. Use 내 공간 꾸미기 > 테마 세트 관리 and choose one of five presets. The Woori/Wibee-inspired preset adds a light blue palette, local character illustration and honeycomb pattern. A preset can be duplicated and customized, including local image uploads, fonts and colors.

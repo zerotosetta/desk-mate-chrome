@@ -6,6 +6,7 @@ import { WeatherEffects } from './components/WeatherEffects'
 import { WeatherButton, WeatherDialog } from './components/WeatherControl'
 import type { WeatherEffect } from './lib/weather'
 import { Hero } from './components/Hero'
+import { WisdomBookmarksDialog } from './components/WisdomBookmarksDialog'
 import { GoogleSearch } from './components/GoogleSearch'
 import { GoogleToolbar } from './components/GoogleToolbar'
 import { NewsPanel } from './components/NewsPanel'
@@ -31,10 +32,11 @@ import './Themes.css'
 import './Hero.css'
 import './components/CalendarOverlay.css'
 import './components/Weather.css'
+import './components/WisdomBookmarks.css'
 
 export default function App() {
   const workspace = useWorkspace()
-  const [dialog, setDialog] = useState<'customize' | 'feeds' | 'layout' | 'themes' | 'weather' | null>(null)
+  const [dialog, setDialog] = useState<'customize' | 'feeds' | 'layout' | 'themes' | 'weather' | 'wisdom' | null>(null)
   const weather = useWeather(workspace.weatherPreferences, workspace.ready)
   const [weatherPreview, setWeatherPreview] = useState<WeatherEffect | null>(null)
   const [focused, setFocused] = useState(false)
@@ -71,7 +73,7 @@ export default function App() {
       </div>
       {(workspace.saveError || workspace.loadError) && <div className="storage-error" role="alert"><CircleAlert size={17} /><span>{workspace.loadError ? '저장된 데이터를 불러오지 못했어요. 페이지를 다시 열어 주세요.' : '변경 내용을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.'}</span><button onClick={workspace.loadError ? () => window.location.reload() : workspace.retry}>다시 시도</button></div>}
       <main id="main">
-        <Hero settings={workspace.settings} customImage={workspace.customImage} ready={workspace.ready} theme={workspace.activeTheme} themeAssets={workspace.themeAssets} onCustomize={() => setDialog(workspace.activeTheme ? 'themes' : 'customize')} calendar={<CalendarOverlay workspace={workspace} />} />
+        <Hero settings={workspace.settings} customImage={workspace.customImage} ready={workspace.ready} theme={workspace.activeTheme} themeAssets={workspace.themeAssets} onCustomize={() => setDialog(workspace.activeTheme ? 'themes' : 'customize')} calendar={<CalendarOverlay workspace={workspace} />} savedWisdomIds={new Set(workspace.wisdomBookmarks.map(({ wisdom }) => wisdom.id))} onBookmarkWisdom={id => void workspace.toggleWisdomBookmark(id)} onOpenWisdomBookmarks={() => setDialog('wisdom')} />
         <div className="dashboard widget-grid" hidden={focused}>
           {groupSidebarWidgets(workspace.layout).map(group => group.length === 1 ? renderWidget(group[0]!) :
             <div className="widget-stack" key={group.map(widget => widget.id).join('-')} hidden={group.every(widget => !widget.visible)}>{group.map(renderWidget)}</div>)}
@@ -84,5 +86,6 @@ export default function App() {
     {dialog === 'layout' && <LayoutDialog workspace={workspace} onClose={() => setDialog(null)} />}
     {dialog === 'themes' && <ThemeDialog workspace={workspace} onClose={() => setDialog(null)} />}
     {dialog === 'weather' && <WeatherDialog workspace={workspace} weather={weather} preview={weatherPreview} onPreview={setWeatherPreview} onClose={() => { setWeatherPreview(null); setDialog(null) }} />}
+    {dialog === 'wisdom' && <WisdomBookmarksDialog workspace={workspace} onClose={() => setDialog(null)} />}
   </div>
 }
