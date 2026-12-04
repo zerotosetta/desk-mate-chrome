@@ -97,8 +97,9 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     // SVG backdrop filters can parse successfully without painting. Check both optical effects in the installed extension.
     const glass = second.locator('.hero-calendar')
     const renderedGlass = await glass.screenshot()
-    for (const [primitive, attribute, changed, restored] of [['feDisplacementMap', 'scale', '0', '16'], ['feGaussianBlur', 'stdDeviation', '12', '0']]) {
+    for (const [primitive, attribute, changed] of [['feDisplacementMap', 'scale', '0'], ['feGaussianBlur', 'stdDeviation', '12']]) {
       const effect = second.locator(`#calendar-glass-refraction ${primitive}`)
+      const restored = (await effect.getAttribute(attribute))!
       try {
         await effect.evaluate((element, values) => element.setAttribute(values.attribute, values.changed), { attribute, changed })
         expect(renderedGlass.equals(await glass.screenshot()), `${primitive} must change backdrop pixels`).toBe(false)
