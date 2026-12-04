@@ -3,6 +3,8 @@
 .hero-content { padding-bottom: 18px; }
 .hero-bottom { position: relative; inset: auto; margin-top: auto; padding: 0 24px 19px 46px; }
 .hero-greeting { margin-top: 6px; }
+.clock-separator-off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .clock-separator-off { opacity: 1; } }
 .hero-wibee { min-height: 380px; background: var(--theme-bg); }
 .hero-wibee .hero-art { opacity: 1; object-position: center; }
 .hero-wibee .daily-wisdom { max-width: 58%; }
