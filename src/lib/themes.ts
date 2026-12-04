@@ -18,7 +18,7 @@ export const THEME_FONTS: { id: ThemeFont; name: string; family: string }[] = [
 export const THEME_PATTERNS: { id: ThemePattern; name: string }[] = [{ id: 'stars', name: '별자리' }, { id: 'leaves', name: '엘프의 잎사귀' }, { id: 'runes', name: '마법진' }, { id: 'scales', name: '용의 비늘' }, { id: 'honeycomb', name: '벌집' }]
 export const BASE_DESIGN: ThemeDesign = {
   calendarSaturdayColor: '#c5d9ed', calendarSundayColor: '#e9bdc3',
-  calendarTransparency: 86, calendarBlur: 12,
+  calendarTransparency: 96, calendarBlur: 0,
   backgroundMode: 'pattern', backgroundColor: '#0c211d', backgroundPattern: 'leaves', backgroundImage: null, backgroundOpacity: 12,
   mainImage: 'themes/moonwood.png', heroShade: 32, heroTextColor: '#f4f3dc', calendarTextColor: '#f5f4ee', surfaceColor: '#17312b', textColor: '#e4eddd', accentColor: '#b6d796', bodyFont: 'batang', headingFont: 'cinzel',
 }
@@ -49,7 +49,7 @@ export function parseThemeDesign(value: unknown): ThemeDesign {
     calendarTextColor,
     calendarSaturdayColor: color(data.calendarSaturdayColor, BASE_DESIGN.calendarSaturdayColor),
     calendarSundayColor: color(data.calendarSundayColor, BASE_DESIGN.calendarSundayColor),
-    calendarTransparency: numberIn(data.calendarTransparency, 0, 100, luminance(calendarTextColor) > 0.5 ? BASE_DESIGN.calendarTransparency : 78),
+    calendarTransparency: numberIn(data.calendarTransparency, 0, 100, BASE_DESIGN.calendarTransparency),
     calendarBlur: numberIn(data.calendarBlur, 0, 30, BASE_DESIGN.calendarBlur),
     textColor: color(data.textColor, BASE_DESIGN.textColor), accentColor: color(data.accentColor, BASE_DESIGN.accentColor),
     bodyFont: font(data.bodyFont, BASE_DESIGN.bodyFont), headingFont: font(data.headingFont, BASE_DESIGN.headingFont),

@@ -19,15 +19,16 @@ it('preserves saved set identities and rejects malformed library entries', () =>
   expect(parseThemeSet({ id: 'user:11111111-1111-1111-1111-111111111111', name: '  나의 테마  ', design: BASE_DESIGN })).toMatchObject({ name: '나의 테마', updatedAt: 0, design: BASE_DESIGN })
   expect(parseThemeSet({ id: 'user:11111111-1111-1111-1111-111111111111', name: ' ', design: BASE_DESIGN })).toBeNull()
 })
-it('migrates old glass settings, bounds saved values, and preserves a completely clear surface', () => {
-  expect(parseThemeDesign({ calendarTextColor: '#f5f4ee' })).toMatchObject({ calendarTransparency: 86, calendarBlur: 12 })
-  expect(parseThemeDesign({ calendarTextColor: '#10263b' })).toMatchObject({ calendarTransparency: 78, calendarBlur: 12 })
+it('defaults missing glass settings to clear, bounds saved values, and preserves custom settings', () => {
+  expect(parseThemeDesign({ calendarTextColor: '#f5f4ee' })).toMatchObject({ calendarTransparency: 96, calendarBlur: 0 })
+  expect(parseThemeDesign({ calendarTextColor: '#10263b' })).toMatchObject({ calendarTransparency: 96, calendarBlur: 0 })
+  expect(parseThemeDesign({ calendarTransparency: 86, calendarBlur: 12 })).toMatchObject({ calendarTransparency: 86, calendarBlur: 12 })
   expect(parseThemeDesign({ calendarTransparency: 100, calendarBlur: 0 })).toMatchObject({ calendarTransparency: 100, calendarBlur: 0 })
   expect(parseThemeDesign({ calendarTransparency: 0, calendarBlur: 30 })).toMatchObject({ calendarTransparency: 0, calendarBlur: 30 })
   expect(parseThemeDesign({ calendarTransparency: 500, calendarBlur: -10 })).toMatchObject({ calendarTransparency: 100, calendarBlur: 0 })
   expect(parseThemeDesign({ calendarTransparency: -1, calendarBlur: 100 })).toMatchObject({ calendarTransparency: 0, calendarBlur: 30 })
   for (const invalid of [null, '0', NaN, Infinity]) {
-    expect(parseThemeDesign({ calendarTransparency: invalid, calendarBlur: invalid })).toMatchObject({ calendarTransparency: 86, calendarBlur: 12 })
+    expect(parseThemeDesign({ calendarTransparency: invalid, calendarBlur: invalid })).toMatchObject({ calendarTransparency: 96, calendarBlur: 0 })
   }
 })
 it('includes natural, fantasy and Woori Wibee sets with readable palettes', () => {
