@@ -4,7 +4,7 @@
       "file": "01-nature.png",
       "width": 1280,
       "height": 800,
-      "description": "고요한 숲의 아침: 새 탭, Google 검색, 바로가기와 할 일"
+      "description": "고요한 숲의 아침: 미니 달력, Google 검색, 바로가기와 할 일"
     },
     {
       "file": "02-news-notes.png",
@@ -37,7 +37,7 @@
     "world": 30
   },
   "runtimeErrors": [],
-  "captureType": "Actual packaged extension in an isolated profile; example notes, todos and manually assigned site icons; live RSS; no real account or personal data.",
+  "captureType": "Actual packaged extension in an isolated profile; example events, notes, todos and manually assigned site icons; live RSS; no real account or personal data.",
   "promotionalImages": [
     "promo-small.png (440×280)",
     "promo-marquee.png (1400×560)"

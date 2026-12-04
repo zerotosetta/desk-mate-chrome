@@ -16,7 +16,7 @@ export function Dialog({ title, description, children, onClose, drawer = false, 
       if (opener?.isConnected) opener.focus({ preventScroll: true })
     }
   }, [])
-  return <dialog ref={ref} className={`dialog ${drawer ? 'drawer' : ''} ${className}`} aria-labelledby={titleId} aria-describedby={descriptionId} onCancel={event => { event.preventDefault(); onClose() }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+  return <dialog ref={ref} className={`dialog ${drawer ? 'drawer' : ''} ${className}`} aria-labelledby={titleId} aria-describedby={descriptionId} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
     <div className="dialog-content">
       <header className="dialog-header">
         <div><span className="eyebrow">MAKE IT YOURS</span><h2 id={titleId}>{title}</h2><p id={descriptionId}>{description}</p></div>

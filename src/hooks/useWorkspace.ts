@@ -3,7 +3,8 @@ import { parseSettings } from '../lib/constants'
 import { isArticle } from '../lib/feeds'
 import { storage } from '../lib/storage'
 import type { StorageChanges, StorageValues } from '../lib/storage'
-import type { Article, Note, Settings } from '../types'
+import type { Article, CalendarEvent, Note, Settings } from '../types'
+import { compareEvents, isCalendarEvent } from '../lib/calendar'
 import type { NewsPreferences, Shortcut, ShortcutFolder, Todo, WidgetConfig } from '../types'
 import { isFolder, isShortcut, isTodo, parseLayout, parseNewsPreferences } from '../lib/personalization'
 import { isThemeAsset, parseThemeSet, THEME_PRESETS } from '../lib/themes'
@@ -81,12 +82,13 @@ export function useWorkspace() {
   const shortcuts = Object.entries(values).filter(([key, value]) => key.startsWith('shortcut:') && isShortcut(value)).map(([, value]) => value as Shortcut).sort((a, b) => a.position - b.position || a.id.localeCompare(b.id))
   const folders = Object.entries(values).filter(([key, value]) => key.startsWith('folder:') && isFolder(value)).map(([, value]) => value as ShortcutFolder).sort((a, b) => a.position - b.position || a.id.localeCompare(b.id))
   const todos = Object.entries(values).filter(([key, value]) => key.startsWith('todo:') && isTodo(value)).map(([, value]) => value as Todo).sort((a, b) => Number(b.pinned) - Number(a.pinned) || a.createdAt - b.createdAt || a.id.localeCompare(b.id))
+  const events = Object.entries(values).flatMap(([key, value]) => key.startsWith('event:') && isCalendarEvent(value) && key === `event:${value.id}` ? [value] : []).sort(compareEvents)
   const readArticles = new Set(Object.entries(values).filter(([key, value]) => key.startsWith('read:') && typeof value === 'number' && Number.isFinite(value)).map(([key]) => key.slice(5)))
   const themes = Object.entries(values).flatMap(([key, value]) => { const theme = key.startsWith('theme:') ? parseThemeSet(value) : null; return theme && key === `theme:${theme.id}` ? [theme] : [] }).sort((a, b) => b.updatedAt - a.updatedAt)
   const themeAssets = Object.fromEntries(Object.entries(values).filter(([key, value]) => key.startsWith('theme-asset:') && isThemeAsset(value) && value.id === key)) as Record<string, ThemeAsset>
   const activeTheme = [...THEME_PRESETS, ...themes].find(theme => theme.id === values.activeThemeId) ?? null
   return {
-    ready, loadError, saveError, saving: pending > 0, settings, notes, bookmarks, shortcuts, folders, todos, readArticles, themes, themeAssets, activeTheme,
+    ready, loadError, saveError, saving: pending > 0, settings, notes, bookmarks, shortcuts, folders, todos, events, readArticles, themes, themeAssets, activeTheme,
     applyTheme: (id: string | null) => write('activeThemeId', id ?? undefined),
     saveTheme: async (theme: ThemeSet, assets: ThemeAsset[]) => {
       for (const asset of assets) if ((!isThemeAsset(valuesRef.current[asset.id]) || failed.current.has(asset.id)) && !await write(asset.id, asset)) return false
@@ -109,6 +111,8 @@ export function useWorkspace() {
     },
     saveTodo: (todo: Todo) => write(`todo:${todo.id}`, todo),
     deleteTodo: (id: string) => write(`todo:${id}`, undefined),
+    saveEvent: (event: CalendarEvent) => isCalendarEvent(event) ? write(`event:${event.id}`, event) : Promise.resolve(false),
+    deleteEvent: (id: string) => write(`event:${id}`, undefined),
     updateNewsPreferences: (preferences: NewsPreferences) => write('newsPreferences', parseNewsPreferences(preferences)),
     markRead: (id: string, read = true) => write(`read:${encodeURIComponent(id)}`, read ? Date.now() : undefined),
     updateLayout: (layout: WidgetConfig[]) => write('layout', parseLayout(layout)),

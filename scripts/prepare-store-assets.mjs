@@ -36,6 +36,12 @@ try {
     for (const note of notes) data[`teum:note:${note.id}`] = note
     for (const site of sites) data[`teum:shortcut:${site.id}`] = site
     for (const todo of todos) data[`teum:todo:${todo.id}`] = todo
+    const today = new Date()
+    const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    for (const [index, title] of ['주간 계획 정리', '동네 산책하기'].entries()) {
+      const id = `store-event-${index}`
+      data[`teum:event:${id}`] = { id, title, date, startTime: index === 0 ? '10:00' : '18:00', endTime: index === 0 ? '10:30' : null, description: '', color: index === 0 ? 'blue' : 'sage', updatedAt: Date.now() }
+    }
     await chrome.storage.local.set(data)
   }, { notes, sites, todos })
   await page.reload()
@@ -46,7 +52,7 @@ try {
     await page.screenshot({ path: join(output, file), animations: 'disabled' })
     screenshots.push({ file, width: 1280, height: 800, description })
   }
-  await capture('01-nature.png', '고요한 숲의 아침: 새 탭, Google 검색, 바로가기와 할 일')
+  await capture('01-nature.png', '고요한 숲의 아침: 미니 달력, Google 검색, 바로가기와 할 일')
   await page.locator('.news-panel').evaluate(element => element.scrollIntoView({ block: 'start' }))
   await capture('02-news-notes.png', '실제 RSS 뉴스, 오늘의 한자와 예시 메모')
   await page.evaluate(() => window.scrollTo(0, 0))
@@ -77,7 +83,7 @@ try {
     await promo.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0))
     await promo.screenshot({ path: join(output, file) })
   }
-  const report = { screenshots, sources, runtimeErrors: errors, captureType: 'Actual packaged extension in an isolated profile; example notes, todos and manually assigned site icons; live RSS; no real account or personal data.', promotionalImages: ['promo-small.png (440×280)', 'promo-marquee.png (1400×560)'] }
+  const report = { screenshots, sources, runtimeErrors: errors, captureType: 'Actual packaged extension in an isolated profile; example events, notes, todos and manually assigned site icons; live RSS; no real account or personal data.', promotionalImages: ['promo-small.png (440×280)', 'promo-marquee.png (1400×560)'] }
   writeFileSync(join(output, 'capture-report.json'), JSON.stringify(report, null, 2) + '\n')
   console.log(JSON.stringify(report, null, 2))
 } finally { await context.close() }

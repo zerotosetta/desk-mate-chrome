@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { ArrowUpRight, Leaf, Palette } from 'lucide-react'
 import { ARTWORKS } from '../lib/constants'
 import type { Settings } from '../types'
@@ -7,7 +8,7 @@ import type { ThemeAsset, ThemeSet } from '../types'
 import { themeImage } from '../lib/themes'
 import { dailyWisdom } from '../lib/wisdom'
 
-export function Hero({ settings, customImage, onCustomize, ready, theme, themeAssets }: { settings: Settings; customImage: string | null; onCustomize: () => void; ready: boolean; theme: ThemeSet | null; themeAssets: Record<string, ThemeAsset> }) {
+export function Hero({ settings, customImage, onCustomize, ready, theme, themeAssets, calendar }: { settings: Settings; customImage: string | null; onCustomize: () => void; ready: boolean; theme: ThemeSet | null; themeAssets: Record<string, ThemeAsset>; calendar: ReactNode }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const update = () => setNow(new Date())
@@ -44,6 +45,7 @@ export function Hero({ settings, customImage, onCustomize, ready, theme, themeAs
       </figure>
       <p className="hero-greeting">{settings.name && `${settings.name}님, `}{greeting}.</p>
     </div>
+    {calendar}
     <div className="hero-bottom">
       <span className="art-caption"><span className="art-number">{theme ? 'THEME' : custom ? 'MY ART' : `ART ${art.number}`}</span>{theme ? theme.name : custom ? '내가 담은 풍경' : art.name}<span className="caption-dot">·</span><span className="art-english">{theme ? 'A world of your own' : custom ? 'My own little view' : art.caption}</span></span>
       <button className="art-change" onClick={onCustomize} disabled={!ready}><Palette size={14} />아트 바꾸기<ArrowUpRight size={14} /></button>

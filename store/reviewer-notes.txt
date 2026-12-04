@@ -15,10 +15,11 @@ The right column also includes 오늘의 한자 (daily Hanja): 30 bundled charac
 4. News shows 10 entries initially and adds 10 per click. The sources are Google News KR, the GeekNews FeedBurner RSS and BBC World RSS. Turn sources on/off through 구독 관리 and change keyword/read-state preferences through 뉴스 맞춤 필터.
 5. Use 화면 편집 to change widget visibility/order/width. Hidden widgets retain their data.
 6. Open the footer 개인정보처리방침 link to read the bundled privacy policy.
+7. The mini calendar stays visible over the hero artwork. Click a date to create an all-day or timed event with a title, memo and color. Edit the event, change its date, delete it, and use 삭제 취소 to restore it. Open a second new tab to verify local updates, then reload offline. The calendar uses local dates and has no Google Calendar integration, additional permission or remote API request. Focus mode temporarily hides the mini calendar with the other dashboard controls.
 
 Network: only selected RSS feeds are fetched by the extension. Search and service/article/shortcut links navigate to the destinations requested by the user. All executable code, fonts, artwork and Google product icons are included locally. There is no backend, advertising SDK or analytics SDK.
 
-Local data disclosures: locally processed email, user-generated notes, settings, bookmark URLs and article read state are disclosed in the privacy policy even though they are not sent to the developer. The extension does not use Chrome's history, tabs-reading, webRequest or all-URLs permissions.
+Local data disclosures: locally processed email, user-generated notes, calendar events (title, date, time, memo and color), settings, bookmark URLs and article read state are disclosed in the privacy policy even though they are not sent to the developer. The extension does not use Chrome's history, tabs-reading, webRequest or all-URLs permissions.
 
 Third-party availability: RSS sources may temporarily fail; cached results remain visible with an error message and refresh control. No artificial news is included in the release.
 
