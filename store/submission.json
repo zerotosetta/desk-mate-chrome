@@ -10,22 +10,24 @@
   "publisherAccount": null,
   "developerContact": null,
   "privacyPolicyUrl": null,
-  "singlePurpose": "Chrome 새 탭을 사용자가 직접 꾸미고, 자주 쓰는 검색·사이트·뉴스·달력·메모·할 일을 한 화면에서 이용하는 개인 새 탭 대시보드입니다.",
+  "singlePurpose": "Chrome 새 탭을 사용자가 직접 꾸미고, 자주 쓰는 검색·사이트·날씨·뉴스·달력·메모·할 일을 한 화면에서 이용하는 개인 새 탭 대시보드입니다.",
   "permissionJustifications": {
-    "storage": "메모, 일정, 할 일, 사용자가 등록한 바로가기, 테마·이미지·배치 설정과 RSS 캐시를 chrome.storage.local에 저장하고 같은 프로필의 새 탭 사이에 반영합니다. 자체 서버로 동기화하지 않습니다.",
+    "storage": "메모, 일정, 할 일, 사용자가 등록한 바로가기, 테마·이미지·배치 설정, 날씨 지역·대략적인 좌표와 RSS·날씨 캐시를 chrome.storage.local에 저장하고 같은 프로필의 새 탭 사이에 반영합니다. 자체 서버로 동기화하지 않습니다.",
+    "geolocation (optional)": "현재 위치 사용 버튼을 눌렀을 때만 선택적 권한을 요청합니다. 기기 위치를 한 번 확인하고 좌표를 소수점 둘째 자리로 반올림해 저장한 뒤 Open-Meteo 날씨 조회에 사용합니다. 원래 상세 좌표는 저장·전송하지 않고 위치 이력을 추적하지 않습니다. 권한 없이 도시 검색으로도 연결할 수 있으며 위치 삭제 시 권한을 해제합니다.",
     "identity": "새 탭의 계정 메뉴에서 현재 Chrome 프로필을 표시하기 위해 chrome.identity.getProfileUserInfo({accountStatus:'ANY'})를 사용합니다. 이 배포본에는 OAuth Client ID가 없으며 getAuthToken 기반 프로필 연결은 활성화되지 않습니다.",
     "identity.email": "계정 메뉴에 Chrome 프로필의 로그인 이메일을 표시합니다. 이메일과 계정 식별자는 메모리에서만 처리하고 저장하거나 개발자 서버로 전송하지 않습니다.",
     "favicon": "사용자가 직접 등록한 사이트 바로가기에 Chrome의 _favicon 엔드포인트로 사이트 아이콘을 표시합니다. 방문 기록 API는 사용하지 않습니다.",
     "hostPermissions": "news.google.com, feeds.feedburner.com, feeds.bbci.co.uk의 지정 RSS를 직접 받아 새 탭 뉴스 위젯에 표시합니다. 사용자가 선택한 소스만 요청하고 credentials:'omit'을 사용합니다. 메모, 일정, 계정 정보, 바로가기 목록과 개인화 키워드는 RSS 서버에 보내지 않습니다."
   },
   "remoteCode": false,
-  "remoteCodeExplanation": "모든 JavaScript, CSS, 폰트와 내장 아트는 패키지에 포함됩니다. 원격 RSS는 데이터로만 파싱하며 스크립트를 실행하지 않습니다.",
+  "remoteCodeExplanation": "모든 JavaScript, CSS, 폰트와 내장 아트는 패키지에 포함됩니다. 원격 RSS와 Open-Meteo 날씨·도시 JSON은 데이터로만 파싱하며 스크립트를 실행하지 않습니다. Open-Meteo 요청은 공개 CORS API로 처리해 추가 호스트 권한을 요구하지 않습니다.",
   "dataUse": {
     "personallyIdentifiableInformation": "Chrome 프로필 이메일과 식별자를 메모리에서 표시하고 사용자가 입력한 닉네임을 로컬에 저장합니다.",
     "webHistory": "사용자가 등록한 바로가기·북마크 URL과 이 확장 프로그램 안에서 연 기사의 URL·읽음 시각만 로컬에 저장합니다. 다른 웹사이트의 방문 기록은 읽지 않습니다.",
     "userActivity": "새 탭 안에서 기사를 열거나 직접 읽음 표시한 동작, 할 일 완료와 화면 설정을 기능 제공 목적으로 로컬에 저장합니다. 외부 분석·광고 추적은 없습니다.",
     "websiteContent": "사용자가 작성한 메모·일정(제목·날짜·시간·메모·색상)·할 일·직접 선택한 이미지, 저장한 RSS 기사 정보를 로컬에서 처리합니다. 일반 웹페이지의 본문이나 양식을 수집하지 않습니다.",
-    "notUsed": ["health", "financialAndPayment", "authenticationSecrets", "personalCommunicationsFromOtherServices", "preciseLocation"],
+    "location": "선택적 기기 위치 기능은 상세 좌표를 메모리에서 반올림한 뒤 폐기합니다. 저장된 도시 및 대략적인 좌표는 날씨 표시·효과에만 사용합니다. Open-Meteo에는 대략적인 좌표와 사용자가 실행한 도시 검색어를 전송합니다. 위치 삭제로 로컬 좌표와 날씨 캐시를 제거합니다.",
+    "notUsed": ["health", "financialAndPayment", "authenticationSecrets", "personalCommunicationsFromOtherServices"],
     "noSale": true,
     "onlySinglePurposeUse": true,
     "noCreditOrLendingUse": true

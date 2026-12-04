@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { CircleAlert, Leaf, Maximize2, Minimize2, PanelsTopLeft, SlidersHorizontal } from 'lucide-react'
 import { useWorkspace } from './hooks/useWorkspace'
+import { useWeather } from './hooks/useWeather'
+import { WeatherEffects } from './components/WeatherEffects'
+import { WeatherButton, WeatherDialog } from './components/WeatherControl'
+import type { WeatherEffect } from './lib/weather'
 import { Hero } from './components/Hero'
 import { GoogleSearch } from './components/GoogleSearch'
 import { GoogleToolbar } from './components/GoogleToolbar'
@@ -26,10 +30,13 @@ import './Personalization.css'
 import './Themes.css'
 import './Hero.css'
 import './components/CalendarOverlay.css'
+import './components/Weather.css'
 
 export default function App() {
   const workspace = useWorkspace()
-  const [dialog, setDialog] = useState<'customize' | 'feeds' | 'layout' | 'themes' | null>(null)
+  const [dialog, setDialog] = useState<'customize' | 'feeds' | 'layout' | 'themes' | 'weather' | null>(null)
+  const weather = useWeather(workspace.weatherPreferences, workspace.ready)
+  const [weatherPreview, setWeatherPreview] = useState<WeatherEffect | null>(null)
   const [focused, setFocused] = useState(false)
   const [today, setToday] = useState(() => new Date())
   useEffect(() => {
@@ -51,6 +58,7 @@ export default function App() {
   </div>
   return <div className={`app theme-${workspace.settings.accent} ${workspace.activeTheme ? 'theme-set' : ''} ${focused ? 'focus-mode' : ''}`} style={workspace.activeTheme ? themeStyle(workspace.activeTheme.design) : undefined} data-theme-id={workspace.activeTheme?.id}>
     {workspace.activeTheme && <div className="theme-page-backdrop" aria-hidden="true" style={themeBackdropStyle(workspace.activeTheme.design, workspace.themeAssets)} />}
+    <WeatherEffects effect={dialog === 'weather' && weatherPreview ? weatherPreview : weather.effect} intensity={workspace.weatherPreferences.intensity} />
     <a className="skip-link" href="#main">본문으로 건너뛰기</a>
     <div className="page-shell">
       <header className="topbar google-topbar">
@@ -58,7 +66,7 @@ export default function App() {
         <GoogleToolbar />
       </header>
       <div className="workspace-toolbar">
-        <time className="header-date" dateTime={today.toLocaleDateString('en-CA')}>{today.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}</time>
+        <div className="workspace-date-weather"><time className="header-date" dateTime={today.toLocaleDateString('en-CA')}>{today.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}</time><WeatherButton workspace={workspace} weather={weather} onClick={() => { setWeatherPreview(null); setDialog('weather') }} /></div>
         <div className="header-actions"><button className={`icon-button focus-button ${focused ? 'active' : ''}`} aria-label={focused ? '집중 모드 종료' : '집중 모드'} aria-pressed={focused} title={focused ? '집중 모드 종료 (Esc)' : '집중 모드'} onClick={() => setFocused(value => !value)}>{focused ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button><button className="customize-button layout-button" aria-label="화면 편집" title="화면 편집" disabled={!workspace.ready} onClick={() => setDialog('layout')}><PanelsTopLeft size={15} /><span>화면 편집</span></button><button className="customize-button" disabled={!workspace.ready} onClick={() => setDialog('customize')}><SlidersHorizontal size={15} />내 공간 꾸미기</button></div>
       </div>
       {(workspace.saveError || workspace.loadError) && <div className="storage-error" role="alert"><CircleAlert size={17} /><span>{workspace.loadError ? '저장된 데이터를 불러오지 못했어요. 페이지를 다시 열어 주세요.' : '변경 내용을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.'}</span><button onClick={workspace.loadError ? () => window.location.reload() : workspace.retry}>다시 시도</button></div>}
@@ -75,5 +83,6 @@ export default function App() {
     {dialog === 'feeds' && <FeedsDialog workspace={workspace} onClose={() => setDialog(null)} />}
     {dialog === 'layout' && <LayoutDialog workspace={workspace} onClose={() => setDialog(null)} />}
     {dialog === 'themes' && <ThemeDialog workspace={workspace} onClose={() => setDialog(null)} />}
+    {dialog === 'weather' && <WeatherDialog workspace={workspace} weather={weather} preview={weatherPreview} onPreview={setWeatherPreview} onClose={() => { setWeatherPreview(null); setDialog(null) }} />}
   </div>
 }

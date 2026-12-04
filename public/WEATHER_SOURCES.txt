@@ -1,0 +1,28 @@
+Weather data and location search — 틈 / teum
+Updated: 2026-12-04
+
+Weather data: Open-Meteo, https://open-meteo.com/
+Forecast API: https://open-meteo.com/en/docs
+Geocoding API: https://open-meteo.com/en/docs/geocoding-api
+Location data is based on GeoNames: https://www.geonames.org/
+Open-Meteo data licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Licence details: https://open-meteo.com/en/licence
+GeoNames licence: CC BY 4.0, https://www.geonames.org/about.html
+
+Teum translates WMO weather labels into Korean, rounds displayed temperatures,
+rounds saved/requested coordinates to two decimal places and renders ambient
+rain, snow or fog according to the current weather code. No weather imagery
+or remote executable code is downloaded. Current conditions are based on
+15-minute weather model data, not a guaranteed observation at the user's home.
+
+API service access is separate from the data licence. The public Open-Meteo API
+is for non-commercial use and is rate limited. Commercial use requires the
+appropriate service subscription and endpoint/authentication configuration.
+Terms/privacy: https://open-meteo.com/en/terms
+Service plans: https://open-meteo.com/en/pricing
+
+The optional device-location permission is requested only from the location
+button. City search works without that permission. Requests omit credentials
+and referrers. Approximate coordinates and city search queries are sent to
+Open-Meteo; selected location and the last weather response are kept locally.
+See privacy.html for retention and deletion controls.
