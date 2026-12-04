@@ -7,6 +7,8 @@ it('repairs invalid appearance preferences without allowing external image or CS
   expect(parseThemeDesign({ heroTextColor: '#ABCDEF' }).calendarTextColor).toBe('#abcdef')
   expect(parseThemeDesign({ heroTextColor: '#ABCDEF', calendarTextColor: 'url(https://evil.example)' }).calendarTextColor).toBe('#abcdef')
   expect(parseThemeDesign({ heroTextColor: '#ABCDEF', calendarTextColor: '#123456' })).toMatchObject({ heroTextColor: '#abcdef', calendarTextColor: '#123456' })
+  expect(parseThemeDesign({ calendarTextColor: '#10263b' })).toMatchObject({ calendarSaturdayColor: '#1452a3', calendarSundayColor: '#aa1d34' })
+  expect(parseThemeDesign({ calendarTextColor: '#ffffff', calendarSaturdayColor: '#ABCDEF', calendarSundayColor: 'var(--injected)' })).toMatchObject({ calendarSaturdayColor: '#abcdef', calendarSundayColor: '#ffabb3' })
   const design = parseThemeDesign({ backgroundColor: 'red; background:url(https://evil.example)', mainImage: 'javascript:alert(1)', bodyFont: 'remote-font', heroShade: Infinity, backgroundOpacity: 999, textColor: '#ABCDEF' })
   expect(design).toMatchObject({ backgroundColor: BASE_DESIGN.backgroundColor, mainImage: BASE_DESIGN.mainImage, bodyFont: BASE_DESIGN.bodyFont, heroShade: BASE_DESIGN.heroShade, backgroundOpacity: 100, textColor: '#abcdef' })
   for (const source of ['https://example.com/photo.png', '../secret', 'data:image/svg+xml,<svg/>', 'theme-asset:bad']) expect(isThemeImage(source)).toBe(false)

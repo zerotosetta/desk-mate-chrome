@@ -1,17 +1,20 @@
 .hero .hero-content { padding-right: 284px; }
 .hero .daily-wisdom { max-width: 760px; }
-.hero-calendar { position: absolute; top: 28px; right: 30px; width: 224px; color: var(--calendar-ink, #172b16); font-family: var(--font-body, inherit); }
-.hero-custom .hero-calendar { --calendar-ink: #fff; }
+.hero-calendar { --calendar-default-shadow: 0 1px 1px #ffffffeb, 0 -1px 1px #ffffffeb, 1px 0 1px #ffffffeb, -1px 0 1px #ffffffeb; position: absolute; top: 28px; right: 30px; width: 224px; color: var(--calendar-ink, #172b16); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-weight: 600; }
+.hero-calendar button, .hero-calendar h2, .calendar-weekdays > span, .theme-preview-calendar span { font-family: inherit; text-shadow: var(--calendar-shadow, var(--calendar-default-shadow, none)); }
+.hero-custom .hero-calendar { --calendar-ink: #fff; --calendar-saturday-ink: #9bd5ff; --calendar-sunday-ink: #ffabb3; --calendar-default-shadow: 0 1px 1px #111827eb, 0 -1px 1px #111827eb, 1px 0 1px #111827eb, -1px 0 1px #111827eb; }
 .calendar-month-heading { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 6px; }
-.calendar-month-heading h2 { color: inherit; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.calendar-month-heading h2 { color: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .calendar-month-heading > div { display: flex; }
 .hero-calendar .calendar-month-heading .icon-button { width: 25px; height: 27px; color: inherit; background: transparent; }
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-.calendar-weekdays { margin-bottom: 5px; opacity: .7; text-align: center; font-size: 9px; }
-.calendar-date { height: 25px; padding: 2px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
-.calendar-date.outside-month { opacity: .5; }
-.calendar-date:hover > span:first-child, .calendar-date.is-today > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.calendar-weekdays { margin-bottom: 5px; text-align: center; font-size: 11px; }
+.calendar-date { height: 27px; padding: 2px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: inherit; font-size: 14px; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+.calendar-date.outside-month { opacity: .75; }
+.calendar-date:hover > span:first-child, .calendar-date.is-today > span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .calendar-date.is-today { font-weight: 700; }
+.calendar-saturday { color: var(--calendar-saturday-ink, #1452a3); --calendar-shadow: var(--calendar-saturday-shadow, var(--calendar-default-shadow, none)); }
+.calendar-sunday { color: var(--calendar-sunday-ink, #aa1d34); --calendar-shadow: var(--calendar-sunday-shadow, var(--calendar-default-shadow, none)); }
 .calendar-date-dots { display: flex; gap: 2px; height: 3px; }
 .event-blue { --event-color: #4386d1; }
 .event-sage { --event-color: #6b9b58; }
@@ -62,7 +65,7 @@
   .hero .hero-content, .focus-mode .hero .hero-content { padding-right: 23px; }
   .hero-calendar { position: relative; inset: auto; width: min(224px, calc(100% - 46px)); align-self: flex-end; margin: 8px 23px 24px; }
   .hero-wibee .hero-content { padding-bottom: 18px; }
-  .hero-wibee .hero-art, .hero-wibee .hero-shade { height: 320px; }
+  .hero-wibee .hero-art, .hero-wibee .hero-shade { height: 340px; }
   .focus-mode .hero-wibee .hero-content { padding-bottom: 210px; }
   .focus-mode .hero-wibee .hero-art, .focus-mode .hero-wibee .hero-shade { height: 230px; }
   .calendar-dialog .dialog-content { padding: 22px 18px; }

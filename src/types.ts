@@ -58,6 +58,8 @@ export interface ThemeDesign {
   heroShade: number
   heroTextColor: string
   calendarTextColor: string
+  calendarSaturdayColor: string
+  calendarSundayColor: string
   surfaceColor: string
   textColor: string
   accentColor: string
