@@ -18,6 +18,7 @@ export const THEME_FONTS: { id: ThemeFont; name: string; family: string }[] = [
 export const THEME_PATTERNS: { id: ThemePattern; name: string }[] = [{ id: 'stars', name: '별자리' }, { id: 'leaves', name: '엘프의 잎사귀' }, { id: 'runes', name: '마법진' }, { id: 'scales', name: '용의 비늘' }, { id: 'honeycomb', name: '벌집' }]
 export const BASE_DESIGN: ThemeDesign = {
   calendarSaturdayColor: '#c5d9ed', calendarSundayColor: '#e9bdc3',
+  calendarTransparency: 86, calendarBlur: 12,
   backgroundMode: 'pattern', backgroundColor: '#0c211d', backgroundPattern: 'leaves', backgroundImage: null, backgroundOpacity: 12,
   mainImage: 'themes/moonwood.png', heroShade: 32, heroTextColor: '#f4f3dc', calendarTextColor: '#f5f4ee', surfaceColor: '#17312b', textColor: '#e4eddd', accentColor: '#b6d796', bodyFont: 'batang', headingFont: 'cinzel',
 }
@@ -48,6 +49,8 @@ export function parseThemeDesign(value: unknown): ThemeDesign {
     calendarTextColor,
     calendarSaturdayColor: color(data.calendarSaturdayColor, BASE_DESIGN.calendarSaturdayColor),
     calendarSundayColor: color(data.calendarSundayColor, BASE_DESIGN.calendarSundayColor),
+    calendarTransparency: numberIn(data.calendarTransparency, 0, 100, luminance(calendarTextColor) > 0.5 ? BASE_DESIGN.calendarTransparency : 78),
+    calendarBlur: numberIn(data.calendarBlur, 0, 30, BASE_DESIGN.calendarBlur),
     textColor: color(data.textColor, BASE_DESIGN.textColor), accentColor: color(data.accentColor, BASE_DESIGN.accentColor),
     bodyFont: font(data.bodyFont, BASE_DESIGN.bodyFont), headingFont: font(data.headingFont, BASE_DESIGN.headingFont),
   }
@@ -84,9 +87,12 @@ function luminance(color: string): number {
 }
 export function contrastRatio(first: string, second: string): number { const a = luminance(first); const b = luminance(second); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) }
 export function themeStyle(design: ThemeDesign): CSSProperties {
+  const calendarOpacity = (100 - design.calendarTransparency) / 100
   return {
     '--calendar-saturday-ink': design.calendarSaturdayColor, '--calendar-sunday-ink': design.calendarSundayColor,
-    '--calendar-glass-tint': luminance(design.calendarTextColor) > 0.5 ? '#10202e24' : '#ffffff38', '--calendar-glass-solid': luminance(design.calendarTextColor) > 0.5 ? '#1c2d3b' : '#f5f7f9',
+    '--calendar-glass-tint': `rgb(${luminance(design.calendarTextColor) > 0.5 ? '16 32 46' : '255 255 255'} / ${calendarOpacity})`,
+    '--calendar-glass-sheen': `rgb(255 255 255 / ${calendarOpacity / 2})`,
+    '--calendar-glass-solid': luminance(design.calendarTextColor) > 0.5 ? '#1c2d3b' : '#f5f7f9',
     '--theme-bg': design.backgroundColor, '--surface': design.surfaceColor, '--surface-soft': mixColor(design.accentColor, design.surfaceColor, 0.08),
     '--ink': design.textColor, '--muted': mixColor(design.textColor, design.surfaceColor, 0.74), '--subtle': mixColor(design.textColor, design.surfaceColor, 0.6),
     '--border': mixColor(design.textColor, design.surfaceColor, 0.18), '--accent': design.accentColor, '--accent-light': mixColor(design.accentColor, design.surfaceColor, 0.15),

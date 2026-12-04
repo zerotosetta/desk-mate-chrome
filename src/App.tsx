@@ -17,7 +17,7 @@ import { CalendarOverlay } from './components/CalendarOverlay'
 import { CalendarGlassFilter } from './components/CalendarGlassFilter'
 import { groupSidebarWidgets } from './lib/personalization'
 import type { WidgetConfig } from './types'
-import { themeBackdropStyle, themeStyle } from './lib/themes'
+import { BASE_DESIGN, themeBackdropStyle, themeStyle } from './lib/themes'
 import '@fontsource/gowun-batang/400.css'
 import '@fontsource/gowun-batang/700.css'
 import '@fontsource/gowun-dodum/400.css'
@@ -51,7 +51,7 @@ export default function App() {
     {widget.id === 'hanja' && <HanjaPanel />}
   </div>
   return <div className={`app theme-${workspace.settings.accent} ${workspace.activeTheme ? 'theme-set' : ''} ${focused ? 'focus-mode' : ''}`} style={workspace.activeTheme ? themeStyle(workspace.activeTheme.design) : undefined} data-theme-id={workspace.activeTheme?.id}>
-    <CalendarGlassFilter />
+    <CalendarGlassFilter blur={workspace.activeTheme?.design.calendarBlur ?? BASE_DESIGN.calendarBlur} />
     {workspace.activeTheme && <div className="theme-page-backdrop" aria-hidden="true" style={themeBackdropStyle(workspace.activeTheme.design, workspace.themeAssets)} />}
     <a className="skip-link" href="#main">본문으로 건너뛰기</a>
     <div className="page-shell">

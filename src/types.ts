@@ -60,6 +60,8 @@ export interface ThemeDesign {
   calendarTextColor: string
   calendarSaturdayColor: string
   calendarSundayColor: string
+  calendarTransparency: number
+  calendarBlur: number
   surfaceColor: string
   textColor: string
   accentColor: string

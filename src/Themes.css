@@ -90,6 +90,11 @@
 .theme-fields label { display: flex; flex-direction: column; gap: 8px; color: var(--muted, #748367); font-size: 12px; }
 .theme-fields input:not([type=color], [type=range], [type=file]), .theme-fields select { font: inherit; font-size: 12px; width: 100%; min-width: 0; color: var(--ink); background: var(--surface, #fffefa); border: 1px solid var(--border); border-radius: 7px; padding: 10px; }
 .theme-fields input[type=range] { accent-color: var(--accent); width: 100%; }
+.theme-glass-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.theme-glass-presets button { padding: 11px 8px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink); font-size: 12px; }
+.theme-glass-presets button:hover, .theme-glass-presets button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-light); }
+.theme-glass-presets small { display: block; margin-top: 5px; font-size: 9px; color: var(--muted); }
+.calendar-glass-controls .theme-field-hint { margin-top: -7px; }
 .theme-fields fieldset { display: flex; flex-direction: column; gap: 15px; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 0; min-width: 0; }
 .theme-fields legend { color: var(--ink); font-size: 12px; padding: 0 7px; }
 .theme-fields label > span:not(:only-child) { font-size: 11px; }
@@ -113,7 +118,7 @@
 .theme-preview-hero { position: relative; min-height: 158px; padding: 21px 138px 21px 18px; display: flex; flex-direction: column; gap: 10px; border-radius: 9px; background-size: cover; background-position: center; color: var(--hero-ink); text-shadow: var(--hero-shadow); }
 .theme-preview-hero > strong { font: 32px/1.1 var(--font-display); }
 .theme-preview-hero > span { font-size: 12px; font-family: var(--font-display); }
-.theme-preview-calendar { position: absolute; top: 16px; right: 12px; width: 112px; padding: 8px; color: var(--calendar-ink); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-size: 9px; font-weight: 600; text-align: center; }
+.theme-preview-calendar { --calendar-glass-filter: url("#calendar-glass-preview"); position: absolute; top: 16px; right: 12px; width: 112px; padding: 8px; color: var(--calendar-ink); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-size: 9px; font-weight: 600; text-align: center; }
 .theme-preview-calendar > div { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px 1px; }
 .theme-preview-calendar > div:first-child { margin-bottom: 7px; }
 .theme-preview-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 14px; }

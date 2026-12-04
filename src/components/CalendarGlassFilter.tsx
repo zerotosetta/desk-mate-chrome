@@ -1,11 +1,11 @@
 // Only the backdrop is refracted; calendar text and controls remain sharp.
-export function CalendarGlassFilter() {
+export function CalendarGlassFilter({ id = 'calendar-glass-refraction', blur }: { id?: string; blur: number }) {
   return <svg className="calendar-glass-filter" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
-      <filter id="calendar-glass-refraction" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
         <feImage href="art/calendar-lens.svg" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lens" />
         <feColorMatrix in="lens" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 1 0 0" result="rim" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation="12" edgeMode="duplicate" result="softBackdrop" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation={blur} edgeMode="duplicate" result="softBackdrop" />
         <feComposite in="softBackdrop" in2="rim" operator="out" result="softCenter" />
         <feComposite in="SourceGraphic" in2="rim" operator="in" result="clearRim" />
         <feComposite in="softCenter" in2="clearRim" operator="arithmetic" k2="1" k3="1" result="glass" />
