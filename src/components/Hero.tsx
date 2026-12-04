@@ -27,7 +27,7 @@ export function Hero({ settings, customImage, onCustomize, ready, theme, themeAs
   const hour = now.getHours()
   const greeting = hour < 6 ? '고요한 새벽이에요' : hour < 12 ? '좋은 아침이에요' : hour < 18 ? '여유로운 오후 보내세요' : '오늘 하루도 수고했어요'
   const wisdom = dailyWisdom(now)
-  return <section className={`hero ${theme ? 'hero-theme' : custom ? 'hero-custom' : ''}`} aria-label="나만의 아트">
+  return <section className={`hero ${theme ? 'hero-theme' : custom ? 'hero-custom' : ''} ${theme?.design.mainImage === 'themes/woori-wibee.png' ? 'hero-wibee' : ''}`} aria-label="나만의 아트">
     <img className="hero-art" src={theme ? themeImage(theme.design.mainImage, themeAssets) || 'art/grove.svg' : custom ? customImage : art.file} alt="" />
     {(theme || custom) && <div className="hero-shade" style={{ opacity: (theme ? theme.design.heroShade : settings.imageShade) / 100 }} />}
     <div className="hero-content">

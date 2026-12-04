@@ -133,6 +133,8 @@ Google product icons are included as navigation labels for the corresponding ser
 
 Fantasy illustrations are generated assets; provenance: themes/GENERATED.json. Built-in landscape SVGs, background patterns and the teum icon are project-created assets.
 
+The Woori/Wibee concept illustration is generated using the character identity shown on Woori Bank's official character page as a reference. Woori Bank brand colors follow its published CI guide. Woori/Wibee names, marks and character rights belong to their respective owners; this independent extension is not an official or endorsed Woori Bank product. Source URLs and generation prompt: themes/GENERATED.json.
+
 === Daily sayings ===
 Korean renderings of historical quotations and traditional Korean-language proverbs are bundled locally. Sources, historical editions and editorial notes are listed in DAILY_WISDOM_SOURCES.md. No third-party quote API dataset or modern Korean translation is included.
 

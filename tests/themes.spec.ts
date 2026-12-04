@@ -22,7 +22,7 @@ test.beforeEach(async ({ context, page }) => {
   await expect(page.getByRole('button', { name: '내 공간 꾸미기', exact: true })).toBeEnabled()
 })
 
-test('four complete presets persist and restore the original artwork, colors and content', async ({ page }) => {
+test('five complete presets persist and restore the original artwork, colors and content', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.getByRole('button', { name: '첫 메모 쓰기', exact: true }).click()
@@ -36,6 +36,7 @@ test('four complete presets persist and restore the original artwork, colors and
     ['moonwood', '달빛 엘프의 숲', 'themes/moonwood.png', 'Gowun Batang', 'rgb(12, 33, 29)'],
     ['stararchive', '별의 마법서고', 'themes/stararchive.png', 'Gowun Dodum', 'rgb(19, 24, 44)'],
     ['dragonkeep', '황금빛 용의 성', 'themes/dragonkeep.png', 'Gowun Batang', 'rgb(240, 230, 208)'],
+    ['wooriwibee', '위비와 푸른 아침', 'themes/woori-wibee.png', 'Gowun Dodum', 'rgb(239, 248, 253)'],
   ]) {
     await page.getByRole('button', { name: `${name} 적용`, exact: true }).click()
     await expect(page.locator('.app')).toHaveAttribute('data-theme-id', `preset:${id}`)
@@ -175,4 +176,21 @@ test('theme collection and editor fit a narrow screen, keep previews local and s
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: '아트 바꾸기', exact: true })).toBeFocused()
   await page.screenshot({ path: 'artifacts/theme-nature-mobile.png', fullPage: true })
+  await openThemes(page)
+  await page.getByRole('button', { name: '위비와 푸른 아침 적용', exact: true }).click()
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await expect(page.locator('.hero')).toHaveClass(/hero-wibee/)
+  const quote = (await page.locator('.daily-wisdom').boundingBox())!
+  const artwork = (await page.locator('.hero-art').boundingBox())!
+  expect(quote.y + quote.height).toBeLessThan(artwork.y)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: 'artifacts/woori/theme-mobile.png', fullPage: true })
+  await openThemes(page)
+  await page.getByRole('button', { name: '위비와 푸른 아침 복제', exact: true }).click()
+  await expect(page.getByRole('combobox', { name: '배경 패턴', exact: true })).toHaveValue('honeycomb')
+  await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('.hero')).toHaveClass(/hero-wibee/)
+  await expect(page.locator('.hero-art')).toHaveAttribute('src', 'themes/woori-wibee.png')
 })

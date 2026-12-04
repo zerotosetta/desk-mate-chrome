@@ -93,7 +93,7 @@ export function ThemeDialog({ workspace, onClose }: { workspace: Workspace; onCl
       try { if (await workspace.saveTheme(deleted.theme, [])) { if (deleted.wasActive) await workspace.applyTheme(deleted.theme.id); setDeleted(null); setNotice('삭제한 세트를 복원했어요.') } }
       finally { setBusy(false) }
     }}><Undo2 size={13} />테마 삭제 취소</button></div>}
-    <section className="theme-collection"><div className="theme-section-title"><h3>자연과 판타지 컬렉션</h3><span>FOUR LITTLE WORLDS</span></div><div className="theme-card-grid">{THEME_PRESETS.map(theme => card(theme, true))}</div></section>
+    <section className="theme-collection"><div className="theme-section-title"><h3>추천 테마 컬렉션</h3><span>{THEME_PRESETS.length} LITTLE WORLDS</span></div><div className="theme-card-grid">{THEME_PRESETS.map(theme => card(theme, true))}</div></section>
     <section className="theme-collection"><div className="theme-section-title"><h3>내 테마 세트 <span>{workspace.themes.length}</span></h3><span>MY COLLECTION</span></div>{workspace.themes.length > 0 ? <div className="theme-card-grid">{workspace.themes.map(theme => card(theme, false))}</div> : <div className="theme-empty"><Palette size={22} /><p>기본 세트를 복제하거나, 좋아하는 조합을 새로 저장해 보세요.</p></div>}</section>
     {draft && <div ref={editor} className="theme-editor">
       <div className="theme-section-title"><h3>{workspace.themes.some(theme => theme.id === draft.id) ? '세트 수정' : '새로운 세트'}</h3><button className="icon-button" aria-label="테마 편집 취소" disabled={working} onClick={() => { ++assetVersion.current; setDraft(null); setUploads({}); setError('') }}><X size={18} /></button></div>

@@ -6,6 +6,7 @@ export const THEME_ART = [
   { value: 'themes/moonwood.png', name: '달빛 엘프의 숲' },
   { value: 'themes/stararchive.png', name: '별의 마법서고' },
   { value: 'themes/dragonkeep.png', name: '황금빛 용의 성' },
+  { value: 'themes/woori-wibee.png', name: '위비와 푸른 아침' },
   { value: 'art/grove.svg', name: '고요한 숲' }, { value: 'art/dunes.svg', name: '사막의 오후' }, { value: 'art/tide.svg', name: '푸른 여운' },
 ] as const
 export const THEME_FONTS: { id: ThemeFont; name: string; family: string }[] = [
@@ -14,7 +15,7 @@ export const THEME_FONTS: { id: ThemeFont; name: string; family: string }[] = [
   { id: 'dodum', name: '고운돋움 · 부드러운 고딕', family: "'Gowun Dodum', 'Malgun Gothic', sans-serif" },
   { id: 'cinzel', name: 'Cinzel + 고운바탕 · 고전적인 장식체', family: "'Cinzel', 'Gowun Batang', serif" },
 ]
-export const THEME_PATTERNS: { id: ThemePattern; name: string }[] = [{ id: 'stars', name: '별자리' }, { id: 'leaves', name: '엘프의 잎사귀' }, { id: 'runes', name: '마법진' }, { id: 'scales', name: '용의 비늘' }]
+export const THEME_PATTERNS: { id: ThemePattern; name: string }[] = [{ id: 'stars', name: '별자리' }, { id: 'leaves', name: '엘프의 잎사귀' }, { id: 'runes', name: '마법진' }, { id: 'scales', name: '용의 비늘' }, { id: 'honeycomb', name: '벌집' }]
 export const BASE_DESIGN: ThemeDesign = {
   backgroundMode: 'pattern', backgroundColor: '#0c211d', backgroundPattern: 'leaves', backgroundImage: null, backgroundOpacity: 12,
   mainImage: 'themes/moonwood.png', heroShade: 32, heroTextColor: '#f4f3dc', surfaceColor: '#17312b', textColor: '#e4eddd', accentColor: '#b6d796', bodyFont: 'batang', headingFont: 'cinzel',
@@ -24,6 +25,7 @@ export const THEME_PRESETS: ThemeSet[] = [
   { id: 'preset:moonwood', name: '달빛 엘프의 숲', description: '은빛 달과 깊은 초록, 잎사귀 사이의 작은 휴식.', updatedAt: 0, design: { ...BASE_DESIGN } },
   { id: 'preset:stararchive', name: '별의 마법서고', description: '별을 읽는 서재, 남보라색 밤과 오래된 황동빛.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#13182c', backgroundPattern: 'runes', mainImage: 'themes/stararchive.png', heroTextColor: '#fff2d6', surfaceColor: '#202740', textColor: '#e6e8f7', accentColor: '#dfc086', bodyFont: 'dodum', headingFont: 'cinzel', backgroundOpacity: 10 } },
   { id: 'preset:dragonkeep', name: '황금빛 용의 성', description: '새벽의 성채, 따뜻한 양피지와 금빛 비늘의 기록.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#f0e6d0', backgroundPattern: 'scales', mainImage: 'themes/dragonkeep.png', heroTextColor: '#fff6e3', surfaceColor: '#fff7e8', textColor: '#4a3828', accentColor: '#865027', bodyFont: 'batang', headingFont: 'batang', backgroundOpacity: 9, heroShade: 44 } },
+  { id: 'preset:wooriwibee', name: '위비와 푸른 아침', description: '우리은행 블루와 위비, 맑은 하늘 아래 기분 좋은 시작.', updatedAt: 0, design: { ...BASE_DESIGN, backgroundColor: '#eff8fd', backgroundPattern: 'honeycomb', backgroundOpacity: 6, mainImage: 'themes/woori-wibee.png', heroShade: 0, heroTextColor: '#005187', surfaceColor: '#ffffff', textColor: '#163e59', accentColor: '#0067ac', bodyFont: 'dodum', headingFont: 'dodum' } },
 ]
 export const isHexColor = (value: unknown): value is string => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value)
 export const isThemeImage = (value: unknown): value is string => typeof value === 'string' && (THEME_ART.some(art => art.value === value) || /^theme-asset:[\da-f]{64}$/.test(value))
@@ -97,6 +99,7 @@ export function themeBackdropStyle(design: ThemeDesign, assets: Record<string, T
     leaves: '<path d="M-12 120 120-12M20 88C0 67 16 52 38 70c15 21-2 33-18 18Zm29-29C29 38 45 23 67 41c15 21-2 33-18 18Zm-14 14c22 0 36 12 30 31-23 5-35-7-30-31Zm29-29c22 0 36 12 30 31-23 5-35-7-30-31Z"/>',
     runes: '<circle cx="60" cy="60" r="36"/><circle cx="60" cy="60" r="27"/><path d="m60 18 36 62H24Zm0 84L24 40h72ZM60 5v9m0 92v9M5 60h9m92 0h9"/>',
     scales: '<path d="M0 0q30 0 30 30Q30 0 60 0q30 0 30 30Q90 0 120 0M-30 30q30 0 30 30 0-30 30-30t30 30q0-30 30-30t30 30q0-30 30-30M0 60q30 0 30 30 0-30 30-30t30 30q0-30 30-30M-30 90q30 0 30 30 0-30 30-30t30 30q0-30 30-30t30 30q0-30 30-30"/>',
+    honeycomb: '<path d="m30 8 26 15v30L30 68 4 53V23Zm60 60 26 15v30l-26 15-26-15V83Zm0-120 26 15v30L90 8 64-7v-30Z"/><circle cx="91" cy="31" r="3"/><circle cx="30" cy="94" r="2"/>',
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="${design.accentColor}" stroke-width="0.8">${motifs[design.backgroundPattern]}</svg>`
   return { backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, backgroundSize: '120px 120px', opacity: design.backgroundOpacity / 100 }

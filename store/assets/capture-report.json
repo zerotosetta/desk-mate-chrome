@@ -16,7 +16,7 @@
       "file": "03-theme-collection.png",
       "width": 1280,
       "height": 800,
-      "description": "자연 테마 1종과 판타지 테마 3종"
+      "description": "자연·판타지·위비로 구성된 추천 테마 5종"
     },
     {
       "file": "04-moonwood.png",
@@ -25,10 +25,10 @@
       "description": "달빛 엘프의 숲 테마를 적용한 실제 새 탭"
     },
     {
-      "file": "05-stararchive.png",
+      "file": "05-woori-wibee.png",
       "width": 1280,
       "height": 800,
-      "description": "별의 마법서고 테마를 적용한 실제 새 탭"
+      "description": "위비와 푸른 아침 테마를 적용한 실제 새 탭"
     }
   ],
   "sources": {

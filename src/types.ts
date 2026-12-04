@@ -45,7 +45,7 @@ export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'ha
 export type WidgetWidth = 4 | 6 | 8 | 12
 export interface WidgetConfig { id: WidgetId; visible: boolean; width: WidgetWidth }
 export type ThemeFont = 'system' | 'batang' | 'dodum' | 'cinzel'
-export type ThemePattern = 'stars' | 'leaves' | 'runes' | 'scales'
+export type ThemePattern = 'stars' | 'leaves' | 'runes' | 'scales' | 'honeycomb'
 export interface ThemeDesign {
   backgroundMode: 'color' | 'pattern' | 'image'
   backgroundColor: string

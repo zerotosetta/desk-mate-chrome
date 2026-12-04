@@ -13,6 +13,24 @@
     {
       "file": "themes/dragonkeep.png",
       "prompt": "Use case: stylized-concept. Asset type: production hero art for a calm Korean Chrome new-tab dashboard, not a UI mockup. Panoramic landscape composition, approximately 3:1. Premium painterly fantasy illustration, fine atmospheric depth and delicate details, refined storybook concept art. Compose the primary architecture and visual interest in the RIGHT two thirds; the LEFT third must be darker, tranquil low-detail negative space for an overlaid clock and white text. Keep important architecture in the middle horizontal band so it survives a wide banner crop. No text, lettering, logos, borders, watermarks, or interface elements. No people in foreground. Scene: a majestic ivory and gold fantasy castle on mountain terraces in warm sunrise, a single elegant distant dragon gliding above the right-side towers. Winding bridges, cliffs, amber clouds, ancient sculptural stone details. Burnished gold, warm sandstone, muted russet and soft peach light. Noble, peaceful, no fighting or fire. Left side is a calm shadowed valley in muted warm brown, providing space for pale text."
+    },
+    {
+      "file": "themes/woori-wibee.png",
+      "date": "2026-12-04",
+      "method": "Built-in image_gen tool",
+      "prompt": "Use case: stylized-concept. Asset type: finished panoramic hero artwork for a calm Korean Chrome new-tab dashboard, NOT a UI mockup. Edit/recompose the attached official Woori Bank Wibee reference into a polished wide scene, about 3:1 aspect ratio. Input image 1 is the exact character identity reference, not the layout: preserve Wibee's tall rounded pear-shaped sky-blue body, TWO blue ball-tipped antennae, TWO black dot eyes, small curved black smile, THREE yellow horizontal belly stripes including the yellow lower belly, pale translucent blue wings, blue arms, and yellow feet. One Wibee only, full body, cheerful and relaxed, standing on a smooth pale-blue floating terrace at x=78%, y=52%, with one arm raised in a friendly small wave. Keep his entire silhouette within the middle 65% of image height so it survives a wide banner crop. Style: refined 3D soft clay illustration with smooth matte materials, subtly dimensional, premium clean Korean character art, soft daylight, delicate ambient shadows. Scene: an airy sky-blue dawn garden with softly layered white and pale-blue cloud terraces, a distant soft luminous horizon and a few tiny translucent honeycomb hexagons near the right edge. Left 58% is quiet very pale icy-blue negative space for a dark-blue clock and daily quote: absolutely no characters, prominent objects, text or high contrast there. Palette: Woori deep blue #0067AC, blue #0083CA, light blue #20C4F4, white #FFFFFF, very pale sky #EFF8FD; yellow only as the character's own accents. Mood welcoming, tranquil, optimistic and tidy. No written text, no bank wordmark, no additional mascots, no buildings, no interface, no letters, no numbers, no watermark. Highest attention to reference character likeness and generous uncluttered space.",
+      "references": {
+        "colors": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0056",
+        "character": "https://spot.wooribank.com/pot/Dream?withyou=BPBKI0057",
+        "characterImage": "https://spot.wooribank.com/img/section/nbp/images/ba-1401-wibee.svg"
+      },
+      "palette": {
+        "deepBlue": "#0067AC",
+        "blue": "#0083CA",
+        "lightBlue": "#20C4F4",
+        "white": "#FFFFFF"
+      },
+      "note": "Independently generated Wibee concept scene; not an official or endorsed Woori Bank illustration. Brand and character rights remain with their respective owners."
     }
   ]
 }

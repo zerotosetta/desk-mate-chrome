@@ -14,10 +14,10 @@ it('preserves saved set identities and rejects malformed library entries', () =>
   expect(parseThemeSet({ id: 'user:11111111-1111-1111-1111-111111111111', name: '  나의 테마  ', design: BASE_DESIGN })).toMatchObject({ name: '나의 테마', updatedAt: 0, design: BASE_DESIGN })
   expect(parseThemeSet({ id: 'user:11111111-1111-1111-1111-111111111111', name: ' ', design: BASE_DESIGN })).toBeNull()
 })
-it('includes the requested natural set and three distinct fantasy sets with readable palettes', () => {
-  expect(THEME_PRESETS).toHaveLength(4)
+it('includes natural, fantasy and Woori Wibee sets with readable palettes', () => {
+  expect(THEME_PRESETS).toHaveLength(5)
   expect(THEME_PRESETS.find(theme => theme.id === 'preset:quietgrove')?.design.mainImage).toBe('art/grove.svg')
-  expect(new Set(THEME_PRESETS.map(theme => theme.design.mainImage)).size).toBe(4)
+  expect(new Set(THEME_PRESETS.map(theme => theme.design.mainImage)).size).toBe(5)
   for (const theme of THEME_PRESETS) {
     expect(contrastRatio(theme.design.textColor, theme.design.surfaceColor)).toBeGreaterThanOrEqual(4.5)
     expect(contrastRatio(theme.design.textColor, theme.design.backgroundColor)).toBeGreaterThanOrEqual(4.5)
