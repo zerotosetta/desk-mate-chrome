@@ -1,0 +1,45 @@
+{
+  "screenshots": [
+    {
+      "file": "01-nature.png",
+      "width": 1280,
+      "height": 800,
+      "description": "고요한 숲의 아침: 새 탭, Google 검색, 바로가기와 할 일"
+    },
+    {
+      "file": "02-news-notes.png",
+      "width": 1280,
+      "height": 800,
+      "description": "실제 RSS 뉴스, 오늘의 한자와 예시 메모"
+    },
+    {
+      "file": "03-theme-collection.png",
+      "width": 1280,
+      "height": 800,
+      "description": "자연 테마 1종과 판타지 테마 3종"
+    },
+    {
+      "file": "04-moonwood.png",
+      "width": 1280,
+      "height": 800,
+      "description": "달빛 엘프의 숲 테마를 적용한 실제 새 탭"
+    },
+    {
+      "file": "05-stararchive.png",
+      "width": 1280,
+      "height": 800,
+      "description": "별의 마법서고 테마를 적용한 실제 새 탭"
+    }
+  ],
+  "sources": {
+    "general": 30,
+    "tech": 20,
+    "world": 30
+  },
+  "runtimeErrors": [],
+  "captureType": "Actual packaged extension in an isolated profile; example notes, todos and manually assigned site icons; live RSS; no real account or personal data.",
+  "promotionalImages": [
+    "promo-small.png (440×280)",
+    "promo-marquee.png (1400×560)"
+  ]
+}

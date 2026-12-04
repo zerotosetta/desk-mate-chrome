@@ -1,0 +1,52 @@
+오늘의 한자 — 데이터 출처
+확인일: 2026-12-04
+
+src/data/hanja.ts에는 30개의 서로 다른 한자와 훈음, 짧은 설명,
+예시 단어가 들어 있습니다. 2026-12-04의 學부터 기기의 현지 날짜로
+하루 한 글자씩 선택하며 30일 후 순환합니다. API 요청이나 인증키,
+학습 이력 저장 없이 오프라인으로 동작합니다.
+
+한자 표기·대표 훈음·예시 단어의 한자 표기는 국립국어원
+한국어기초사전의 아래 항목에 있는 원어 정보를 참고해 확인했습니다.
+카드의 짧은 설명과 단어 풀이는 이 프로젝트에서 새로 작성했으며,
+사전의 긴 뜻풀이·예문·발음 음성·이미지·데이터베이스는 포함하지 않습니다.
+대표 훈음만 표시하므로 한 글자의 모든 뜻이나 음을 나열한 사전은 아닙니다.
+예: 讀은 독서의 '읽을 독', 賴는 신뢰의 '힘 입을 뢰'로 표시합니다.
+국립국어원과 제휴하거나 국립국어원이 감수한 제품은 아닙니다.
+
+카드의 '단어 사전' 링크는 해당 예시 단어의 공식 사전 항목을
+사용자가 누를 때만 새 탭에서 엽니다. 앱이 사전을 자동 요청하지 않습니다.
+
+學·問 / 학문 (學問)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84269
+讀·書 / 독서 (讀書)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=48896
+心·身 / 심신 (心身)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66153
+信·賴 / 신뢰 (信賴)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=65729
+山·林 / 산림 (山林)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=61759
+天·地 / 천지 (天地)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=77770
+自·然 / 자연히 (自然히)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24789
+平·和 / 평화 (平和)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=71342
+生·命 / 생명 (生命)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=29034
+友·情 / 우정 (友情)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=26662
+勇·氣 / 용기 (勇氣)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=26629
+誠·實 / 성실 (誠實)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=64387
+幸·福 / 행복 (幸福)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=72480
+前·進 / 전진 (前進)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74558
+時·間 / 시간 (時間)
+https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62841
+
+일부 항목은 같은 ParaWordNo의 공식 다국어 화면에서도 한국어 원어 정보를
+대조했습니다. 화면에는 한국어 사전 주소를 연결합니다.

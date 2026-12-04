@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test'
+import { mkdir } from 'node:fs/promises'
+import { WORLD_QUOTES, KOREAN_PROVERBS } from '../src/data/wisdom.ts'
+const DAILY_WISDOM = WORLD_QUOTES.flatMap((quote, index) => [quote, KOREAN_PROVERBS[index]!])
+
+test.use({ timezoneId: 'Asia/Seoul' })
+test.beforeEach(async ({ context }) => {
+  await context.route('**/feeds/*', route => route.fulfill({ contentType: 'application/xml', body: '<rss><channel/></rss>' }))
+})
+
+test('daily quote stays across tabs/reload, rolls at local midnight and works offline', async ({ page, context }) => {
+  await page.clock.install({ time: new Date('2026-12-04T14:59:55Z') })
+  await page.goto('/')
+  const quote = page.locator('.daily-wisdom')
+  await expect(quote).toHaveAttribute('data-kind', 'quote')
+  const initial = await quote.getAttribute('data-wisdom-id')
+  const source = quote.getByRole('link')
+  await expect(source).toHaveAttribute('href', /^https:\/\/(en\.wikisource\.org|classics\.mit\.edu)\//)
+  await expect(source).toHaveAttribute('rel', 'noopener noreferrer')
+  await page.reload()
+  await expect(quote).toHaveAttribute('data-wisdom-id', initial!)
+  const second = await context.newPage()
+  await second.goto('/')
+  await expect(second.locator('.daily-wisdom')).toHaveAttribute('data-wisdom-id', initial!)
+  await context.setOffline(true)
+  await page.clock.runFor(6000)
+  await expect(quote).toHaveAttribute('data-kind', 'proverb')
+  await expect(quote).not.toHaveAttribute('data-wisdom-id', initial!)
+  await expect(second.locator('.daily-wisdom')).toHaveAttribute('data-wisdom-id', (await quote.getAttribute('data-wisdom-id'))!)
+  await expect(quote.getByRole('heading', { level: 1 })).toHaveText('천 리 길도 한 걸음부터.')
+  // A sleeping/background tab refreshes immediately when it regains focus.
+  await page.clock.setSystemTime(new Date('2026-12-06T03:00:00Z'))
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(quote).toHaveAttribute('data-kind', 'quote')
+})
+
+test('long sayings fit mobile themes with the clock on/off, nickname and reduced motion', async ({ page }) => {
+  const longestIndex = DAILY_WISDOM.reduce((best, item, index, items) => item.text.length > items[best]!.text.length ? index : best, 0)
+  await page.clock.install({ time: new Date(Date.UTC(2026, 11, 4 + longestIndex, 3)) })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(DAILY_WISDOM[longestIndex]!.text)
+  await page.getByRole('button', { name: '내 공간 꾸미기', exact: true }).click()
+  await page.getByRole('textbox', { name: '어떻게 불러드릴까요?' }).fill('우리')
+  await page.getByRole('button', { name: '테마 세트 관리', exact: true }).click()
+  await page.getByRole('button', { name: '달빛 엘프의 숲 적용', exact: true }).click()
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await expect(page.locator('.hero-greeting')).toContainText('우리님, ')
+  const checkBounds = async () => {
+    const content = await page.locator('.hero-content').boundingBox()
+    const footer = await page.locator('.hero-bottom').boundingBox()
+    expect(content!.y + content!.height).toBeLessThanOrEqual(footer!.y + 1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect(await page.locator('.daily-wisdom').evaluate(element => parseFloat(getComputedStyle(element).animationDuration))).toBeLessThan(0.01)
+  }
+  await checkBounds()
+  await mkdir('artifacts', { recursive: true })
+  await page.screenshot({ path: 'artifacts/daily-wisdom-mobile.png' })
+  await page.getByRole('button', { name: '내 공간 꾸미기', exact: true }).click()
+  await page.getByRole('checkbox', { name: /시계 표시/ }).uncheck()
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await expect(page.locator('.clock')).toHaveCount(0)
+  await checkBounds()
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.screenshot({ path: 'artifacts/daily-wisdom-desktop.png' })
+})

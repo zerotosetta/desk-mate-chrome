@@ -1,0 +1,65 @@
+export type ArtId = 'grove' | 'dunes' | 'tide' | 'custom'
+export type Accent = 'olive' | 'clay' | 'blue'
+export type FeedId = 'general' | 'tech' | 'world'
+export type NoteColor = 'butter' | 'sage' | 'rose'
+export interface Settings {
+  art: ArtId
+  accent: Accent
+  name: string
+  showClock: boolean
+  imageShade: number
+  enabledFeeds: FeedId[]
+  artRotation: 'off' | 'tab' | 'daily'
+  favoriteArts: ArtId[]
+}
+export interface Note {
+  id: string
+  title: string
+  body: string
+  color: NoteColor
+  pinned: boolean
+  updatedAt: number
+}
+export interface Article {
+  id: string
+  title: string
+  url: string
+  source: string
+  feedId: FeedId
+  publishedAt: number | null
+  summary: string
+}
+export interface Feed {
+  id: FeedId
+  name: string
+  category: string
+  description: string
+  url: string
+  color: string
+}
+export interface Shortcut { id: string; title: string; url: string; folderId: string | null; position: number; icon?: string }
+export interface ShortcutFolder { id: string; name: string; position: number }
+export interface Todo { id: string; text: string; pinned: boolean; createdAt: number; completedAt: number | null }
+export interface NewsPreferences { interests: string[]; excludedKeywords: string[]; excludedSources: string[]; hideRead: boolean }
+export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'hanja'
+export type WidgetWidth = 4 | 6 | 8 | 12
+export interface WidgetConfig { id: WidgetId; visible: boolean; width: WidgetWidth }
+export type ThemeFont = 'system' | 'batang' | 'dodum' | 'cinzel'
+export type ThemePattern = 'stars' | 'leaves' | 'runes' | 'scales'
+export interface ThemeDesign {
+  backgroundMode: 'color' | 'pattern' | 'image'
+  backgroundColor: string
+  backgroundPattern: ThemePattern
+  backgroundImage: string | null
+  backgroundOpacity: number
+  mainImage: string
+  heroShade: number
+  heroTextColor: string
+  surfaceColor: string
+  textColor: string
+  accentColor: string
+  bodyFont: ThemeFont
+  headingFont: ThemeFont
+}
+export interface ThemeSet { id: string; name: string; description: string; design: ThemeDesign; updatedAt: number }
+export interface ThemeAsset { id: string; name: string; data: string }

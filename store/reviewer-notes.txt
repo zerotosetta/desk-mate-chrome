@@ -1,0 +1,25 @@
+Release: 1.0.0 / Korean UI / Chrome 120+
+
+Single purpose: a customizable new-tab dashboard. The extension replaces chrome://newtab through chrome_url_overrides.newtab. It does not modify the default search provider or run content scripts on general web pages.
+
+Test account: not required. Install the package and open a new tab. All main features work without signing in to Chrome. If Chrome is signed in, the account menu displays the profile email obtained through getProfileUserInfo. There is no OAuth client in this release and no automatic consent flow.
+
+Suggested review flow:
+The hero includes 30 world quotations rendered in Korean and 30 Korean proverbs, alternating once per local calendar day. All text is bundled; there is no quote API request or new host permission. Author links open historical source texts only when clicked. See DAILY_WISDOM_SOURCES.md inside the package.
+
+The right column also includes 오늘의 한자 (daily Hanja): 30 bundled characters with Korean readings, meanings and example words. The character changes at local midnight, including offline, and is consistent across tabs. Its dictionary link opens the National Institute of Korean Language's Basic Korean Dictionary only when clicked. There is no dictionary API request or new permission. See DAILY_HANJA_SOURCES.txt. Visibility, position and width are configurable in 화면 편집; existing notes and layouts are preserved.
+
+1. Open a new tab. Use 내 공간 꾸미기 > 테마 세트 관리 and choose one of four presets. A preset can be duplicated and customized, including local image uploads, fonts and colors.
+2. Use 사이트 추가 to add an HTTPS shortcut. The icon uses Chrome's built-in _favicon endpoint; sites with no available icon have a fallback. No third-party favicon service is used in the packaged extension.
+3. Add a task and a note. Open a second new tab and verify local synchronization. Notes can be exported as text.
+4. News shows 10 entries initially and adds 10 per click. The sources are Google News KR, the GeekNews FeedBurner RSS and BBC World RSS. Turn sources on/off through 구독 관리 and change keyword/read-state preferences through 뉴스 맞춤 필터.
+5. Use 화면 편집 to change widget visibility/order/width. Hidden widgets retain their data.
+6. Open the footer 개인정보처리방침 link to read the bundled privacy policy.
+
+Network: only selected RSS feeds are fetched by the extension. Search and service/article/shortcut links navigate to the destinations requested by the user. All executable code, fonts, artwork and Google product icons are included locally. There is no backend, advertising SDK or analytics SDK.
+
+Local data disclosures: locally processed email, user-generated notes, settings, bookmark URLs and article read state are disclosed in the privacy policy even though they are not sent to the developer. The extension does not use Chrome's history, tabs-reading, webRequest or all-URLs permissions.
+
+Third-party availability: RSS sources may temporarily fail; cached results remain visible with an error message and refresh control. No artificial news is included in the release.
+
+Branding: 틈 is an independent extension, not an official Google or news-provider product. The fantasy artwork was generated with an image-generation tool; its prompts are included in themes/GENERATED.json. Font licenses and third-party package notices are included in the ZIP.

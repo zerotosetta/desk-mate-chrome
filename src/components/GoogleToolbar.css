@@ -1,0 +1,64 @@
+.topbar.google-topbar { height: 76px; position: relative; z-index: 8; }
+.workspace-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 0 0 17px; }
+.workspace-toolbar .header-date { display: block; padding: 0; color: #7b836e; font-size: 11px; }
+.workspace-toolbar .header-actions { gap: 10px; }
+.google-toolbar { display: flex; align-items: center; gap: 12px; position: relative; flex-shrink: 0; }
+.google-quick-links { display: flex; align-items: center; gap: 19px; padding-right: 5px; }
+.google-quick-links a { font-size: 12px; color: #454c3d; }
+.google-quick-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.google-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; color: #626b59; }
+.google-icon-button:hover, .google-icon-button.active { background: var(--accent-light); }
+.google-account-button { width: 40px; height: 40px; padding: 3px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 50%; }
+.google-account-button:hover, .google-account-button.active { border-color: #bac8aa; background: var(--accent-light); }
+.google-avatar { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; overflow: hidden; flex-shrink: 0; }
+.google-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.google-popover { position: absolute; top: calc(100% + 11px); right: 0; width: 356px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 95px); overflow-y: auto; border: 1px solid #dbe1d2; border-radius: 20px; background: #fafbf7; box-shadow: 0 12px 36px #28311c24, 0 2px 8px #28311c0d; outline: none; }
+.google-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 8px 22px; }
+.google-panel-header h2 { font-size: 14px; font-weight: 600; }
+.google-panel-header .icon-button { width: 28px; height: 28px; }
+.google-app-search { margin: 0 20px 13px; display: flex; gap: 9px; align-items: center; color: #8a967a; border-bottom: 1px solid #dfe5d5; }
+.google-app-search input { border: 0; width: 100%; min-width: 0; background: transparent; padding: 9px 0; color: var(--ink); font-size: 12px; }
+.google-app-search input::placeholder { color: #8b957e; }
+.google-app-search:focus-within { border-bottom-color: var(--accent); }
+.google-app-search input:focus-visible { outline: none; }
+.google-app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 2px; padding: 8px 14px 14px; max-height: min(398px, calc(100dvh - 257px)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c5cfb8 transparent; }
+.google-app-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; min-height: 89px; padding: 11px 3px; border-radius: 12px; }
+.google-app-link:hover, .google-app-link:focus-visible { background: #edf2e6; }
+.google-app-link > img { object-fit: contain; width: 36px; height: 36px; }
+.google-app-link > span:last-child { font-size: 10px; line-height: 1.5; color: #4f5943; text-align: center; overflow-wrap: anywhere; }
+.google-app-link .google-avatar { width: 36px; height: 36px; }
+.google-all-products { display: flex; justify-content: center; align-items: center; gap: 7px; padding: 17px 15px; border-top: 1px solid #e1e7d7; color: var(--accent); font-size: 11px; }
+.google-all-products:hover { background: var(--accent-light); }
+.google-app-empty { grid-column: 1 / -1; padding: 40px 12px; font-size: 12px; color: #849175; text-align: center; }
+.google-profile-summary { text-align: center; padding: 10px 22px 20px; }
+.google-profile-summary > .google-avatar { width: 65px; height: 65px; margin: 0 auto 15px; font-size: 30px; }
+.google-profile-summary > .google-avatar svg { width: 33px; height: 33px; }
+.google-profile-summary h3 { font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.google-profile-email { font-size: 12px; margin-top: 7px; color: #56614a; overflow-wrap: anywhere; }
+.google-profile-description { color: #829071; font-size: 10px; line-height: 1.9; margin-top: 9px; }
+.google-manage-account { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid #bdccac; padding: 10px 15px; border-radius: 20px; margin-top: 16px; color: var(--accent); font-size: 11px; }
+.google-manage-account:hover { background: var(--accent-light); }
+.google-profile-connect { display: flex; align-items: center; flex-direction: column; gap: 9px; padding: 0 22px 18px; }
+.google-profile-connect p { text-align: center; font-size: 10px; color: #7e8b6e; line-height: 1.8; }
+.google-account-actions { padding: 8px 12px; border-top: 1px solid #e2e7d9; }
+.google-account-actions a, .google-account-actions > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 9px; color: #647453; font-size: 11px; }
+.google-account-actions span { flex: 1; text-align: left; }
+.google-account-actions a:hover, .google-account-actions > button:hover { background: var(--accent-light); }
+.google-account-footnote { padding: 4px 23px 20px; color: #8c977f; font-size: 9px; line-height: 1.8; text-align: center; }
+.google-account-error { display: flex; align-items: flex-start; gap: 7px; padding: 11px; margin: 0 14px 14px; border-radius: 8px; background: #f5ecd9; color: #8f713f; font-size: 10px; line-height: 1.7; }
+.google-account-error > span { flex: 1; }
+.google-account-error > svg { margin-top: 3px; }
+.google-account-error > button { width: 25px; height: 25px; }
+@media (max-width: 500px) {
+  .topbar.google-topbar { height: 72px; gap: 10px; }
+  .google-toolbar { gap: 6px; }
+  .google-quick-links { gap: 12px; padding-right: 0; }
+  .google-quick-links a { font-size: 11px; }
+  .google-icon-button { width: 32px; height: 32px; }
+  .google-account-button { width: 35px; height: 35px; padding: 2px; }
+  .google-account-button .google-avatar { width: 29px; height: 29px; font-size: 14px; }
+  .workspace-toolbar { gap: 9px; padding-bottom: 15px; }
+  .workspace-toolbar .header-date { font-size: 9px; }
+  .workspace-toolbar .header-actions { gap: 4px; }
+  .google-popover { max-height: calc(100dvh - 83px); }
+}

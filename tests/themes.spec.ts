@@ -1,0 +1,178 @@
+import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+
+async function openThemes(page: Page) {
+  await page.getByRole('button', { name: '내 공간 꾸미기', exact: true }).click()
+  await page.getByRole('button', { name: '테마 세트 관리', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: '테마 세트', exact: true })).toBeVisible()
+}
+async function records(page: Page) {
+  return page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key.startsWith('teum:theme:') || key.startsWith('teum:theme-asset:')).map(([key, value]) => [key, JSON.parse(value)])))
+}
+async function setColor(page: Page, name: string, color: string) {
+  await page.getByLabel(name, { exact: true }).evaluate((element, value) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(element, value)
+    element.dispatchEvent(new Event('input', { bubbles: true }))
+    element.dispatchEvent(new Event('change', { bubbles: true }))
+  }, color)
+}
+test.beforeEach(async ({ context, page }) => {
+  await context.route('**/feeds/*', route => route.fulfill({ contentType: 'application/xml', body: '<rss><channel><item><title>테마에서도 이어지는 오늘의 소식</title><link>https://example.com/themes</link></item></channel></rss>' }))
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: '내 공간 꾸미기', exact: true })).toBeEnabled()
+})
+
+test('four complete presets persist and restore the original artwork, colors and content', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.getByRole('button', { name: '첫 메모 쓰기', exact: true }).click()
+  await page.getByRole('textbox', { name: '메모 내용', exact: true }).fill('테마를 바꿔도 남는 메모')
+  await page.getByRole('button', { name: '내 공간 꾸미기', exact: true }).click()
+  await page.getByRole('button', { name: /사막의 오후/ }).click()
+  await page.getByRole('button', { name: '테라코타', exact: true }).click()
+  await page.getByRole('button', { name: '테마 세트 관리', exact: true }).click()
+  for (const [id, name, art, font, color] of [
+    ['quietgrove', '고요한 숲의 아침', 'art/grove.svg', 'Gowun Dodum', 'rgb(245, 244, 236)'],
+    ['moonwood', '달빛 엘프의 숲', 'themes/moonwood.png', 'Gowun Batang', 'rgb(12, 33, 29)'],
+    ['stararchive', '별의 마법서고', 'themes/stararchive.png', 'Gowun Dodum', 'rgb(19, 24, 44)'],
+    ['dragonkeep', '황금빛 용의 성', 'themes/dragonkeep.png', 'Gowun Batang', 'rgb(240, 230, 208)'],
+  ]) {
+    await page.getByRole('button', { name: `${name} 적용`, exact: true }).click()
+    await expect(page.locator('.app')).toHaveAttribute('data-theme-id', `preset:${id}`)
+    await expect(page.locator('.app')).toHaveCSS('background-color', color!)
+    await expect(page.locator('.app')).toHaveCSS('font-family', new RegExp(font!))
+    await expect(page.locator('.hero-art')).toHaveAttribute('src', art!)
+    await expect.poll(() => page.locator('.hero-art').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    await expect(page.locator('.theme-page-backdrop')).toHaveCSS('background-image', /data:image\/svg\+xml/)
+    await page.getByRole('button', { name: '완료', exact: true }).click()
+    await page.reload()
+    await expect(page.locator('.app')).toHaveAttribute('data-theme-id', `preset:${id}`)
+    await expect(page.getByRole('textbox', { name: '메모 내용', exact: true })).toHaveValue('테마를 바꿔도 남는 메모')
+    await openThemes(page)
+  }
+  await page.getByRole('button', { name: '기본 꾸미기', exact: true }).click()
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('.app')).not.toHaveClass(/theme-set/)
+  await expect(page.locator('.app')).toHaveClass(/theme-clay/)
+  await expect(page.locator('.hero-art')).toHaveAttribute('src', 'art/dunes.svg')
+  expect(errors).toEqual([])
+})
+
+test('custom themes save uploaded assets once, sync, edit independently, and undo active deletion', async ({ page, context }) => {
+  test.setTimeout(60000)
+  await openThemes(page)
+  await page.getByRole('button', { name: '고요한 숲의 아침 복제', exact: true }).click()
+  await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('나의 초록 서재')
+  await page.getByRole('textbox', { name: '짧은 설명', exact: true }).fill('내 이미지와 글꼴을 담은 테마')
+  await page.getByRole('combobox', { name: '배경 종류', exact: true }).selectOption('image')
+  await page.getByLabel('테마 배경 이미지 파일').setInputFiles('public/themes/moonwood.png')
+  await expect(page.getByRole('combobox', { name: '배경 이미지', exact: true })).toHaveValue(/^theme-asset:/)
+  await page.getByLabel('테마 메인 이미지 파일').setInputFiles('public/themes/moonwood.png')
+  await expect(page.getByRole('combobox', { name: '메인 이미지', exact: true })).toHaveValue(/^theme-asset:/)
+  await page.getByRole('combobox', { name: '본문 폰트', exact: true }).selectOption('batang')
+  await page.getByRole('combobox', { name: '제목과 시계 폰트', exact: true }).selectOption('cinzel')
+  await setColor(page, '본문 글자색', '#20352b')
+  await setColor(page, '포인트 색상', '#397054')
+  await expect(page.locator('.theme-preview')).toHaveCSS('color', 'rgb(32, 53, 43)')
+  await expect(page.locator('.app')).not.toHaveClass(/theme-set/)
+  await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
+  await expect(page.locator('.theme-editor')).toHaveCount(0)
+  const originalId = await page.locator('.app').getAttribute('data-theme-id')
+  expect(originalId).toMatch(/^user:/)
+  let saved = await records(page)
+  expect(Object.keys(saved).filter(key => key.startsWith('teum:theme-asset:'))).toHaveLength(1)
+  const original = saved[`teum:theme:${originalId}`]
+  expect(original.design).toMatchObject({ backgroundMode: 'image', backgroundImage: original.design.mainImage, textColor: '#20352b', accentColor: '#397054', bodyFont: 'batang', headingFont: 'cinzel' })
+  expect(saved[`teum:${original.design.mainImage}`].data.length).toBeLessThanOrEqual(1024 * 1024)
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('.hero-art')).toHaveAttribute('src', /^data:image\/jpeg;base64,/)
+  await expect(page.locator('.theme-page-backdrop')).toHaveCSS('background-image', /data:image\/jpeg;base64,/)
+  const second = await context.newPage()
+  await second.goto('/')
+  await expect(second.locator('.app')).toHaveAttribute('data-theme-id', originalId!)
+  await openThemes(page)
+  await page.getByRole('button', { name: '나의 초록 서재 복제', exact: true }).click()
+  await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('별이 보이는 서재')
+  await page.getByRole('combobox', { name: '배경 종류', exact: true }).selectOption('pattern')
+  await page.getByRole('combobox', { name: '배경 패턴', exact: true }).selectOption('stars')
+  await page.getByRole('combobox', { name: '메인 이미지', exact: true }).selectOption('themes/stararchive.png')
+  await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
+  await expect(page.locator('.theme-editor')).toHaveCount(0)
+  const copyId = await page.locator('.app').getAttribute('data-theme-id')
+  expect(copyId).not.toBe(originalId)
+  await expect(second.locator('.hero-art')).toHaveAttribute('src', 'themes/stararchive.png')
+  saved = await records(page)
+  expect(saved[`teum:theme:${originalId}`]).toEqual(original)
+  expect(Object.keys(saved).filter(key => key.startsWith('teum:theme-asset:'))).toHaveLength(1)
+  await page.getByRole('button', { name: '별이 보이는 서재 수정', exact: true }).click()
+  await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('별빛 서재')
+  await page.getByRole('combobox', { name: '배경 종류', exact: true }).selectOption('color')
+  await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
+  await expect(page.getByRole('button', { name: '별빛 서재 적용', exact: true })).toBeVisible()
+  await expect(page.locator('.theme-page-backdrop')).toHaveCSS('background-image', 'none')
+  await page.getByRole('button', { name: '별빛 서재 삭제', exact: true }).click()
+  await expect(page.getByRole('button', { name: '별빛 서재 적용', exact: true })).toHaveCount(0)
+  await expect(second.locator('.app')).not.toHaveClass(/theme-set/)
+  await page.getByRole('button', { name: '테마 삭제 취소', exact: true }).click()
+  await expect(second.locator('.app')).toHaveAttribute('data-theme-id', copyId!)
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('.app')).toHaveAttribute('data-theme-id', copyId!)
+  await expect(page.locator('.art-caption')).toContainText('별빛 서재')
+})
+
+test('invalid uploads and storage failures preserve the draft and allow a complete retry', async ({ page }) => {
+  await openThemes(page)
+  await page.getByRole('button', { name: '새 세트 만들기', exact: true }).click()
+  await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('다시 저장할 테마')
+  await page.getByLabel('테마 메인 이미지 파일').setInputFiles({ name: 'not-art.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') })
+  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('JPG, PNG, WebP')
+  await page.getByLabel('테마 메인 이미지 파일').setInputFiles('public/icons/icon-128.png')
+  await expect(page.getByRole('combobox', { name: '메인 이미지', exact: true })).toHaveValue(/^theme-asset:/)
+  await page.evaluate(() => {
+    const state = window as typeof window & { failThemeSaves: boolean }
+    state.failThemeSaves = true
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function(key, value) {
+      if (state.failThemeSaves && key.startsWith('teum:theme-asset:')) throw new DOMException('Storage full', 'QuotaExceededError')
+      setItem.call(this, key, value)
+    }
+  })
+  await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
+  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('테마를 저장하지 못했어요')
+  await expect(page.getByRole('textbox', { name: '세트 이름', exact: true })).toHaveValue('다시 저장할 테마')
+  expect(await records(page)).toEqual({})
+  await page.evaluate(() => { (window as typeof window & { failThemeSaves: boolean }).failThemeSaves = false })
+  await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
+  await expect(page.locator('.theme-editor')).toHaveCount(0)
+  expect(Object.keys(await records(page))).toHaveLength(2)
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  await page.reload()
+  await expect(page.locator('.hero-art')).toHaveAttribute('src', /^data:image\/jpeg;base64,/)
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('theme collection and editor fit a narrow screen, keep previews local and support Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await openThemes(page)
+  await page.getByRole('button', { name: '고요한 숲의 아침 적용', exact: true }).click()
+  await page.getByRole('button', { name: '달빛 엘프의 숲 복제', exact: true }).click()
+  await expect(page.getByRole('textbox', { name: '세트 이름', exact: true })).toBeFocused()
+  await expect(page.locator('.theme-preview')).toHaveCSS('background-color', 'rgb(12, 33, 29)')
+  await expect(page.locator('.app')).toHaveAttribute('data-theme-id', 'preset:quietgrove')
+  expect(await page.getByRole('dialog').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByRole('textbox', { name: '세트 이름', exact: true }).click()
+  await page.locator('.theme-preview').scrollIntoViewIfNeeded()
+  await page.screenshot({ path: 'artifacts/theme-editor-mobile.png' })
+  await page.getByRole('button', { name: '테마 편집 취소', exact: true }).click()
+  expect(await records(page)).toEqual({})
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByRole('button', { name: '아트 바꾸기', exact: true }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: '아트 바꾸기', exact: true })).toBeFocused()
+  await page.screenshot({ path: 'artifacts/theme-nature-mobile.png', fullPage: true })
+})

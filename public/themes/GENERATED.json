@@ -1,0 +1,18 @@
+{
+  "method": "Built-in image_gen tool",
+  "date": "2026-12-02",
+  "assets": [
+    {
+      "file": "themes/moonwood.png",
+      "prompt": "Use case: stylized-concept. Asset type: production hero art for a calm Korean Chrome new-tab dashboard, not a UI mockup. Panoramic landscape composition, approximately 3:1. Premium painterly fantasy illustration, fine atmospheric depth and delicate details, refined storybook concept art. Compose the primary architecture and visual interest in the RIGHT two thirds; the LEFT third must be darker, tranquil low-detail negative space for an overlaid clock and white text. Keep important architecture in the middle horizontal band so it survives a wide banner crop. No text, lettering, logos, borders, watermarks, or interface elements. No people in foreground. Scene: an ancient elven forest under a luminous crescent moon. Graceful pale stone arches and a slender woodland palace entwined with giant silver-barked trees on the right, a narrow glowing stream and tiny fireflies. Emerald, deep teal, silver moonlight, restrained pale gold. Dreamlike and welcoming, not frightening. Left side recedes into dark misty evergreens."
+    },
+    {
+      "file": "themes/stararchive.png",
+      "prompt": "Use case: stylized-concept. Asset type: production hero art for a calm Korean Chrome new-tab dashboard, not a UI mockup. Panoramic landscape composition, approximately 3:1. Premium painterly fantasy illustration, fine atmospheric depth and delicate details, refined storybook concept art. Compose the primary architecture and visual interest in the RIGHT two thirds; the LEFT third must be darker, tranquil low-detail negative space for an overlaid clock and white text. Keep important architecture in the middle horizontal band so it survives a wide banner crop. No text, lettering, logos, borders, watermarks, or interface elements. No people in foreground. Scene: a celestial wizard's archive and observatory floating above a sea of lavender clouds at deep twilight. On the right a monumental open arched library with golden-lit shelves, brass armillary spheres, stars and a crescent planet beyond. Deep midnight indigo, muted violet and antique brass, radiant tiny stars. Quiet sense of scholarship and wonder. Left side is calm deep blue starlit haze."
+    },
+    {
+      "file": "themes/dragonkeep.png",
+      "prompt": "Use case: stylized-concept. Asset type: production hero art for a calm Korean Chrome new-tab dashboard, not a UI mockup. Panoramic landscape composition, approximately 3:1. Premium painterly fantasy illustration, fine atmospheric depth and delicate details, refined storybook concept art. Compose the primary architecture and visual interest in the RIGHT two thirds; the LEFT third must be darker, tranquil low-detail negative space for an overlaid clock and white text. Keep important architecture in the middle horizontal band so it survives a wide banner crop. No text, lettering, logos, borders, watermarks, or interface elements. No people in foreground. Scene: a majestic ivory and gold fantasy castle on mountain terraces in warm sunrise, a single elegant distant dragon gliding above the right-side towers. Winding bridges, cliffs, amber clouds, ancient sculptural stone details. Burnished gold, warm sandstone, muted russet and soft peach light. Noble, peaceful, no fighting or fire. Left side is a calm shadowed valley in muted warm brown, providing space for pale text."
+    }
+  ]
+}
