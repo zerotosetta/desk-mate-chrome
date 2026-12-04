@@ -83,14 +83,10 @@ function luminance(color: string): number {
   return linear[0]! * 0.2126 + linear[1]! * 0.7152 + linear[2]! * 0.0722
 }
 export function contrastRatio(first: string, second: string): number { const a = luminance(first); const b = luminance(second); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) }
-function calendarShadow(color: string): string {
-  const edge = contrastRatio(color, '#ffffff') > contrastRatio(color, '#111827') ? '#ffffffeb' : '#111827eb'
-  return `0 1px 1px ${edge}, 0 -1px 1px ${edge}, 1px 0 1px ${edge}, -1px 0 1px ${edge}`
-}
 export function themeStyle(design: ThemeDesign): CSSProperties {
   return {
     '--calendar-saturday-ink': design.calendarSaturdayColor, '--calendar-sunday-ink': design.calendarSundayColor,
-    '--calendar-shadow': calendarShadow(design.calendarTextColor), '--calendar-saturday-shadow': calendarShadow(design.calendarSaturdayColor), '--calendar-sunday-shadow': calendarShadow(design.calendarSundayColor),
+    '--calendar-glass-tint': luminance(design.calendarTextColor) > 0.5 ? '#10202e99' : '#ffffffe0', '--calendar-glass-solid': luminance(design.calendarTextColor) > 0.5 ? '#1c2d3b' : '#f5f7f9',
     '--theme-bg': design.backgroundColor, '--surface': design.surfaceColor, '--surface-soft': mixColor(design.accentColor, design.surfaceColor, 0.08),
     '--ink': design.textColor, '--muted': mixColor(design.textColor, design.surfaceColor, 0.74), '--subtle': mixColor(design.textColor, design.surfaceColor, 0.6),
     '--border': mixColor(design.textColor, design.surfaceColor, 0.18), '--accent': design.accentColor, '--accent-light': mixColor(design.accentColor, design.surfaceColor, 0.15),

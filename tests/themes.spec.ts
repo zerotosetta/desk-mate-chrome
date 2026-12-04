@@ -51,7 +51,6 @@ test('five complete presets persist and restore the original artwork, colors and
     await expect(page.getByRole('textbox', { name: '메모 내용', exact: true })).toHaveValue('테마를 바꿔도 남는 메모')
     await expect(page.locator('.hero-calendar')).toHaveCSS('color', calendarColor!)
     await expect(page.locator('.hero-calendar')).toHaveCSS('mix-blend-mode', 'normal')
-    await expect(page.locator('.hero-calendar')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await openThemes(page)
   }
   await page.getByRole('button', { name: '기본 꾸미기', exact: true }).click()

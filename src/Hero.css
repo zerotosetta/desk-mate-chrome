@@ -1,5 +1,5 @@
 /* Let longer daily sayings grow the artwork instead of colliding with its footer. */
-.hero { display: flex; flex-direction: column; height: auto; min-height: 340px; }
+.hero { display: flex; flex-direction: column; height: auto; min-height: 370px; }
 .hero-content { padding-bottom: 18px; }
 .hero-bottom { position: relative; inset: auto; margin-top: auto; padding: 0 24px 19px 46px; }
 .hero-greeting { margin-top: 6px; }
