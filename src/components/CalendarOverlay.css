@@ -1,6 +1,7 @@
 .hero .hero-content { padding-right: 284px; }
 .hero .daily-wisdom { max-width: 760px; }
-.hero-calendar { position: absolute; top: 28px; right: 30px; width: 224px; color: #fff; font-family: var(--font-body, inherit); mix-blend-mode: difference; }
+.hero-calendar { position: absolute; top: 28px; right: 30px; width: 224px; color: var(--calendar-ink, #172b16); font-family: var(--font-body, inherit); }
+.hero-custom .hero-calendar { --calendar-ink: #fff; }
 .calendar-month-heading { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 6px; }
 .calendar-month-heading h2 { color: inherit; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .calendar-month-heading > div { display: flex; }

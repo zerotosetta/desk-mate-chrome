@@ -31,12 +31,12 @@ test('five complete presets persist and restore the original artwork, colors and
   await page.getByRole('button', { name: /사막의 오후/ }).click()
   await page.getByRole('button', { name: '테라코타', exact: true }).click()
   await page.getByRole('button', { name: '테마 세트 관리', exact: true }).click()
-  for (const [id, name, art, font, color] of [
-    ['quietgrove', '고요한 숲의 아침', 'art/grove.svg', 'Gowun Dodum', 'rgb(245, 244, 236)'],
-    ['moonwood', '달빛 엘프의 숲', 'themes/moonwood.png', 'Gowun Batang', 'rgb(12, 33, 29)'],
-    ['stararchive', '별의 마법서고', 'themes/stararchive.png', 'Gowun Dodum', 'rgb(19, 24, 44)'],
-    ['dragonkeep', '황금빛 용의 성', 'themes/dragonkeep.png', 'Gowun Batang', 'rgb(240, 230, 208)'],
-    ['wooriwibee', '위비와 푸른 아침', 'themes/woori-wibee.png', 'Gowun Dodum', 'rgb(239, 248, 253)'],
+  for (const [id, name, art, font, color, calendarColor] of [
+    ['quietgrove', '고요한 숲의 아침', 'art/grove.svg', 'Gowun Dodum', 'rgb(245, 244, 236)', 'rgb(23, 43, 22)'],
+    ['moonwood', '달빛 엘프의 숲', 'themes/moonwood.png', 'Gowun Batang', 'rgb(12, 33, 29)', 'rgb(255, 240, 179)'],
+    ['stararchive', '별의 마법서고', 'themes/stararchive.png', 'Gowun Dodum', 'rgb(19, 24, 44)', 'rgb(191, 230, 255)'],
+    ['dragonkeep', '황금빛 용의 성', 'themes/dragonkeep.png', 'Gowun Batang', 'rgb(240, 230, 208)', 'rgb(255, 244, 210)'],
+    ['wooriwibee', '위비와 푸른 아침', 'themes/woori-wibee.png', 'Gowun Dodum', 'rgb(239, 248, 253)', 'rgb(16, 38, 59)'],
   ]) {
     await page.getByRole('button', { name: `${name} 적용`, exact: true }).click()
     await expect(page.locator('.app')).toHaveAttribute('data-theme-id', `preset:${id}`)
@@ -49,6 +49,9 @@ test('five complete presets persist and restore the original artwork, colors and
     await page.reload()
     await expect(page.locator('.app')).toHaveAttribute('data-theme-id', `preset:${id}`)
     await expect(page.getByRole('textbox', { name: '메모 내용', exact: true })).toHaveValue('테마를 바꿔도 남는 메모')
+    await expect(page.locator('.hero-calendar')).toHaveCSS('color', calendarColor!)
+    await expect(page.locator('.hero-calendar')).toHaveCSS('mix-blend-mode', 'normal')
+    await expect(page.locator('.hero-calendar')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await openThemes(page)
   }
   await page.getByRole('button', { name: '기본 꾸미기', exact: true }).click()
@@ -75,6 +78,9 @@ test('custom themes save uploaded assets once, sync, edit independently, and und
   await page.getByRole('combobox', { name: '제목과 시계 폰트', exact: true }).selectOption('cinzel')
   await setColor(page, '본문 글자색', '#20352b')
   await setColor(page, '포인트 색상', '#397054')
+  await setColor(page, '달력 글자색', '#ffd278')
+  await expect(page.getByRole('img', { name: '달력 글자색 미리보기', exact: true })).toHaveCSS('color', 'rgb(255, 210, 120)')
+  await expect(page.locator('.hero-calendar')).toHaveCSS('color', 'rgb(23, 43, 22)')
   await expect(page.locator('.theme-preview')).toHaveCSS('color', 'rgb(32, 53, 43)')
   await expect(page.locator('.app')).not.toHaveClass(/theme-set/)
   await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
@@ -84,7 +90,7 @@ test('custom themes save uploaded assets once, sync, edit independently, and und
   let saved = await records(page)
   expect(Object.keys(saved).filter(key => key.startsWith('teum:theme-asset:'))).toHaveLength(1)
   const original = saved[`teum:theme:${originalId}`]
-  expect(original.design).toMatchObject({ backgroundMode: 'image', backgroundImage: original.design.mainImage, textColor: '#20352b', accentColor: '#397054', bodyFont: 'batang', headingFont: 'cinzel' })
+  expect(original.design).toMatchObject({ backgroundMode: 'image', backgroundImage: original.design.mainImage, textColor: '#20352b', accentColor: '#397054', calendarTextColor: '#ffd278', bodyFont: 'batang', headingFont: 'cinzel' })
   expect(saved[`teum:${original.design.mainImage}`].data.length).toBeLessThanOrEqual(1024 * 1024)
   await page.getByRole('button', { name: '완료', exact: true }).click()
   await page.reload()
@@ -93,6 +99,8 @@ test('custom themes save uploaded assets once, sync, edit independently, and und
   const second = await context.newPage()
   await second.goto('/')
   await expect(second.locator('.app')).toHaveAttribute('data-theme-id', originalId!)
+  await expect(second.locator('.hero-calendar')).toHaveCSS('color', 'rgb(255, 210, 120)')
+  await expect(page.locator('.hero-calendar')).toHaveCSS('color', 'rgb(255, 210, 120)')
   await openThemes(page)
   await page.getByRole('button', { name: '나의 초록 서재 복제', exact: true }).click()
   await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('별이 보이는 서재')
@@ -108,16 +116,21 @@ test('custom themes save uploaded assets once, sync, edit independently, and und
   expect(saved[`teum:theme:${originalId}`]).toEqual(original)
   expect(Object.keys(saved).filter(key => key.startsWith('teum:theme-asset:'))).toHaveLength(1)
   await page.getByRole('button', { name: '별이 보이는 서재 수정', exact: true }).click()
+  await expect(page.getByLabel('달력 글자색', { exact: true })).toHaveValue('#ffd278')
+  await setColor(page, '달력 글자색', '#7fdad8')
+  await page.locator('.theme-preview').screenshot({ path: 'artifacts/calendar-color-preview.png' })
   await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('별빛 서재')
   await page.getByRole('combobox', { name: '배경 종류', exact: true }).selectOption('color')
   await page.getByRole('button', { name: '세트 저장하고 적용', exact: true }).click()
   await expect(page.getByRole('button', { name: '별빛 서재 적용', exact: true })).toBeVisible()
   await expect(page.locator('.theme-page-backdrop')).toHaveCSS('background-image', 'none')
+  await expect(second.locator('.hero-calendar')).toHaveCSS('color', 'rgb(127, 218, 216)')
   await page.getByRole('button', { name: '별빛 서재 삭제', exact: true }).click()
   await expect(page.getByRole('button', { name: '별빛 서재 적용', exact: true })).toHaveCount(0)
   await expect(second.locator('.app')).not.toHaveClass(/theme-set/)
   await page.getByRole('button', { name: '테마 삭제 취소', exact: true }).click()
   await expect(second.locator('.app')).toHaveAttribute('data-theme-id', copyId!)
+  await expect(second.locator('.hero-calendar')).toHaveCSS('color', 'rgb(127, 218, 216)')
   await page.getByRole('button', { name: '완료', exact: true }).click()
   await page.reload()
   await expect(page.locator('.app')).toHaveAttribute('data-theme-id', copyId!)

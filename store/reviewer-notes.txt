@@ -16,6 +16,7 @@ The right column also includes 오늘의 한자 (daily Hanja): 30 bundled charac
 5. Use 화면 편집 to change widget visibility/order/width. Hidden widgets retain their data.
 6. Open the footer 개인정보처리방침 link to read the bundled privacy policy.
 7. The mini calendar stays visible over the hero artwork. Click a date to create an all-day or timed event with a title, memo and color. Edit the event, change its date, delete it, and use 삭제 취소 to restore it. Open a second new tab to verify local updates, then reload offline. The calendar uses local dates and has no Google Calendar integration, additional permission or remote API request. Focus mode temporarily hides the mini calendar with the other dashboard controls.
+8. In a duplicated or custom theme, use 색상 > 달력 글자색 to choose the calendar text color independently of the main heading. The preview updates before saving; saving applies the same color across tabs. Existing custom themes without this setting inherit their main heading color. The calendar remains transparent and does not invert its color against the image.
 
 Network: only selected RSS feeds are fetched by the extension. Search and service/article/shortcut links navigate to the destinations requested by the user. All executable code, fonts, artwork and Google product icons are included locally. There is no backend, advertising SDK or analytics SDK.
 
