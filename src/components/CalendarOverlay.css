@@ -1,7 +1,7 @@
 .hero .hero-content { padding-right: 284px; }
 .hero .daily-wisdom { max-width: 760px; }
 .hero-calendar { position: absolute; top: 18px; right: 20px; width: 252px; padding: 12px; color: var(--calendar-ink, #f5f4ee); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; font-weight: 600; }
-.calendar-glass-filter { position: absolute; pointer-events: none; }
+.calendar-glass-filter { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; }
 .hero-calendar, .theme-preview-calendar {
   border: 1px solid #ffffff26;
   border-radius: 22px;

@@ -6,6 +6,8 @@ import type { CalendarEvent, EventColor } from '../types'
 import { useLocalDay } from '../hooks/useLocalDay'
 import { dateKey, dateLabel, eventTime, isDateKey, isTime, localDate, monthDays, monthKey, newCalendarEvent, shiftDay, shiftMonth } from '../lib/calendar'
 import { Dialog } from './Dialog'
+import { CalendarGlassFilter } from './CalendarGlassFilter'
+import { BASE_DESIGN } from '../lib/themes'
 
 const colors: { id: EventColor; name: string }[] = [{ id: 'blue', name: '파랑' }, { id: 'sage', name: '초록' }, { id: 'rose', name: '분홍' }]
 
@@ -116,6 +118,7 @@ export function CalendarOverlay({ workspace }: { workspace: Workspace }) {
         <span>{localDate(date).getDate()}</span><span className="calendar-date-dots" aria-hidden="true">{(byDate.get(date) ?? []).slice(0, 3).map(event => <i key={event.id} className={`event-marker event-${event.color}`} />)}</span>
       </button> : <span key={`empty-${index}`} />)}</div>
       <div className="calendar-mini-footer"><button className="calendar-today" onClick={() => { setMonth(monthKey(today)); setFocusDate(today); setOpened({ date: today, startNew: false }) }} disabled={!workspace.ready}>오늘 일정 <strong>{todayEvents.length}</strong></button><button className="calendar-add" aria-label="새 일정 추가" onClick={() => setOpened({ date: today, startNew: true })} disabled={!workspace.ready}><Plus size={13} />일정</button></div>
+      <CalendarGlassFilter blur={workspace.activeTheme?.design.calendarBlur ?? BASE_DESIGN.calendarBlur} />
     </section>
     {opened && <EventDialog initialDate={opened.date} startNew={opened.startNew} workspace={workspace} onClose={() => setOpened(null)} />}
   </>

@@ -1,6 +1,7 @@
 // Only the backdrop is refracted; calendar text and controls remain sharp.
 export function CalendarGlassFilter({ id = 'calendar-glass-refraction', blur }: { id?: string; blur: number }) {
-  return <svg className="calendar-glass-filter" aria-hidden="true" focusable="false" width="0" height="0">
+  // The SVG lives inside its glass surface so percentage filter lengths have a real viewport.
+  return <svg className="calendar-glass-filter" aria-hidden="true" focusable="false" width="100%" height="100%">
     <defs>
       <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
         <feImage href="art/calendar-lens.svg" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="lens" />

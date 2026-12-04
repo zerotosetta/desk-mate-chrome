@@ -188,6 +188,13 @@ test('calendar glass controls preview independently and retain separate clear an
   await page.getByRole('textbox', { name: '세트 이름', exact: true }).fill('맑은 위비')
   await expect(transparency).toHaveValue('96')
   await expect(blur).toHaveValue('0')
+  const previewGeometry = await page.locator('.theme-preview-calendar').evaluate(element => {
+    const box = element.getBoundingClientRect()
+    const map = document.querySelector<SVGFEImageElement>('#calendar-glass-preview feImage')!
+    return { width: box.width, height: box.height, mapWidth: map.width.baseVal.value, mapHeight: map.height.baseVal.value }
+  })
+  expect(previewGeometry.mapWidth).toBeCloseTo(previewGeometry.width, 0)
+  expect(previewGeometry.mapHeight).toBeCloseTo(previewGeometry.height, 0)
   await transparency.focus()
   await transparency.press('End')
   await expect(transparency).toHaveValue('100')

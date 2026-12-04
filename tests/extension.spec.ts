@@ -104,6 +104,29 @@ test('production package overrides a new tab, reads Chrome identity and synchron
         expect(renderedGlass.equals(await glass.screenshot()), `${primitive} must change backdrop pixels`).toBe(false)
       } finally { await effect.evaluate((element, values) => element.setAttribute(values.attribute, values.restored), { attribute, restored }) }
     }
+    // A zero-sized SVG viewport translates the entire backdrop and leaves a square seam.
+    // Only the rim should refract: compare the clear center against an undistorted stripe pattern.
+    const pattern = await second.addStyleTag({ content: '.hero { background: repeating-linear-gradient(90deg, #111 0 16px, #ddd 16px 32px) !important; } .hero-art, .hero-shade { display: none !important; } .hero-calendar > :not(svg) { visibility: hidden; }' })
+    const displacement = second.locator('#calendar-glass-refraction feDisplacementMap')
+    try {
+      const refracted = (await glass.screenshot()).toString('base64')
+      await displacement.evaluate(element => element.setAttribute('scale', '0'))
+      const flat = (await glass.screenshot()).toString('base64')
+      const centerDifference = await second.evaluate(async sources => {
+        const images = await Promise.all(sources.map(async source => { const image = new Image(); image.src = `data:image/png;base64,${source}`; await image.decode(); return image }))
+        const canvas = document.createElement('canvas')
+        canvas.width = images[0]!.width; canvas.height = images[0]!.height
+        const context = canvas.getContext('2d')!
+        const pixels = images.map(image => { context.clearRect(0, 0, canvas.width, canvas.height); context.drawImage(image, 0, 0); return context.getImageData(40, 40, canvas.width - 80, canvas.height - 80).data })
+        let difference = 0
+        for (let i = 0; i < pixels[0]!.length; i++) if (i % 4 !== 3) difference += Math.abs(pixels[0]![i]! - pixels[1]![i]!)
+        return difference / (pixels[0]!.length / 4 * 3)
+      }, [refracted, flat])
+      expect(centerDifference, 'refraction must not shift the clear center').toBeLessThan(1.5)
+    } finally {
+      await displacement.evaluate(element => element.setAttribute('scale', '16'))
+      await pattern.evaluate(element => { element.parentNode?.removeChild(element) })
+    }
     const media = await context.newCDPSession(second)
     await media.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] })
     await expect(glass).toHaveCSS('backdrop-filter', 'none')
