@@ -33,13 +33,21 @@ describe('safe sites and layout migration', () => {
     expect(migrated.findIndex(widget => widget.id === 'hanja')).toBe(migrated.findIndex(widget => widget.id === 'notes') - 1)
     expect(parseLayout(migrated)).toEqual(migrated)
   })
-  it('stacks adjacent narrow notes and hanja without changing saved order or explicit widths', () => {
-    expect(groupSidebarWidgets(DEFAULT_LAYOUT).at(-1)?.map(widget => widget.id)).toEqual(['hanja', 'notes'])
+  it('adds D-day to old layouts without resetting existing settings', () => {
+    const legacy = DEFAULT_LAYOUT.filter(widget => widget.id !== 'dday').map(widget => widget.id === 'notes' ? { ...widget, visible: false } : widget)
+    const migrated = parseLayout(legacy)
+    expect(migrated.filter(widget => widget.id !== 'dday')).toEqual(legacy)
+    expect(migrated.findIndex(widget => widget.id === 'dday')).toBe(migrated.findIndex(widget => widget.id === 'hanja') - 1)
+    expect(parseLayout(migrated)).toEqual(migrated)
+  })
+  it('stacks adjacent narrow sidebar cards without changing saved order or explicit widths', () => {
+    expect(groupSidebarWidgets(DEFAULT_LAYOUT).at(-1)?.map(widget => widget.id)).toEqual(['dday', 'hanja', 'notes'])
     expect(groupSidebarWidgets(DEFAULT_LAYOUT).flat()).toEqual(DEFAULT_LAYOUT)
     const wide = parseLayout(DEFAULT_LAYOUT.map(widget => widget.id === 'hanja' ? { ...widget, width: 6 } : widget))
     expect(groupSidebarWidgets(wide).every(group => group.length === 1)).toBe(true)
     const reordered = moveBefore(DEFAULT_LAYOUT, 'hanja', 'search')
-    expect(groupSidebarWidgets(reordered).every(group => group.length === 1)).toBe(true)
+    expect(groupSidebarWidgets(reordered)[0]?.map(widget => widget.id)).toEqual(['hanja'])
+    expect(groupSidebarWidgets(reordered).flat()).toEqual(reordered)
   })
   it('reorders without dropping items and ignores stale drag identifiers', () => {
     const list = [{ id: 'one' }, { id: 'two' }, { id: 'three' }]

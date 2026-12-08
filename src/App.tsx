@@ -18,6 +18,7 @@ import { TodosPanel } from './components/TodosPanel'
 import { LayoutDialog } from './components/LayoutDialog'
 import { ThemeDialog } from './components/ThemeDialog'
 import { HanjaPanel } from './components/HanjaPanel'
+import { DDayPanel } from './components/DDayPanel'
 import { CalendarOverlay } from './components/CalendarOverlay'
 import { groupSidebarWidgets } from './lib/personalization'
 import type { WidgetConfig } from './types'
@@ -57,6 +58,7 @@ export default function App() {
     {widget.id === 'news' && <NewsPanel workspace={workspace} onManage={() => setDialog('feeds')} />}
     {widget.id === 'notes' && <NotesPanel workspace={workspace} />}
     {widget.id === 'hanja' && <HanjaPanel />}
+    {widget.id === 'dday' && <DDayPanel workspace={workspace} />}
   </div>
   return <div className={`app theme-${workspace.settings.accent} ${workspace.activeTheme ? 'theme-set' : ''} ${focused ? 'focus-mode' : ''}`} style={workspace.activeTheme ? themeStyle(workspace.activeTheme.design) : undefined} data-theme-id={workspace.activeTheme?.id}>
     {workspace.activeTheme && <div className="theme-page-backdrop" aria-hidden="true" style={themeBackdropStyle(workspace.activeTheme.design, workspace.themeAssets)} />}

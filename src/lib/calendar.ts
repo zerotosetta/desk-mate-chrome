@@ -56,8 +56,9 @@ export function isCalendarEvent(value: unknown): value is CalendarEvent {
     (item.startTime === null || isTime(item.startTime)) &&
     (item.endTime === null || isTime(item.endTime) && isTime(item.startTime) && item.endTime > item.startTime) &&
     typeof item.description === 'string' && item.description.length <= 1000 && ['blue', 'sage', 'rose'].includes(item.color ?? '') &&
+    (item.showDDay === undefined || typeof item.showDDay === 'boolean') &&
     typeof item.updatedAt === 'number' && Number.isFinite(item.updatedAt) && item.updatedAt >= 0
 }
 export function newCalendarEvent(date: string): CalendarEvent {
-  return { id: crypto.randomUUID(), title: '', date, startTime: null, endTime: null, description: '', color: 'blue', updatedAt: Date.now() }
+  return { id: crypto.randomUUID(), title: '', date, startTime: null, endTime: null, description: '', color: 'blue', updatedAt: Date.now(), showDDay: false }
 }

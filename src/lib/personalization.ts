@@ -1,10 +1,10 @@
 import type { Article, ArtId, NewsPreferences, Shortcut, ShortcutFolder, Todo, WidgetConfig, WidgetId } from '../types'
 
-export const WIDGET_NAMES: Record<WidgetId, string> = { search: 'Google 검색', shortcuts: '사이트 바로가기', tasks: '오늘의 할 일', news: '뉴스', notes: '메모', hanja: '오늘의 한자' }
+export const WIDGET_NAMES: Record<WidgetId, string> = { search: 'Google 검색', shortcuts: '사이트 바로가기', tasks: '오늘의 할 일', news: '뉴스', notes: '메모', hanja: '오늘의 한자', dday: 'D-day' }
 export const DEFAULT_LAYOUT: WidgetConfig[] = [
   { id: 'search', visible: true, width: 12 }, { id: 'shortcuts', visible: true, width: 8 },
   { id: 'tasks', visible: true, width: 4 }, { id: 'news', visible: true, width: 8 },
-  { id: 'hanja', visible: true, width: 4 }, { id: 'notes', visible: true, width: 4 },
+  { id: 'dday', visible: true, width: 4 }, { id: 'hanja', visible: true, width: 4 }, { id: 'notes', visible: true, width: 4 },
 ]
 export const DEFAULT_NEWS: NewsPreferences = { interests: [], excludedKeywords: [], excludedSources: [], hideRead: false }
 export const normalize = (text: string) => text.normalize('NFKC').toLocaleLowerCase().trim()
@@ -34,24 +34,21 @@ export function parseLayout(value: unknown): WidgetConfig[] {
   }
   for (const widget of DEFAULT_LAYOUT) {
     if (result.some(item => item.id === widget.id)) continue
-    // Put the new card beside existing notes without resetting saved layouts.
-    const notesIndex = widget.id === 'hanja' ? result.findIndex(item => item.id === 'notes') : -1
-    result.splice(notesIndex < 0 ? result.length : notesIndex, 0, { ...widget })
+    // Insert new sidebar cards without resetting existing visibility, order or widths.
+    const sidebarIndex = widget.id === 'dday' ? result.findIndex(item => item.id === 'hanja' || item.id === 'notes') :
+      widget.id === 'hanja' ? result.findIndex(item => item.id === 'notes') : -1
+    result.splice(sidebarIndex < 0 ? result.length : sidebarIndex, 0, { ...widget })
   }
   return result
 }
 export function groupSidebarWidgets(layout: WidgetConfig[]): WidgetConfig[][] {
   const groups: WidgetConfig[][] = []
-  for (let index = 0; index < layout.length; index++) {
-    const widget = layout[index]!
-    const next = layout[index + 1]
-    // Adjacent narrow notes/hanja cards share a column, independent of news height.
-    // Explicitly resized or reordered cards continue to use the normal grid.
-    if (widget.width === 4 && next?.width === 4 &&
-      ((widget.id === 'hanja' && next.id === 'notes') || (widget.id === 'notes' && next.id === 'hanja'))) {
-      groups.push([widget, next])
-      index++
-    } else groups.push([widget])
+  const isSidebar = (widget: WidgetConfig) => widget.width === 4 && ['dday', 'hanja', 'notes'].includes(widget.id)
+  for (const widget of layout) {
+    const previous = groups.at(-1)
+    // Only adjacent narrow sidebar cards share a column; honor custom widths and order.
+    if (isSidebar(widget) && previous && isSidebar(previous[0]!)) previous.push(widget)
+    else groups.push([widget])
   }
   return groups
 }

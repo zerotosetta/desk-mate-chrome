@@ -52,7 +52,9 @@ test('adds a right-side card to old layouts, preserves notes and supports editin
   const newsBounds = (await page.locator('.widget-news').boundingBox())!
   const notesBounds = (await page.locator('.widget-notes').boundingBox())!
   expect(hanjaBounds.x).toBeGreaterThan(newsBounds.x + newsBounds.width)
-  expect(Math.abs(hanjaBounds.y - newsBounds.y)).toBeLessThan(2)
+  const ddayBounds = (await page.locator('.dday-panel').boundingBox())!
+  expect(Math.abs(ddayBounds.y - newsBounds.y)).toBeLessThan(2)
+  expect(hanjaBounds.y).toBeGreaterThan(ddayBounds.y + ddayBounds.height)
   expect(notesBounds.y).toBeGreaterThan(hanjaBounds.y + hanjaBounds.height)
   expect(Math.abs(notesBounds.x - hanjaBounds.x)).toBeLessThan(2)
   await mkdir('artifacts', { recursive: true })

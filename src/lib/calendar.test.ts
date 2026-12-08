@@ -43,4 +43,10 @@ describe('calendar records', () => {
     const nextDay = { ...event, id: 'next-day', date: '2026-12-05' }
     expect([nextDay, event, early, allDay].sort(compareEvents).map(item => item.id)).toEqual(['all-day', 'early', event.id, 'next-day'])
   })
+  it('defaults D-day to unchecked and accepts older calendar events', () => {
+    expect(newCalendarEvent('2026-12-06').showDDay).toBe(false)
+    expect(isCalendarEvent({ ...event, showDDay: undefined })).toBe(true)
+    expect(isCalendarEvent({ ...event, showDDay: true })).toBe(true)
+    expect(isCalendarEvent({ ...event, showDDay: 'true' })).toBe(false)
+  })
 })

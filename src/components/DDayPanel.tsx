@@ -1,0 +1,29 @@
+import { useState } from 'react'
+import { CalendarDays, CalendarHeart, Pencil } from 'lucide-react'
+import type { Workspace } from '../hooks/useWorkspace'
+import { useLocalDay } from '../hooks/useLocalDay'
+import { dateKey, dateLabel } from '../lib/calendar'
+import { calendarDDays, dDayDescription, dDayLabel, daysUntil } from '../lib/dday'
+import { EventDialog } from './EventDialog'
+import './DDayPanel.css'
+
+export function DDayPanel({ workspace }: { workspace: Workspace }) {
+  const today = dateKey(useLocalDay())
+  const [opened, setOpened] = useState<{ date: string; eventId?: string } | null>(null)
+  const items = calendarDDays(workspace.events, today)
+
+  return <section className="dday-panel" aria-labelledby="dday-title">
+    <div className="section-heading"><div><h2 id="dday-title"><CalendarHeart size={20} strokeWidth={1.6} />D-day<span className="heading-en">DAYS TO REMEMBER</span></h2><p>캘린더에서 골라 둔 소중한 날</p></div><button className="text-button dday-calendar" disabled={!workspace.ready} onClick={() => setOpened({ date: today })}><CalendarDays size={15} />캘린더 일정</button></div>
+    <div className="personal-card dday-card">
+      {items.length ? <ul className="dday-list">{items.map(item => {
+        const days = daysUntil(item.date, today)
+        return <li key={item.id} className={`dday-item ${days === 0 ? 'is-today' : days < 0 ? 'is-past' : ''}`}>
+          <span className="dday-badge" aria-label={dDayDescription(days)}>{dDayLabel(days)}</span>
+          <div className="dday-copy"><h3>{item.title}</h3><time dateTime={item.date} title={dateLabel(item.date)}>{item.date.replaceAll('-', '.')}</time></div>
+          <button className="icon-button" aria-label={`${item.title} 캘린더 일정 수정`} title="캘린더 일정 수정" onClick={() => setOpened({ date: item.date, eventId: item.id })}><Pencil size={15} /></button>
+        </li>
+      })}</ul> : <div className="dday-empty"><CalendarHeart size={28} strokeWidth={1.3} /><p>{workspace.ready ? '캘린더 일정에서 D-day 표시를 체크해 주세요.' : '기억할 날을 불러오는 중이에요.'}</p><span>체크한 일정의 날짜가 이곳에 함께 표시돼요.</span></div>}
+    </div>
+    {opened && <EventDialog initialDate={opened.date} initialEventId={opened.eventId} startNew={false} workspace={workspace} onClose={() => setOpened(null)} />}
+  </section>
+}

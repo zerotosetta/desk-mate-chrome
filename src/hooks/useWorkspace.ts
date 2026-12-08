@@ -5,6 +5,7 @@ import { storage } from '../lib/storage'
 import type { StorageChanges, StorageValues } from '../lib/storage'
 import type { Article, CalendarEvent, Note, Settings } from '../types'
 import { compareEvents, isCalendarEvent } from '../lib/calendar'
+import { loadWorkspaceValues } from '../lib/workspaceMigration'
 import type { NewsPreferences, Shortcut, ShortcutFolder, Todo, WidgetConfig } from '../types'
 import { isFolder, isShortcut, isTodo, parseLayout, parseNewsPreferences } from '../lib/personalization'
 import { isThemeAsset, parseThemeSet, THEME_PRESETS } from '../lib/themes'
@@ -46,7 +47,7 @@ export function useWorkspace() {
       if (!loaded) Object.assign(duringLoad, changes)
       else merge(Object.fromEntries(Object.entries(changes).filter(([key]) => !pendingKeys.current.has(key))))
     })
-    void storage.getAll().then(data => {
+    void loadWorkspaceValues().then(data => {
       if (!active) return
       merge({ ...data, ...duringLoad })
       loaded = true

@@ -69,6 +69,10 @@
 .calendar-form-row > label { flex: 1; }
 .calendar-form-row .calendar-all-day { flex: 0 0 auto; flex-direction: row; align-items: center; padding-bottom: 12px; }
 .calendar-all-day input { margin: 0; accent-color: var(--accent); }
+.calendar-dday-option { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--accent-light); }
+.calendar-event-form .calendar-dday-option label { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); cursor: pointer; }
+.calendar-dday-option input { margin: 0; width: 16px; height: 16px; }
+.calendar-dday-option > span { color: var(--muted); font-size: 10px; line-height: 1.7; }
 .calendar-colors { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
 .calendar-colors legend { padding: 0; margin-bottom: 8px; color: var(--muted); font-size: 11px; }
 .calendar-color { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); border-radius: 6px; padding: 7px 8px; font-size: 10px; color: var(--muted); }
