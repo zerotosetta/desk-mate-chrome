@@ -1,5 +1,6 @@
-/* Paint-only improvements: preserve every panel's font metrics, spacing and geometry. */
+/* Add one pixel to each responsive text size without changing panel widths or spacing. */
 .app.clear-panels .dashboard {
+  --panel-font-step: 1px;
   --surface: var(--panel-surface, #ffffff);
   --ink: var(--panel-ink, #263321);
   --muted: var(--panel-muted, #44513f);
@@ -8,6 +9,8 @@
   --divider: var(--panel-divider, #d7ddd2);
   color: var(--ink);
 }
+/* Panel dialogs keep their own typography. */
+.app.clear-panels .dashboard .dialog { --panel-font-step: 0px; }
 .app.clear-panels .dashboard :is(.news-card, .personal-card, .google-search) { background: var(--surface); }
 .app.clear-panels .dashboard :is(.news-card, .personal-card, .google-search, .note-paper) {
   border-color: var(--border);

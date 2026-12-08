@@ -1,25 +1,25 @@
 .hanja-card { padding: 20px; }
-.hanja-card-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; }
+.hanja-card-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: calc(10px + var(--panel-font-step, 0px)); }
 .hanja-card-top time { color: var(--accent); }
 .hanja-letter-row { display: flex; align-items: center; gap: 19px; padding: 23px 0; }
-.hanja-character { display: grid; place-items: center; flex: 0 0 108px; height: 108px; border: 1px solid var(--border); border-radius: 12px; background: var(--accent-light); color: var(--accent); font-family: 'Gowun Batang', 'Batang', 'Songti SC', serif; font-size: 66px; line-height: 1; }
+.hanja-character { display: grid; place-items: center; flex: 0 0 108px; height: 108px; border: 1px solid var(--border); border-radius: 12px; background: var(--accent-light); color: var(--accent); font-family: 'Gowun Batang', 'Batang', 'Songti SC', serif; font-size: calc(66px + var(--panel-font-step, 0px)); line-height: 1; }
 .hanja-definition { min-width: 0; }
-.hanja-label { color: var(--muted); font-size: 10px; letter-spacing: .3px; }
-.hanja-panel p.hanja-reading { margin-top: 7px; color: var(--ink); font-size: 19px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.hanja-label { color: var(--muted); font-size: calc(10px + var(--panel-font-step, 0px)); letter-spacing: .3px; }
+.hanja-panel p.hanja-reading { margin-top: 7px; color: var(--ink); font-size: calc(19px + var(--panel-font-step, 0px)); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 .hanja-reading strong { color: var(--accent); font-weight: 600; }
-.hanja-description { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.9; word-break: keep-all; overflow-wrap: anywhere; }
+.hanja-description { margin-top: 8px; color: var(--muted); font-size: calc(11px + var(--panel-font-step, 0px)); line-height: 1.9; word-break: keep-all; overflow-wrap: anywhere; }
 .hanja-example { border-top: 1px solid var(--border); padding-top: 18px; }
-.hanja-panel p.hanja-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin-top: 9px; color: var(--ink); font-size: 14px; }
+.hanja-panel p.hanja-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin-top: 9px; color: var(--ink); font-size: calc(14px + var(--panel-font-step, 0px)); }
 .theme-set .hanja-panel :is(.hanja-reading, .hanja-word) { color: var(--ink); }
 .hanja-word strong { font-weight: 500; }
-.hanja-word > span { color: var(--accent); font-family: 'Gowun Batang', 'Batang', serif; font-size: 14px; letter-spacing: 1px; }
-.hanja-example-meaning { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.9; word-break: keep-all; }
-.hanja-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; color: var(--muted); font-size: 9px; }
-.hanja-footer a { display: inline-flex; align-items: center; gap: 3px; padding: 5px 0; color: var(--accent); font-size: 10px; }
+.hanja-word > span { color: var(--accent); font-family: 'Gowun Batang', 'Batang', serif; font-size: calc(14px + var(--panel-font-step, 0px)); letter-spacing: 1px; }
+.hanja-example-meaning { margin-top: 8px; color: var(--muted); font-size: calc(11px + var(--panel-font-step, 0px)); line-height: 1.9; word-break: keep-all; }
+.hanja-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; color: var(--muted); font-size: calc(9px + var(--panel-font-step, 0px)); }
+.hanja-footer a { display: inline-flex; align-items: center; gap: 3px; padding: 5px 0; color: var(--accent); font-size: calc(10px + var(--panel-font-step, 0px)); }
 .hanja-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @container (max-width: 330px) {
   .hanja-card { padding: 16px; }
   .hanja-letter-row { gap: 14px; }
-  .hanja-character { flex-basis: 88px; height: 96px; font-size: 58px; }
-  .hanja-panel p.hanja-reading { font-size: 17px; }
+  .hanja-character { flex-basis: 88px; height: 96px; font-size: calc(58px + var(--panel-font-step, 0px)); }
+  .hanja-panel p.hanja-reading { font-size: calc(17px + var(--panel-font-step, 0px)); }
 }
