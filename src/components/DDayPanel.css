@@ -2,17 +2,17 @@
 .dday-list { list-style: none; margin: 0; padding: 0 16px; max-height: 380px; overflow-y: auto; scrollbar-width: thin; }
 .dday-item { display: flex; align-items: center; gap: 12px; padding: 18px 0; min-width: 0; }
 .dday-item + .dday-item { border-top: 1px solid var(--border); }
-.dday-badge { flex-shrink: 0; min-width: 64px; padding: 12px 8px; border-radius: 10px; background: var(--accent-light); color: var(--accent); text-align: center; font-size: calc(16px + var(--panel-font-step, 0px)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dday-badge { flex-shrink: 0; min-width: 64px; padding: 12px 8px; border-radius: 10px; background: var(--accent-light); color: var(--accent); text-align: center; font-size: calc(16px + var(--panel-body-step, 0px)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .dday-item.is-today .dday-badge { outline: 1px solid var(--accent); outline-offset: -1px; }
 .dday-item.is-past .dday-badge { background: var(--surface-soft, #f0f2eb); color: var(--muted); }
 .dday-copy { flex: 1; min-width: 0; }
-.dday-copy h3 { color: var(--ink); font-size: calc(13px + var(--panel-font-step, 0px)); font-weight: 500; line-height: 1.7; overflow-wrap: anywhere; }
-.dday-copy time { display: block; margin-top: 4px; color: var(--muted); font-size: calc(10px + var(--panel-font-step, 0px)); font-variant-numeric: tabular-nums; }
+.dday-copy h3 { color: var(--ink); font-size: calc(13px + var(--panel-title-step, 0px)); font-weight: 500; line-height: 1.7; overflow-wrap: anywhere; }
+.dday-copy time { display: block; margin-top: 4px; color: var(--muted); font-size: calc(10px + var(--panel-caption-step, 0px)); font-variant-numeric: tabular-nums; }
 .dday-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 27px 16px; text-align: center; color: var(--accent); }
-.dday-empty p { color: var(--ink); font-size: calc(12px + var(--panel-font-step, 0px)); line-height: 1.7; }
-.dday-empty > span { color: var(--muted); font-size: calc(10px + var(--panel-font-step, 0px)); line-height: 1.7; }
+.dday-empty p { color: var(--ink); font-size: calc(12px + var(--panel-body-step, 0px)); line-height: 1.7; }
+.dday-empty > span { color: var(--muted); font-size: calc(10px + var(--panel-caption-step, 0px)); line-height: 1.7; }
 @container (max-width: 330px) {
   .dday-item { gap: 9px; }
   .dday-list { padding: 0 12px; }
-  .dday-badge { min-width: 58px; font-size: calc(14px + var(--panel-font-step, 0px)); }
+  .dday-badge { min-width: 58px; font-size: calc(14px + var(--panel-body-step, 0px)); }
 }

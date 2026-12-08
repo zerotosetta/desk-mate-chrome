@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { CircleAlert, Leaf, Maximize2, Minimize2, PanelsTopLeft, SlidersHorizontal } from 'lucide-react'
 import { useWorkspace } from './hooks/useWorkspace'
 import { useWeather } from './hooks/useWeather'
@@ -43,6 +44,7 @@ export default function App() {
   const [weatherPreview, setWeatherPreview] = useState<WeatherEffect | null>(null)
   const [focused, setFocused] = useState(false)
   const [today, setToday] = useState(() => new Date())
+  const panelText = workspace.settings.clearPanels ? workspace.settings.panelTextAdjustments : { title: 0, body: 0, caption: 0 }
   useEffect(() => {
     const timer = window.setInterval(() => setToday(new Date()), 30000)
     return () => window.clearInterval(timer)
@@ -77,7 +79,7 @@ export default function App() {
       {(workspace.saveError || workspace.loadError) && <div className="storage-error" role="alert"><CircleAlert size={17} /><span>{workspace.loadError ? '저장된 데이터를 불러오지 못했어요. 페이지를 다시 열어 주세요.' : '변경 내용을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.'}</span><button onClick={workspace.loadError ? () => window.location.reload() : workspace.retry}>다시 시도</button></div>}
       <main id="main">
         <Hero settings={workspace.settings} customImage={workspace.customImage} ready={workspace.ready} theme={workspace.activeTheme} themeAssets={workspace.themeAssets} onCustomize={() => setDialog(workspace.activeTheme ? 'themes' : 'customize')} calendar={<CalendarOverlay workspace={workspace} />} savedWisdomIds={new Set(workspace.wisdomBookmarks.map(({ wisdom }) => wisdom.id))} onBookmarkWisdom={id => void workspace.toggleWisdomBookmark(id)} onOpenWisdomBookmarks={() => setDialog('wisdom')} />
-        <div className="dashboard widget-grid" hidden={focused}>
+        <div className="dashboard widget-grid" hidden={focused} style={{ '--panel-title-step': `${panelText.title}px`, '--panel-body-step': `${panelText.body}px`, '--panel-caption-step': `${panelText.caption}px` } as CSSProperties}>
           {groupSidebarWidgets(workspace.layout).map(group => group.length === 1 ? renderWidget(group[0]!) :
             <div className="widget-stack" key={group.map(widget => widget.id).join('-')} hidden={group.every(widget => !widget.visible)}>{group.map(renderWidget)}</div>)}
         </div>

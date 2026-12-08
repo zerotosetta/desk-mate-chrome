@@ -34,7 +34,7 @@
   "sources": {
     "general": 30,
     "tech": 20,
-    "world": 30
+    "world": 23
   },
   "runtimeErrors": [],
   "captureType": "Actual packaged extension in an isolated profile; example events, notes, todos and manually assigned site icons; live RSS; no real account or personal data.",

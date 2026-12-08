@@ -2,12 +2,14 @@ export type ArtId = 'grove' | 'dunes' | 'tide' | 'custom'
 export type Accent = 'olive' | 'clay' | 'blue'
 export type FeedId = 'general' | 'tech' | 'world'
 export type NoteColor = 'butter' | 'sage' | 'rose'
+export interface PanelTextAdjustments { title: number; body: number; caption: number }
 export interface Settings {
   art: ArtId
   accent: Accent
   name: string
   showClock: boolean
   clearPanels: boolean
+  panelTextAdjustments: PanelTextAdjustments
   imageShade: number
   enabledFeeds: FeedId[]
   artRotation: 'off' | 'tab' | 'daily'

@@ -27,3 +27,14 @@ it('validates old or corrupt preferences while preserving intentionally empty su
   expect(parseSettings({ art: 'missing', name: 42, enabledFeeds: ['unknown'], imageShade: 900 })).toMatchObject({ art: 'grove', name: '', enabledFeeds: [], imageShade: 70 })
   expect(parseSettings({ enabledFeeds: [] }).enabledFeeds).toEqual([])
 })
+it('preserves the existing readability appearance when text sizes are missing', () => {
+  expect(parseSettings({ clearPanels: false })).toMatchObject({ clearPanels: false, panelTextAdjustments: { title: 1, body: 1, caption: 1 } })
+  expect(parseSettings({ panelTextAdjustments: { title: 4 } }).panelTextAdjustments).toEqual({ title: 4, body: 1, caption: 1 })
+})
+it('bounds text adjustments independently and rejects malformed stored values', () => {
+  expect(parseSettings({ panelTextAdjustments: { title: -100, body: 999, caption: 2.6 } }).panelTextAdjustments).toEqual({ title: -2, body: 6, caption: 3 })
+  expect(parseSettings({ panelTextAdjustments: { title: NaN, body: '5', caption: Infinity } }).panelTextAdjustments).toEqual({ title: 1, body: 1, caption: 1 })
+  for (const panelTextAdjustments of [null, 'bad', [], { title: null, body: {}, caption: false }]) {
+    expect(parseSettings({ panelTextAdjustments }).panelTextAdjustments).toEqual({ title: 1, body: 1, caption: 1 })
+  }
+})
