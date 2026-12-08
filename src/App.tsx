@@ -34,6 +34,7 @@ import './Hero.css'
 import './components/CalendarOverlay.css'
 import './components/Weather.css'
 import './components/WisdomBookmarks.css'
+import './PanelReadability.css'
 
 export default function App() {
   const workspace = useWorkspace()
@@ -60,7 +61,7 @@ export default function App() {
     {widget.id === 'hanja' && <HanjaPanel />}
     {widget.id === 'dday' && <DDayPanel workspace={workspace} />}
   </div>
-  return <div className={`app theme-${workspace.settings.accent} ${workspace.activeTheme ? 'theme-set' : ''} ${focused ? 'focus-mode' : ''}`} style={workspace.activeTheme ? themeStyle(workspace.activeTheme.design) : undefined} data-theme-id={workspace.activeTheme?.id}>
+  return <div className={`app theme-${workspace.settings.accent} ${workspace.activeTheme ? 'theme-set' : ''} ${focused ? 'focus-mode' : ''} ${workspace.settings.clearPanels ? 'clear-panels' : ''}`} style={workspace.activeTheme ? themeStyle(workspace.activeTheme.design) : undefined} data-theme-id={workspace.activeTheme?.id}>
     {workspace.activeTheme && <div className="theme-page-backdrop" aria-hidden="true" style={themeBackdropStyle(workspace.activeTheme.design, workspace.themeAssets)} />}
     <WeatherEffects effect={dialog === 'weather' && weatherPreview ? weatherPreview : weather.effect} intensity={workspace.weatherPreferences.intensity} />
     <a className="skip-link" href="#main">본문으로 건너뛰기</a>

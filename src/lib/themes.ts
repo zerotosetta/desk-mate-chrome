@@ -88,7 +88,15 @@ function luminance(color: string): number {
 export function contrastRatio(first: string, second: string): number { const a = luminance(first); const b = luminance(second); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) }
 export function themeStyle(design: ThemeDesign): CSSProperties {
   const calendarOpacity = (100 - design.calendarTransparency) / 100
+  const panelSurface = design.surfaceColor
+  const panelAnchor = contrastRatio(panelSurface, '#ffffff') > contrastRatio(panelSurface, '#172018') ? '#ffffff' : '#172018'
+  const strongerInk = mixColor(design.textColor, panelAnchor, 0.88)
+  // Preserve custom text that already has higher contrast than the adjusted color.
+  const panelInk = contrastRatio(strongerInk, panelSurface) >= contrastRatio(design.textColor, panelSurface) ? strongerInk : design.textColor
   return {
+    '--panel-surface': panelSurface, '--panel-ink': panelInk,
+    '--panel-muted': mixColor(panelInk, panelSurface, 0.86), '--panel-subtle': mixColor(panelInk, panelSurface, 0.78),
+    '--panel-border': mixColor(panelInk, panelSurface, 0.26), '--panel-divider': mixColor(panelInk, panelSurface, 0.18),
     '--calendar-saturday-ink': design.calendarSaturdayColor, '--calendar-sunday-ink': design.calendarSundayColor,
     '--calendar-glass-tint': `rgb(${luminance(design.calendarTextColor) > 0.5 ? '16 32 46' : '255 255 255'} / ${calendarOpacity})`,
     '--calendar-glass-sheen': `rgb(255 255 255 / ${calendarOpacity / 2})`,

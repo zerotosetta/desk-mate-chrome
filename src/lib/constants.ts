@@ -1,6 +1,6 @@
 import type { Feed, Settings } from '../types'
 export const DEFAULT_SETTINGS: Settings = {
-  art: 'grove', accent: 'olive', name: '', showClock: true, imageShade: 35,
+  art: 'grove', accent: 'olive', name: '', showClock: true, clearPanels: true, imageShade: 35,
   enabledFeeds: ['general', 'tech', 'world'],
   artRotation: 'off', favoriteArts: ['grove', 'dunes', 'tide'],
 }
@@ -21,6 +21,7 @@ export function parseSettings(value: unknown): Settings {
     accent: ['olive', 'clay', 'blue'].includes(data.accent ?? '') ? data.accent! : DEFAULT_SETTINGS.accent,
     name: typeof data.name === 'string' ? data.name.slice(0, 20) : '',
     showClock: typeof data.showClock === 'boolean' ? data.showClock : true,
+    clearPanels: typeof data.clearPanels === 'boolean' ? data.clearPanels : true,
     imageShade: typeof data.imageShade === 'number' && Number.isFinite(data.imageShade) ? Math.min(70, Math.max(0, data.imageShade)) : 35,
     enabledFeeds: Array.isArray(data.enabledFeeds) ? FEEDS.filter(feed => data.enabledFeeds!.includes(feed.id)).map(feed => feed.id) : DEFAULT_SETTINGS.enabledFeeds,
     artRotation: ['off', 'tab', 'daily'].includes(data.artRotation ?? '') ? data.artRotation! : 'off',

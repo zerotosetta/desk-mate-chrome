@@ -1,0 +1,29 @@
+/* Paint-only improvements: preserve every panel's font metrics, spacing and geometry. */
+.app.clear-panels .dashboard {
+  --surface: var(--panel-surface, #ffffff);
+  --ink: var(--panel-ink, #263321);
+  --muted: var(--panel-muted, #44513f);
+  --subtle: var(--panel-subtle, #5b6655);
+  --border: var(--panel-border, #bdc5b8);
+  --divider: var(--panel-divider, #d7ddd2);
+  color: var(--ink);
+}
+.app.clear-panels .dashboard :is(.news-card, .personal-card, .google-search) { background: var(--surface); }
+.app.clear-panels .dashboard :is(.news-card, .personal-card, .google-search, .note-paper) {
+  border-color: var(--border);
+  box-shadow: 0 8px 24px -18px #10251b40, 0 1px 3px #10251b0d;
+}
+.app.clear-panels .dashboard :is(.news-filters, .folder-tabs) { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border-color: var(--border); }
+.app.clear-panels .dashboard .news-personal-bar { background: color-mix(in srgb, var(--accent) 2%, var(--surface)); }
+.app.clear-panels .dashboard :is(.article-row, .news-footer, .news-personal-bar, .todo-add, .todo-item, .dday-item, .hanja-example, .note-paper-top, .note-toolbar) { border-color: var(--divider); }
+.app.clear-panels .dashboard :is(.section-heading h2, .article-link, .todo-text, .shortcut-link, .note-title, .note-body, .dday-copy h3, .empty-state h3, .empty-note h3, .dday-empty p) { color: var(--ink); }
+.app.clear-panels .dashboard :is(.section-heading p, .heading-en, .text-button, .icon-button, .filter-button, .article-meta, .article-source, .article-number, .article-arrow, .news-footer, .footer-label, .news-personal-bar > span, .compact-empty, .todo-empty, .shortcut-edit-hint, .empty-state p, .empty-note p, .note-details, .note-save-state, .dday-copy time, .dday-empty > span) { color: var(--muted); }
+.app.clear-panels .dashboard :is(input, textarea)::placeholder { color: var(--subtle); opacity: 1; }
+.app.clear-panels .dashboard :is(.filter-button.active, .icon-button.active, .icon-button.is-saved, .filters-applied, .text-button:hover, .icon-button:hover:not(:disabled), .article-link:hover) { color: var(--accent); }
+.app.clear-panels .dashboard :is(.todo-item.completed .todo-text, .article-read .article-link) { color: var(--subtle); }
+.app.clear-panels .dashboard .note-paper { --paper-ink: var(--muted); --paper: color-mix(in srgb, var(--surface) 93%, var(--paper-tint, #b89d59)); background: var(--paper); }
+.app.clear-panels .dashboard .note-sage { --paper-tint: #7c9c67; }
+.app.clear-panels .dashboard .note-rose { --paper-tint: #bb7e87; }
+.app.clear-panels .dashboard .paper-label { color: var(--muted); opacity: 1; }
+.app.clear-panels .dashboard .google-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.app.clear-panels .dashboard :focus-visible { outline-color: var(--accent); }

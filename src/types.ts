@@ -7,6 +7,7 @@ export interface Settings {
   accent: Accent
   name: string
   showClock: boolean
+  clearPanels: boolean
   imageShade: number
   enabledFeeds: FeedId[]
   artRotation: 'off' | 'tab' | 'daily'
