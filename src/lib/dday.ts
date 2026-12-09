@@ -25,10 +25,10 @@ export function dDayColors(days: number, accent: string, surface: string): { bac
 }
 
 export function calendarDDays(events: CalendarEvent[], today: string): CalendarEvent[] {
-  return events.filter(event => event.showDDay === true).sort((a, b) => {
+  return events.filter(event => event.showDDay === true && event.completedAt == null).sort((a, b) => {
     const aPast = a.date < today
     const bPast = b.date < today
-    return Number(a.completedAt != null) - Number(b.completedAt != null) || Number(aPast) - Number(bPast) ||
+    return Number(aPast) - Number(bPast) ||
       (aPast ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) ||
       a.title.localeCompare(b.title, 'ko') || a.id.localeCompare(b.id)
   })

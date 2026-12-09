@@ -69,6 +69,7 @@ test('uses checked calendar events as the only D-day data across tabs, edits, un
 })
 
 test('keeps invalid or unsaved drafts and retries storage failures without duplicates', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-06T03:00:00Z') })
   await page.goto('/')
   await page.evaluate(() => {
     const original = Storage.prototype.setItem
@@ -98,9 +99,11 @@ test('keeps invalid or unsaved drafts and retries storage failures without dupli
   await page.getByRole('button', { name: '완료', exact: true }).click()
   expect(await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('teum:event:')).length)).toBe(1)
   await page.reload()
-  await expect(row(page, '저장할 여행')).toBeVisible()
-  await expect(row(page, '저장할 여행').getByRole('checkbox')).toBeChecked()
-  await expect(row(page, '저장할 여행').locator('.dday-comment')).toContainText('다시 저장해도 유지할 완료 코멘트')
+  await expect(row(page, '저장할 여행')).toHaveCount(0)
+  await page.locator('.hero-calendar [data-date="2027-01-01"]').click()
+  await page.getByRole('button', { name: '저장할 여행 일정 수정', exact: true }).click()
+  await expect(page.getByRole('checkbox', { name: '일정 완료', exact: true })).toBeChecked()
+  await expect(page.getByRole('textbox', { name: '일정 코멘트 (선택)', exact: true })).toHaveValue('다시 저장해도 유지할 완료 코멘트')
 })
 
 test('updates at local midnight offline and after waking a suspended tab', async ({ page, context }) => {

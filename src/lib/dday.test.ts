@@ -51,11 +51,14 @@ describe('calendar D-days', () => {
     expect(calendarDDays(items, '2026-12-06').map(value => value.date)).toEqual(['2026-12-06', '2026-12-07', '2026-12-25', '2026-12-05', '2026-11-01'])
     expect(items.map(value => value.date)).toEqual(dates)
   })
-  it('keeps completed records and their comments after unfinished dates without changing their D+ label', () => {
+  it('hides completed records without deleting them and includes them again when reopened', () => {
     const completed = { ...item, id: 'done', date: '2026-12-05', completedAt: 0, comment: '잘 마쳤어요' }
     const events = [completed, item, { ...item, id: 'past', date: '2026-12-04' }]
-    expect(calendarDDays(events, '2026-12-06').map(event => event.id)).toEqual(['trip', 'past', 'done'])
-    expect(calendarDDays(events, '2026-12-06').at(-1)).toBe(completed)
+    expect(calendarDDays(events, '2026-12-06').map(event => event.id)).toEqual(['trip', 'past'])
+    expect(events).toHaveLength(3)
+    expect(events[0]).toMatchObject({ completedAt: 0, comment: '잘 마쳤어요' })
+    expect(calendarDDays([completed], '2026-12-06')).toEqual([])
+    expect(calendarDDays([{ ...completed, completedAt: null }], '2026-12-06')).toHaveLength(1)
     expect(dDayLabel(daysUntil(completed.date, '2026-12-06'))).toBe('D+1')
   })
 })

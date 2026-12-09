@@ -53,9 +53,8 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     await page.getByRole('textbox', { name: '일정 코멘트 (선택)', exact: true }).fill('확장 저장소에 남는 완료 코멘트')
     await page.getByRole('button', { name: '일정 저장', exact: true }).click()
     await page.getByRole('button', { name: '완료', exact: true }).click()
-    await expect(second.locator('.dday-item h3')).toHaveText('확장의 D-day')
-    await expect(second.getByRole('checkbox', { name: '확장의 D-day 일정 완료', exact: true })).toBeChecked()
-    await expect(second.locator('.dday-comment')).toContainText('확장 저장소에 남는 완료 코멘트')
+    await expect(second.locator('.dday-item')).toHaveCount(0)
+    await expect(second.locator('.dday-empty')).toContainText('진행 중인 D-day가 없어요.')
     await expect.poll(() => page.evaluate(async () => {
       const data = await chrome.storage.local.get(null)
       return Object.entries(data).filter(([key, value]) => key.startsWith('teum:event:') && value && typeof value === 'object' && 'showDDay' in value && value.showDDay === true).length
@@ -167,10 +166,12 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     await expect(second.locator('#calendar-glass-refraction feGaussianBlur')).toHaveAttribute('stdDeviation', '0')
     await context.setOffline(true)
     await second.reload()
-    await expect(second.locator('.dday-item h3')).toHaveText('확장의 D-day')
-    await expect(second.locator('.dday-item time')).toHaveAttribute('datetime', '2099-01-01')
-    await expect(second.getByRole('checkbox', { name: '확장의 D-day 일정 완료', exact: true })).toBeChecked()
-    await expect(second.locator('.dday-comment')).toContainText('확장 저장소에 남는 완료 코멘트')
+    await expect(second.locator('.dday-item')).toHaveCount(0)
+    const completedEvent = await second.evaluate(async () => {
+      const data = await chrome.storage.local.get(null)
+      return Object.values(data).find(value => value && typeof value === 'object' && 'title' in value && value.title === '확장의 D-day')
+    })
+    expect(completedEvent).toMatchObject({ date: '2099-01-01', completedAt: expect.any(Number), comment: '확장 저장소에 남는 완료 코멘트', showDDay: true })
     await expect(second.locator('#calendar-glass-refraction feGaussianBlur')).toHaveAttribute('stdDeviation', '0')
     await expect(second.locator('.hero-calendar')).toHaveCSS('background-color', 'rgba(16, 32, 46, 0.04)')
     await expect(second.getByRole('heading', { level: 1 })).toHaveText(dailyText!)
