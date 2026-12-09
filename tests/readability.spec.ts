@@ -95,7 +95,7 @@ test('keeps cards within the grid at the size limits on narrow and wide screens'
       await page.setViewportSize({ width, height: 1000 })
       const overflow = await page.evaluate(() => ({
         page: document.documentElement.scrollWidth > innerWidth,
-        panels: [...document.querySelectorAll('.section-heading,.personal-card,.news-card,.note-paper,.news-filters,.news-footer')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className),
+        panels: [...document.querySelectorAll('.section-heading,.personal-card,.news-card,.note-paper,.news-footer')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className),
       }))
       expect(overflow, `adjustment ${value}, viewport ${width}`).toEqual({ page: false, panels: [] })
     }

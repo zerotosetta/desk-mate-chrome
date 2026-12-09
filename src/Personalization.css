@@ -94,7 +94,7 @@ input[type=checkbox] { accent-color: var(--accent); }
 }
 @container (max-width: 390px) {
   .shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
-  .news-filters { gap: 3px; flex-wrap: wrap; }
+  .news-filters { gap: 3px; }
   .news-filters .filter-button { padding: 7px 9px; }
   .article-meta { flex-wrap: wrap; }
 }

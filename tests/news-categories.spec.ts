@@ -91,7 +91,7 @@ test('loads the entire catalog without flooding slow sources with concurrent req
   await expect(page.locator('.article-row')).toHaveCount(10)
 })
 
-test('shows all category buttons without clipping in either readability mode', async ({ page }) => {
+test('keeps categories in one row and scrolls keyboard focus into view in either readability mode', async ({ page }) => {
   for (const clearPanels of [false, true]) {
     await page.evaluate(mode => localStorage.setItem('teum:settings', JSON.stringify({ clearPanels: mode, panelTextAdjustments: { title: 6, body: 6, caption: 6 } })), clearPanels)
     await page.reload()
@@ -100,7 +100,17 @@ test('shows all category buttons without clipping in either readability mode', a
       await page.setViewportSize({ width, height: 1000 })
       const navigation = page.getByRole('navigation', { name: '뉴스 분류' })
       for (const category of categories) await expect(navigation.getByRole('button', { name: category, exact: true })).toBeVisible()
-      expect(await navigation.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true)
+      const centers = await navigation.getByRole('button').evaluateAll(buttons => buttons.map(button => { const rect = button.getBoundingClientRect(); return rect.y + rect.height / 2 }))
+      expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(1)
+      await navigation.getByRole('button', { name: '전체', exact: true }).focus()
+      for (let index = 0; index < 12; index++) await page.keyboard.press('Tab')
+      const saved = navigation.getByRole('button', { name: /저장한 소식/ })
+      await expect(saved).toBeFocused()
+      await expect(saved).toBeInViewport({ ratio: 0.99 })
+      if (width === 360) expect(await navigation.evaluate(e => e.scrollLeft)).toBeGreaterThan(0)
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Enter')
+      await expect(navigation.getByRole('button', { name: '건강', exact: true })).toHaveAttribute('aria-pressed', 'true')
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     }
   }

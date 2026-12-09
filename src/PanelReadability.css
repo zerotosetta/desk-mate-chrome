@@ -30,7 +30,7 @@
 .app.clear-panels .dashboard .google-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
 .app.clear-panels .dashboard :focus-visible { outline-color: var(--accent); }
 /* Larger user-selected text wraps within the existing grid and card widths. */
-.app.clear-panels .dashboard :is(.news-filters, .news-footer, .section-heading h2) { flex-wrap: wrap; }
+.app.clear-panels .dashboard :is(.news-footer, .section-heading h2) { flex-wrap: wrap; }
 .app.clear-panels .dashboard .section-heading > div:first-child { min-width: 0; }
 
 .panel-text-controls { min-width: 0; border: 0; padding: 0; margin: 24px 0 0; }

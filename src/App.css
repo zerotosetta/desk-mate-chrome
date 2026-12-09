@@ -62,7 +62,8 @@
 .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 0; color: #777f6d; font-size: calc(10px + var(--panel-caption-step, 0px)); white-space: nowrap; }
 .text-button:hover { color: var(--accent); }
 .news-card { background: #fdfefb; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.news-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; border-bottom: 1px solid #eaede3; padding: 14px 21px; min-height: 59px; }
+.news-filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 7px; border-bottom: 1px solid #eaede3; padding: 14px 21px; min-height: 59px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-padding-inline: 14px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.news-filters > .filter-button { flex-shrink: 0; }
 .filter-button { padding: 6px 12px; border-radius: 5px; font-size: calc(11px + var(--panel-caption-step, 0px)); display: flex; align-items: center; gap: 5px; color: #8b9182; white-space: nowrap; }
 .filter-button:hover { color: var(--accent); background: #f3f5ee; }
 .filter-button.active { color: var(--accent); background: var(--accent-light); font-weight: 600; }
