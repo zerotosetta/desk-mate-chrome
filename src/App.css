@@ -62,7 +62,7 @@
 .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 0; color: #777f6d; font-size: calc(10px + var(--panel-caption-step, 0px)); white-space: nowrap; }
 .text-button:hover { color: var(--accent); }
 .news-card { background: #fdfefb; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.news-filters { display: flex; align-items: center; gap: 7px; border-bottom: 1px solid #eaede3; padding: 14px 21px; min-height: 59px; }
+.news-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; border-bottom: 1px solid #eaede3; padding: 14px 21px; min-height: 59px; }
 .filter-button { padding: 6px 12px; border-radius: 5px; font-size: calc(11px + var(--panel-caption-step, 0px)); display: flex; align-items: center; gap: 5px; color: #8b9182; white-space: nowrap; }
 .filter-button:hover { color: var(--accent); background: #f3f5ee; }
 .filter-button.active { color: var(--accent); background: var(--accent-light); font-weight: 600; }
@@ -201,6 +201,8 @@
 .dialog-footer > span { font-size: 9px; color: #97a087; }
 .inline-error { font-size: 11px; line-height: 1.7; color: #a45e40; margin-top: 12px; }
 .feed-options { display: flex; flex-direction: column; gap: 12px; }
+.feed-selection-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; color: var(--muted); font-size: 11px; }
+.feed-selection-actions > div { display: flex; gap: 16px; }
 .feed-option { display: flex; align-items: center; gap: 14px; padding: 17px 16px; border: 1px solid #e0e6d5; border-radius: 9px; cursor: pointer; }
 .feed-option:has(input:checked) { border-color: #b3c19f; background: #f1f4e8; }
 .feed-icon { width: 37px; height: 37px; border-radius: 8px; background: #ffffffa8; display: flex; align-items: center; justify-content: center; }

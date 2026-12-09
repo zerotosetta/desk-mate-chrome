@@ -1,6 +1,7 @@
 export type ArtId = 'grove' | 'dunes' | 'tide' | 'custom'
 export type Accent = 'olive' | 'clay' | 'blue'
-export type FeedId = 'general' | 'tech' | 'world'
+export type NewsCategoryId = 'general' | 'politics' | 'economy' | 'society' | 'world' | 'tech' | 'science' | 'culture' | 'entertainment' | 'sports' | 'health'
+export type FeedId = NewsCategoryId | 'google-tech' | 'google-world'
 export type NoteColor = 'butter' | 'sage' | 'rose'
 export interface PanelTextAdjustments { title: number; body: number; caption: number }
 export interface Settings {
@@ -12,6 +13,7 @@ export interface Settings {
   panelTextAdjustments: PanelTextAdjustments
   imageShade: number
   enabledFeeds: FeedId[]
+  feedCatalogVersion: number
   artRotation: 'off' | 'tab' | 'daily'
   favoriteArts: ArtId[]
 }
@@ -34,6 +36,7 @@ export interface Article {
 }
 export interface Feed {
   id: FeedId
+  categoryId: NewsCategoryId
   name: string
   category: string
   description: string

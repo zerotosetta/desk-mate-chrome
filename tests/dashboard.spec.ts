@@ -65,9 +65,9 @@ test('art, accent, nickname and clock settings persist; focus mode exits with Es
 })
 
 test('news filtering, saving, refresh and source selection work', async ({ page }) => {
-  await expect(page.locator('.article-row')).toHaveCount(3)
+  await expect(page.locator('.article-row')).toHaveCount(10)
   await page.getByRole('button', { name: '테크', exact: true }).click()
-  await expect(page.locator('.article-row')).toHaveCount(1)
+  await expect(page.locator('.article-row')).toHaveCount(2)
   await page.getByRole('button', { name: '뉴스 저장: tech 테스트 기사', exact: true }).click()
   await page.getByRole('button', { name: /저장한 소식/ }).click()
   await expect(page.getByRole('link', { name: 'tech 테스트 기사' })).toHaveAttribute('rel', 'noopener noreferrer')
@@ -75,7 +75,7 @@ test('news filtering, saving, refresh and source selection work', async ({ page 
   await page.getByRole('button', { name: /저장한 소식/ }).click()
   await expect(page.locator('.article-row')).toHaveCount(1)
   await page.getByRole('button', { name: '구독 관리' }).click()
-  for (const input of await page.getByRole('dialog').getByRole('checkbox').all()) await input.uncheck()
+  await page.getByRole('button', { name: '모두 해제', exact: true }).click()
   await page.getByRole('button', { name: '완료' }).click()
   await page.getByRole('button', { name: '전체', exact: true }).click()
   await expect(page.getByText('아직 모아둔 소식이 없어요')).toBeVisible()
@@ -96,12 +96,12 @@ test('custom image upload persists and invalid image types show a useful error',
 })
 
 test('cached news remains available when a refresh fails', async ({ context, page }) => {
-  await expect(page.locator('.article-row')).toHaveCount(3)
+  await expect(page.locator('.article-row')).toHaveCount(10)
   await expect(page.getByRole('button', { name: '뉴스 새로고침' })).toBeEnabled()
   await context.route('**/feeds/*', route => route.abort())
   await page.getByRole('button', { name: '뉴스 새로고침' }).click()
   await expect(page.getByText(/Google 뉴스에 연결하지 못했어요/)).toBeVisible()
-  await expect(page.locator('.article-row')).toHaveCount(3)
+  await expect(page.locator('.article-row')).toHaveCount(10)
 })
 
 test('small layouts have no horizontal overflow and dialogs remain keyboard accessible', async ({ page }) => {

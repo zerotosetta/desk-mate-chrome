@@ -33,8 +33,18 @@
   ],
   "sources": {
     "general": 30,
+    "politics": 30,
+    "economy": 30,
+    "society": 30,
+    "world": 30,
+    "google-world": 30,
     "tech": 20,
-    "world": 23
+    "google-tech": 30,
+    "science": 30,
+    "culture": 30,
+    "entertainment": 30,
+    "sports": 30,
+    "health": 29
   },
   "runtimeErrors": [],
   "captureType": "Actual packaged extension in an isolated profile; example events, notes, todos and manually assigned site icons; live RSS; no real account or personal data.",

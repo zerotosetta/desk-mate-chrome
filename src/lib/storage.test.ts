@@ -31,6 +31,14 @@ it('preserves the existing readability appearance when text sizes are missing', 
   expect(parseSettings({ clearPanels: false })).toMatchObject({ clearPanels: false, panelTextAdjustments: { title: 1, body: 1, caption: 1 } })
   expect(parseSettings({ panelTextAdjustments: { title: 4 } }).panelTextAdjustments).toEqual({ title: 4, body: 1, caption: 1 })
 })
+it('expands former default news subscriptions without overriding deliberate selections', () => {
+  expect(parseSettings({ enabledFeeds: ['world', 'general', 'tech'] }).enabledFeeds).toEqual(DEFAULT_SETTINGS.enabledFeeds)
+  expect(parseSettings({ enabledFeeds: ['general'] }).enabledFeeds).toEqual(['general'])
+  expect(parseSettings({ enabledFeeds: [] }).enabledFeeds).toEqual([])
+  expect(parseSettings({ enabledFeeds: ['general', 'tech', 'world'], feedCatalogVersion: 2 }).enabledFeeds).toEqual(['general', 'tech', 'world'])
+  const updated = parseSettings({ enabledFeeds: ['general', 'tech', 'world'] })
+  expect(parseSettings({ ...updated, enabledFeeds: ['general'] }).enabledFeeds).toEqual(['general'])
+})
 it('bounds text adjustments independently and rejects malformed stored values', () => {
   expect(parseSettings({ panelTextAdjustments: { title: -100, body: 999, caption: 2.6 } }).panelTextAdjustments).toEqual({ title: -2, body: 6, caption: 3 })
   expect(parseSettings({ panelTextAdjustments: { title: NaN, body: '5', caption: Infinity } }).panelTextAdjustments).toEqual({ title: 1, body: 1, caption: 1 })

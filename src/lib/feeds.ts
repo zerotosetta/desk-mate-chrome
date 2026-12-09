@@ -1,4 +1,5 @@
-import type { Article, Feed } from '../types'
+import type { Article, Feed, NewsCategoryId } from '../types'
+import { FEEDS } from '../data/newsFeeds'
 import { isExtension, storage } from './storage'
 export const CACHE_TTL = 15 * 60 * 1000
 export interface FeedResult { articles: Article[]; fetchedAt: number | null; error: string | null }
@@ -21,7 +22,17 @@ export function isArticle(value: unknown): value is Article {
   if (!value || typeof value !== 'object') return false
   const item = value as Partial<Article>
   const validDate = item.publishedAt === null || (typeof item.publishedAt === 'number' && Number.isFinite(item.publishedAt) && Math.abs(item.publishedAt) <= 8640000000000000)
-  return typeof item.id === 'string' && typeof item.title === 'string' && typeof item.url === 'string' && !!safeArticleUrl(item.url) && typeof item.source === 'string' && typeof item.summary === 'string' && ['general', 'tech', 'world'].includes(item.feedId ?? '') && validDate
+  return typeof item.id === 'string' && typeof item.title === 'string' && typeof item.url === 'string' && !!safeArticleUrl(item.url) && typeof item.source === 'string' && typeof item.summary === 'string' && FEEDS.some(feed => feed.id === item.feedId) && validDate
+}
+export function selectNewsArticles(articles: Article[], category: NewsCategoryId | 'all'): Article[] {
+  const sources = new Set(FEEDS.filter(feed => category === 'all' || feed.categoryId === category).map(feed => feed.id))
+  const seen = new Set<string>()
+  // Filter before deduplicating: a headline may belong to more than one category.
+  return articles.filter(article => {
+    if (!sources.has(article.feedId) || seen.has(article.id)) return false
+    seen.add(article.id)
+    return true
+  })
 }
 export function parseFeed(xml: string, feed: Feed): Article[] {
   const document = new DOMParser().parseFromString(xml, 'application/xml')

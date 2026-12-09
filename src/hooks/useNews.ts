@@ -15,9 +15,15 @@ export function useNews(enabled: FeedId[], ready: boolean) {
     controller.current = request
     setLoading(true)
     const feeds = FEEDS.filter(feed => enabledKey.split(',').includes(feed.id))
-    await Promise.allSettled(feeds.map(async feed => {
-      const result = await fetchFeed(feed, force, request.signal)
-      if (!request.signal.aborted) setResults(previous => ({ ...previous, [feed.id]: result }))
+    let nextFeed = 0
+    // Keep the expanded catalog from issuing every RSS request at once.
+    await Promise.allSettled(Array.from({ length: Math.min(3, feeds.length) }, async () => {
+      while (!request.signal.aborted) {
+        const feed = feeds[nextFeed++]
+        if (!feed) return
+        const result = await fetchFeed(feed, force, request.signal)
+        if (!request.signal.aborted) setResults(previous => ({ ...previous, [feed.id]: result }))
+      }
     }))
     if (!request.signal.aborted) setLoading(false)
   }, [enabledKey, ready])
@@ -26,12 +32,7 @@ export function useNews(enabled: FeedId[], ready: boolean) {
     const start = window.setTimeout(() => void refresh(false), 0)
     return () => { window.clearTimeout(start); controller.current?.abort() }
   }, [refresh])
-  const active = FEEDS.filter(feed => enabled.includes(feed.id)).flatMap(feed => results[feed.id] ? [results[feed.id]!] : [])
-  const seen = new Set<string>()
-  const articles = active.flatMap(result => result.articles).filter(article => {
-    if (seen.has(article.id)) return false
-    seen.add(article.id)
-    return true
-  }).sort((a, b) => (b.publishedAt ?? 0) - (a.publishedAt ?? 0))
-  return { articles, loading, errors: active.flatMap(result => result.error ? [result.error] : []), refresh }
+  const active = FEEDS.filter(feed => enabled.includes(feed.id)).flatMap(feed => results[feed.id] ? [{ ...results[feed.id]!, feedId: feed.id }] : [])
+  const articles = active.flatMap(result => result.articles).sort((a, b) => (b.publishedAt ?? 0) - (a.publishedAt ?? 0))
+  return { articles, loading, errors: active.flatMap(result => result.error ? [{ feedId: result.feedId, message: result.error }] : []), refresh }
 }

@@ -68,10 +68,13 @@ try {
   await page.getByRole('button', { name: '완료', exact: true }).click()
   await page.evaluate(() => window.scrollTo(0, 0))
   await capture('05-woori-wibee.png', '위비와 푸른 아침 테마를 적용한 실제 새 탭')
-  const sources = await page.evaluate(async () => {
+  await page.getByRole('button', { name: '구독 관리', exact: true }).click()
+  const sourceIds = await page.getByRole('dialog').locator('input[data-feed-id]').evaluateAll(inputs => inputs.map(input => input.dataset.feedId))
+  await page.getByRole('button', { name: '완료', exact: true }).click()
+  const sources = await page.evaluate(async ids => {
     const data = await chrome.storage.local.get(null)
-    return Object.fromEntries(['general', 'tech', 'world'].map(id => [id, data[`teum:cache:${id}`]?.articles?.length ?? 0]))
-  })
+    return Object.fromEntries(ids.map(id => [id, data[`teum:cache:${id}`]?.articles?.length ?? 0]))
+  }, sourceIds)
   if (errors.length) throw new Error(errors.join('\n'))
   copyFileSync(join(root, 'public/icons/icon-128.png'), join(output, 'icon-128.png'))
   const promo = await context.newPage()

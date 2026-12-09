@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FEEDS } from './constants'
-import { CACHE_TTL, fetchFeed, isArticle, parseFeed, relativeTime, safeArticleUrl } from './feeds'
+import { CACHE_TTL, fetchFeed, isArticle, parseFeed, relativeTime, safeArticleUrl, selectNewsArticles } from './feeds'
 import { storage } from './storage'
 
 const rss = '<rss version="2.0"><channel><item><title><![CDATA[읽고 싶은 &amp; 새로운 소식 - 매체]]></title><link>https://example.com/story</link><source>매체</source><pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate><description><![CDATA[<b>안전한 본문</b><script>alert(1)</script>]]></description></item></channel></rss>'
@@ -35,6 +35,19 @@ describe('RSS and Atom parsing', () => {
     expect(isArticle({ ...article, url: 'javascript:alert(1)' })).toBe(false)
     expect(isArticle({ title: 'broken' })).toBe(false)
   })
+  it('accepts articles from every configured source while rejecting unknown sources', () => {
+    for (const feed of FEEDS) expect(isArticle(parseFeed(rss, feed)[0])).toBe(true)
+    expect(isArticle({ ...parseFeed(rss, FEEDS[0])[0], feedId: 'untrusted' })).toBe(false)
+  })
+  it('keeps a shared headline in each category and deduplicates only within the selected view', () => {
+    const articles = FEEDS.flatMap(feed => parseFeed(rss, feed))
+    expect(selectNewsArticles(articles, 'all')).toHaveLength(1)
+    for (const category of ['politics', 'economy', 'society', 'world', 'tech', 'science', 'culture', 'entertainment', 'sports', 'health'] as const) {
+      const selected = selectNewsArticles(articles, category)
+      expect(selected).toHaveLength(1)
+      expect(FEEDS.find(feed => feed.id === selected[0].feedId)?.categoryId).toBe(category)
+    }
+  })
 })
 describe('feed loading and offline cache', () => {
   beforeEach(() => localStorage.clear())
@@ -45,6 +58,14 @@ describe('feed loading and offline cache', () => {
     await storage.set('cache:general', { articles: parseFeed(rss, FEEDS[0]), fetchedAt: Date.now() })
     const result = await fetchFeed(FEEDS[0], false, new AbortController().signal)
     expect(result.articles).toHaveLength(1)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+  it('restores cached news for newly added categories', async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    const feed = FEEDS.find(item => item.id === 'sports')!
+    await storage.set('cache:sports', { articles: parseFeed(rss, feed), fetchedAt: Date.now() })
+    expect((await fetchFeed(feed, false, new AbortController().signal)).articles).toHaveLength(1)
     expect(fetch).not.toHaveBeenCalled()
   })
   it('retains stale stories and reports a source error when offline', async () => {

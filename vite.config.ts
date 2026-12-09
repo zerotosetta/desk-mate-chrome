@@ -2,13 +2,13 @@ import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
+import { FEEDS } from './src/data/newsFeeds.js'
 
 // Fixed proxies are for development/preview. The extension uses direct fetch.
-const proxy = {
-  '/feeds/general': { target: 'https://news.google.com', changeOrigin: true, rewrite: () => '/rss?hl=ko&gl=KR&ceid=KR:ko' },
-  '/feeds/tech': { target: 'https://feeds.feedburner.com', changeOrigin: true, rewrite: () => '/geeknews-feed' },
-  '/feeds/world': { target: 'https://feeds.bbci.co.uk', changeOrigin: true, rewrite: () => '/news/world/rss.xml' },
-}
+const proxy = Object.fromEntries(FEEDS.map(feed => {
+  const url = new URL(feed.url)
+  return [`/feeds/${feed.id}`, { target: url.origin, changeOrigin: true, rewrite: () => `${url.pathname}${url.search}` }]
+}))
 
 export default defineConfig(({ mode }) => {
   const clientId = loadEnv(mode, process.cwd(), 'TEUM_').TEUM_GOOGLE_CLIENT_ID?.trim()

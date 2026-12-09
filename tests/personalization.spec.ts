@@ -116,6 +116,8 @@ test('tasks pin, complete, edit, undo and synchronize independent additions acro
 })
 
 test('news combines preferences, preserves ten-item batches, tracks opened articles and keeps bookmarks accessible', async ({ page, context }) => {
+  await page.evaluate(() => localStorage.setItem('teum:settings', JSON.stringify({ enabledFeeds: ['general', 'tech', 'world'], feedCatalogVersion: 2 })))
+  await page.reload()
   await expect(page.locator('.article-row')).toHaveCount(10)
   await page.getByRole('button', { name: '10개 더 읽어보기', exact: true }).click()
   await expect(page.locator('.article-row')).toHaveCount(20)
