@@ -126,6 +126,11 @@ export function useWorkspace() {
     saveTodo: (todo: Todo) => write(`todo:${todo.id}`, todo),
     deleteTodo: (id: string) => write(`todo:${id}`, undefined),
     saveEvent: (event: CalendarEvent) => isCalendarEvent(event) ? write(`event:${event.id}`, event) : Promise.resolve(false),
+    setEventCompleted: (id: string, completed: boolean) => {
+      const event = valuesRef.current[`event:${id}`]
+      if (!isCalendarEvent(event) || event.id !== id) return Promise.resolve(false)
+      return write(`event:${id}`, { ...event, completedAt: completed ? event.completedAt ?? Date.now() : null, updatedAt: Date.now() })
+    },
     deleteEvent: (id: string) => write(`event:${id}`, undefined),
     updateNewsPreferences: (preferences: NewsPreferences) => write('newsPreferences', parseNewsPreferences(preferences)),
     markRead: (id: string, read = true) => write(`read:${encodeURIComponent(id)}`, read ? Date.now() : undefined),

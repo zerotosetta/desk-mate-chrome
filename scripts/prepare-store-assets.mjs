@@ -37,10 +37,16 @@ try {
     for (const site of sites) data[`teum:shortcut:${site.id}`] = site
     for (const todo of todos) data[`teum:todo:${todo.id}`] = todo
     const today = new Date()
-    const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-    for (const [index, title] of ['주간 계획 정리', '동네 산책하기'].entries()) {
+    for (const [index, [title, offset, comment, completed]] of [
+      ['주간 계획 정리', 0, '오늘의 우선순위 세 가지 정하기', false],
+      ['동네 산책하기', 3, '', false],
+      ['읽던 책 마무리', -1, '기억에 남는 문장을 적어 두었어요.', true],
+    ].entries()) {
+      const eventDate = new Date(today)
+      eventDate.setDate(today.getDate() + offset)
+      const date = `${eventDate.getFullYear()}-${String(eventDate.getMonth() + 1).padStart(2, '0')}-${String(eventDate.getDate()).padStart(2, '0')}`
       const id = `store-event-${index}`
-      data[`teum:event:${id}`] = { id, title, date, startTime: index === 0 ? '10:00' : '18:00', endTime: index === 0 ? '10:30' : null, description: '', color: index === 0 ? 'blue' : 'sage', updatedAt: Date.now() }
+      data[`teum:event:${id}`] = { id, title, date, startTime: index === 0 ? '10:00' : '18:00', endTime: index === 0 ? '10:30' : null, description: '', color: index === 0 ? 'blue' : 'sage', updatedAt: Date.now(), showDDay: true, completedAt: completed ? Date.now() : null, comment }
     }
     await chrome.storage.local.set(data)
   }, { notes, sites, todos })

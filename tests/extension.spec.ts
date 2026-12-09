@@ -49,9 +49,13 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     await page.getByRole('textbox', { name: '일정 제목', exact: true }).fill('확장의 D-day')
     await page.getByLabel('일정 날짜', { exact: true }).fill('2099-01-01')
     await page.getByRole('checkbox', { name: 'D-day 표시', exact: true }).check()
+    await page.getByRole('checkbox', { name: '일정 완료', exact: true }).check()
+    await page.getByRole('textbox', { name: '일정 코멘트 (선택)', exact: true }).fill('확장 저장소에 남는 완료 코멘트')
     await page.getByRole('button', { name: '일정 저장', exact: true }).click()
     await page.getByRole('button', { name: '완료', exact: true }).click()
     await expect(second.locator('.dday-item h3')).toHaveText('확장의 D-day')
+    await expect(second.getByRole('checkbox', { name: '확장의 D-day 일정 완료', exact: true })).toBeChecked()
+    await expect(second.locator('.dday-comment')).toContainText('확장 저장소에 남는 완료 코멘트')
     await expect.poll(() => page.evaluate(async () => {
       const data = await chrome.storage.local.get(null)
       return Object.entries(data).filter(([key, value]) => key.startsWith('teum:event:') && value && typeof value === 'object' && 'showDDay' in value && value.showDDay === true).length
@@ -165,6 +169,8 @@ test('production package overrides a new tab, reads Chrome identity and synchron
     await second.reload()
     await expect(second.locator('.dday-item h3')).toHaveText('확장의 D-day')
     await expect(second.locator('.dday-item time')).toHaveAttribute('datetime', '2099-01-01')
+    await expect(second.getByRole('checkbox', { name: '확장의 D-day 일정 완료', exact: true })).toBeChecked()
+    await expect(second.locator('.dday-comment')).toContainText('확장 저장소에 남는 완료 코멘트')
     await expect(second.locator('#calendar-glass-refraction feGaussianBlur')).toHaveAttribute('stdDeviation', '0')
     await expect(second.locator('.hero-calendar')).toHaveCSS('background-color', 'rgba(16, 32, 46, 0.04)')
     await expect(second.getByRole('heading', { level: 1 })).toHaveText(dailyText!)

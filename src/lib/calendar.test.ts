@@ -49,4 +49,12 @@ describe('calendar records', () => {
     expect(isCalendarEvent({ ...event, showDDay: true })).toBe(true)
     expect(isCalendarEvent({ ...event, showDDay: 'true' })).toBe(false)
   })
+  it('preserves older events and validates completion dates and comments', () => {
+    expect(newCalendarEvent('2026-12-09')).toMatchObject({ completedAt: null, comment: '' })
+    expect(isCalendarEvent({ ...event, completedAt: undefined, comment: undefined })).toBe(true)
+    expect(isCalendarEvent({ ...event, completedAt: 0, comment: '완료 기록\n다음에 참고할 내용' })).toBe(true)
+    expect(isCalendarEvent({ ...event, completedAt: Date.now(), comment: 'x'.repeat(1000) })).toBe(true)
+    for (const completedAt of [true, '2026-12-09', -1, NaN, Infinity, 8.64e15 + 1]) expect(isCalendarEvent({ ...event, completedAt })).toBe(false)
+    for (const comment of [null, 1, {}, 'x'.repeat(1001)]) expect(isCalendarEvent({ ...event, comment })).toBe(false)
+  })
 })

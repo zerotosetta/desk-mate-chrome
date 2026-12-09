@@ -47,7 +47,7 @@ export interface Shortcut { id: string; title: string; url: string; folderId: st
 export interface ShortcutFolder { id: string; name: string; position: number }
 export interface Todo { id: string; text: string; pinned: boolean; createdAt: number; completedAt: number | null }
 export type EventColor = 'blue' | 'sage' | 'rose'
-export interface CalendarEvent { id: string; title: string; date: string; startTime: string | null; endTime: string | null; description: string; color: EventColor; updatedAt: number; showDDay?: boolean }
+export interface CalendarEvent { id: string; title: string; date: string; startTime: string | null; endTime: string | null; description: string; color: EventColor; updatedAt: number; showDDay?: boolean; completedAt?: number | null; comment?: string }
 export interface NewsPreferences { interests: string[]; excludedKeywords: string[]; excludedSources: string[]; hideRead: boolean }
 export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'hanja' | 'dday'
 export type WidgetWidth = 4 | 6 | 8 | 12

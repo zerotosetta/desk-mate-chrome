@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { calendarDDays, dDayDescription, dDayLabel, daysUntil } from './dday'
+import { calendarDDays, dDayColors, dDayDescription, dDayLabel, daysUntil } from './dday'
+import { contrastRatio, THEME_PRESETS } from './themes'
 import type { CalendarEvent } from '../types'
 
 const item: CalendarEvent = { id: 'trip', title: '여행', date: '2026-12-25', updatedAt: 100, startTime: null, endTime: null, description: '', color: 'blue', showDDay: true }
@@ -19,6 +20,22 @@ describe('D-day calendar arithmetic', () => {
     expect([1, 0, -1].map(dDayLabel)).toEqual(['D-1', 'D-Day', 'D+1'])
     expect([1, 0, -1].map(dDayDescription)).toEqual(['1일 남았어요', '오늘이에요', '1일 지났어요'])
   })
+  it('strengthens the badge each approaching day and keeps text readable in every preset', () => {
+    for (const { design } of THEME_PRESETS) {
+      let previousDistance = Infinity
+      for (let days = 30; days >= 0; days--) {
+        const colors = dDayColors(days, design.accentColor, design.surfaceColor)
+        const channels = (hex: string) => [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16))
+        const target = channels(design.accentColor)
+        const distance = channels(colors.backgroundColor).reduce((sum, value, index) => sum + Math.abs(value - target[index]!), 0)
+        expect(distance).toBeLessThan(previousDistance)
+        expect(contrastRatio(colors.backgroundColor, colors.color)).toBeGreaterThanOrEqual(4.5)
+        previousDistance = distance
+      }
+      expect(dDayColors(0, design.accentColor, design.surfaceColor).backgroundColor).toBe(design.accentColor)
+      expect(dDayColors(-1, design.accentColor, design.surfaceColor)).toEqual(dDayColors(0, design.accentColor, design.surfaceColor))
+    }
+  })
 })
 
 describe('calendar D-days', () => {
@@ -33,5 +50,12 @@ describe('calendar D-days', () => {
     const items = dates.map(date => ({ ...item, id: date, date }))
     expect(calendarDDays(items, '2026-12-06').map(value => value.date)).toEqual(['2026-12-06', '2026-12-07', '2026-12-25', '2026-12-05', '2026-11-01'])
     expect(items.map(value => value.date)).toEqual(dates)
+  })
+  it('keeps completed records and their comments after unfinished dates without changing their D+ label', () => {
+    const completed = { ...item, id: 'done', date: '2026-12-05', completedAt: 0, comment: '잘 마쳤어요' }
+    const events = [completed, item, { ...item, id: 'past', date: '2026-12-04' }]
+    expect(calendarDDays(events, '2026-12-06').map(event => event.id)).toEqual(['trip', 'past', 'done'])
+    expect(calendarDDays(events, '2026-12-06').at(-1)).toBe(completed)
+    expect(dDayLabel(daysUntil(completed.date, '2026-12-06'))).toBe('D+1')
   })
 })
