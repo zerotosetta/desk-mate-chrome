@@ -1,4 +1,6 @@
 import { COMMON_HANJA } from './hanja-common.ts'
+import { EXTENDED_HANJA } from './hanja-library.ts'
+import { HANJA_VOCABULARY } from './hanja-vocabulary.ts'
 
 export interface HanjaExample {
   word: string
@@ -67,7 +69,24 @@ export const DAILY_HANJA: readonly Hanja[] = [
   { character: '時', meaning: '때', reading: '시', description: '어떤 일이 일어나는 때를 가리켜요.', example: examples.time },
   { character: '間', meaning: '사이', reading: '간', description: '두 곳의 사이, 또는 그동안의 틈을 나타내요.', example: examples.time },
   ...COMMON_HANJA,
+  ...EXTENDED_HANJA,
 ]
+
+// Build once; the daily card can explore related words without any network request.
+const vocabularyByCharacter = new Map<string, HanjaExample[]>()
+for (const example of HANJA_VOCABULARY) {
+  for (const character of new Set(example.hanja)) {
+    const words = vocabularyByCharacter.get(character) ?? []
+    words.push(example)
+    vocabularyByCharacter.set(character, words)
+  }
+}
+
+export function hanjaExamples(hanja: Hanja): readonly HanjaExample[] {
+  const { example } = hanja
+  return [example, ...(vocabularyByCharacter.get(hanja.character) ?? []).filter(word =>
+    word.word !== example.word || word.hanja !== example.hanja)]
+}
 
 export function hanjaDictionaryUrl(example: HanjaExample): string {
   return example.dictionaryId

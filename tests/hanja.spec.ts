@@ -1,9 +1,42 @@
 import { expect, test } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
+import { DAILY_HANJA, hanjaExamples } from '../src/data/hanja.ts'
 
 test.use({ timezoneId: 'Asia/Seoul' })
 test.beforeEach(async ({ context }) => {
   await context.route('**/feeds/*', route => route.fulfill({ contentType: 'application/xml', body: '<rss><channel/></rss>' }))
+})
+
+test('cycles offline word examples with matching links and resets on the next day', async ({ page, context }) => {
+  await page.clock.install({ time: new Date('2026-12-04T14:59:55Z') })
+  await page.goto('/')
+  await context.setOffline(true)
+  const card = page.locator('.hanja-panel')
+  const examples = hanjaExamples(DAILY_HANJA[0]!)
+  const next = card.getByRole('button', { name: '다음 한자 예시 단어', exact: true })
+  for (let i = 1; i <= examples.length; i++) {
+    await next.click()
+    const example = examples[i % examples.length]!
+    await expect(card.locator('.hanja-word strong')).toHaveText(example.word)
+    await expect(card.locator('.hanja-example-meaning')).toHaveText(example.meaning)
+    await expect(card.getByRole('link', { name: `${example.word}, 한국어기초사전에서 보기` })).toBeVisible()
+    await expect(next).toHaveText(`${i % examples.length + 1} / ${examples.length}`)
+  }
+  await next.click()
+  await page.clock.runFor(6000)
+  await expect(card).toHaveAttribute('data-hanja', '問')
+  await expect(card.locator('.hanja-word strong')).toHaveText('학문')
+  await expect(next).toHaveText(`1 / ${hanjaExamples(DAILY_HANJA[1]!).length}`)
+  const musicDay = DAILY_HANJA.findIndex(item => item.character === '樂')
+  await page.clock.setSystemTime(new Date(Date.UTC(2026, 11, 4 + musicDay, 3)))
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(card).toHaveAttribute('data-hanja', '樂')
+  await expect(card.locator('.hanja-word strong')).toHaveText('음악')
+  await expect(card.locator('.hanja-word small')).toHaveCount(0)
+  await next.focus()
+  await page.keyboard.press('Enter')
+  await expect(card.locator('.hanja-word strong')).toHaveText('낙관')
+  await expect(card.locator('.hanja-word small')).toHaveText('여기서는 ‘낙’')
 })
 
 test('hanja agrees across tabs/reloads, rolls at local midnight offline and resumes after sleep', async ({ page, context }) => {

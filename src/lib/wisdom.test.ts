@@ -19,12 +19,13 @@ describe('daily sayings', () => {
     expect(savedWisdom(values)[0]!.wisdom).toBe(second)
   })
   it('provides a complete alternating cycle with traceable quotes', () => {
-    expect(WORLD_QUOTES).toHaveLength(90)
-    expect(WORLD_PROVERBS).toHaveLength(90)
-    expect(DAILY_WISDOM).toHaveLength(180)
+    expect(WORLD_QUOTES).toHaveLength(365)
+    expect(WORLD_PROVERBS).toHaveLength(365)
+    expect(DAILY_WISDOM).toHaveLength(730)
     expect(KOREAN_PROVERBS).toHaveLength(30)
-    expect(new Set(WORLD_QUOTES.map(item => item.author)).size).toBeGreaterThanOrEqual(14)
-    expect(new Set(WORLD_PROVERBS.map(item => item.author)).size).toBe(8)
+    expect(WORLD_PROVERBS.filter(item => item.author === '한국 속담')).toHaveLength(120)
+    expect(new Set(WORLD_QUOTES.map(item => item.author)).size).toBeGreaterThanOrEqual(20)
+    expect(new Set(WORLD_PROVERBS.map(item => item.author)).size).toBe(9)
     expect(new Set(DAILY_WISDOM.map(item => item.id)).size).toBe(DAILY_WISDOM.length)
     expect(new Set(DAILY_WISDOM.map(item => item.text)).size).toBe(DAILY_WISDOM.length)
     for (const quote of [...WORLD_QUOTES, ...WORLD_PROVERBS.filter(item => item.author !== '한국 속담')]) {
@@ -32,6 +33,15 @@ describe('daily sayings', () => {
       expect(quote.author.trim()).toBeTruthy()
       expect(quote.source.trim()).toBeTruthy()
       expect(new URL(quote.sourceUrl!).protocol).toBe('https:')
+    }
+  })
+
+  it('spreads authors and language traditions through the entire enlarged cycle', () => {
+    expect(WORLD_QUOTES[0]!.id).toBe('confucius-learning')
+    expect(WORLD_PROVERBS[0]!.id).toBe('proverb-first-step')
+    for (let start = 0; start < 350; start += 30) {
+      expect(new Set(WORLD_QUOTES.slice(start, start + 30).map(item => item.author)).size).toBeGreaterThanOrEqual(8)
+      expect(new Set(WORLD_PROVERBS.slice(start, start + 30).map(item => item.author)).size).toBeGreaterThanOrEqual(6)
     }
   })
 

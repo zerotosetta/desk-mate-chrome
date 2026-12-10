@@ -1,12 +1,12 @@
 오늘의 한자 — 데이터와 출처
 데이터판: 2026-12-10
 
-180개의 서로 다른 한자에 대표 훈음, 쉬운 설명, 예시 단어와 풀이를 담았습니다.
-기존 30자에 일상·수·시간·계절·방향·가족·학교·언어·업무·경제·건강·교통
-관련 150자를 더했습니다. 공식 사용 빈도 순위나 시험 급수표를 그대로 옮긴
+600개의 서로 다른 한자에 대표 훈음, 쉬운 설명, 예시 단어와 풀이를 담았습니다.
+기존 180자에 일상·수·시간·계절·방향·가족·학교·언어·업무·경제·건강·교통
+관련 420자를 더했습니다. 공식 사용 빈도 순위나 시험 급수표를 그대로 옮긴
 목록은 아니며, 한국어에서 자주 만나는 단어를 중심으로 프로젝트에서 선정했습니다.
 
-기기의 현지 날짜로 하루 한 글자씩 선택하고 180일 후 순환합니다.
+기기의 현지 날짜로 하루 한 글자씩 선택하고 600일 후 순환합니다.
 전체 내용이 확장 프로그램에 포함되어 인터넷 연결 없이도 볼 수 있습니다.
 외부 API, 인증키, 학습 이력 저장이 필요하지 않습니다.
 
@@ -18,12 +18,34 @@
 링크로 연결하며, 고유 항목을 확인하지 않은 예시는 해당 단어의 사전 검색으로
 연결합니다. 검색 결과에는 같은 소리의 다른 단어가 함께 나올 수 있으므로
 카드의 한자 표기를 함께 참고할 수 있습니다. 확인하지 않은 항목 번호를
-임의로 만들지 않았습니다. 아래는 전체 예시의 항목 또는 검색 링크입니다.
+임의로 만들지 않았습니다. 아래는 각 글자의 대표 예시 항목 또는 검색 링크입니다.
 
 짧은 설명과 단어 풀이는 이 프로젝트에서 새로 작성했습니다. 사전의 뜻풀이,
 예문, 음성, 이미지, 전체 데이터베이스를 복제하지 않습니다. 국립국어원과
 제휴하거나 국립국어원이 감수한 제품은 아닙니다. ‘단어 사전’을 눌렀을 때만
 외부 사전을 새 탭으로 열며, 앱이 사전을 자동 요청하지 않습니다.
+
+예시 단어 모음
+
+1,534개의 단어에 한자 표기와 직접 작성한 뜻풀이를 포함했습니다.
+카드의 화살표를 누르면 오늘의 한자가 들어간 다른 단어를 볼 수 있습니다.
+첫 예시는 기존 대표 단어를 유지하며, 같은 단어와 한자 표기는 중복하지 않습니다.
+대표 음과 단어에서의 음이 다르면 ‘여기서는 …’로 실제 읽는 음을 덧붙입니다.
+단어 선택은 화면 안에서만 유지되고 새로고침하거나 날짜가 바뀌면 첫 예시로 돌아갑니다.
+
+추가 글자의 훈음과 단어의 한자 표기는 libhangul의 hanja.txt 자료와
+대조했습니다. 호환 한자를 정규화하고 생활·업무·학습 단어를 선별했으며,
+설명과 뜻풀이는 프로젝트에서 새로 작성했습니다. 일부 훈은 일상에서
+이해하기 쉬운 대표 뜻으로 정리했습니다. 원본 전체 사전은 포함하지 않습니다.
+
+참고 데이터: libhangul/data/hanja/hanja.txt
+https://github.com/libhangul/libhangul/blob/main/data/hanja/hanja.txt
+확인일: 2026-12-10
+SHA-256: b1004034589f1357daaea3534a6136f6b5ef825afa8779886b20f0b7908bbe3b
+Copyright (c) 2005,2006 Choe Hwanjin. All rights reserved.
+해당 파일의 BSD-3-Clause 라이선스 전문은 THIRD_PARTY_NOTICES.txt에 포함합니다.
+
+600자 대표 예시와 사전 링크
 
 學 / 배울 학 / 학문 (學問)
 https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84269
@@ -564,3 +586,1263 @@ https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A3%BC
 
 市 / 저자 시 / 도시 (都市)
 https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%84%EC%8B%9C
+
+習 / 익힐 습 / 학습 (學習)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%99%EC%8A%B5
+
+練 / 익힐 련 / 연습 (練習)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EC%8A%B5
+
+復 / 돌아올 복 / 복습 (復習)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B5%EC%8A%B5
+
+豫 / 미리 예 / 예습 (豫習)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%88%EC%8A%B5
+
+題 / 제목 제 / 과제 (課題)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%BC%EC%A0%9C
+
+答 / 대답할 답 / 문답 (問答)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AC%B8%EB%8B%B5
+
+質 / 바탕 질 / 질문 (質問)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%88%EB%AC%B8
+
+講 / 강론할 강 / 강의 (講義)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%95%EC%9D%98
+
+義 / 옳을 의 / 강의 (講義)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%95%EC%9D%98
+
+座 / 자리 좌 / 강좌 (講座)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%95%EC%A2%8C
+
+材 / 재목 재 / 교재 (敎材)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B5%90%EC%9E%AC
+
+數 / 셈 수 / 수학 (數學)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%98%ED%95%99
+
+技 / 재주 기 / 기술 (技術)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EC%88%A0
+
+術 / 재주 술 / 기술 (技術)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EC%88%A0
+
+藝 / 재주 예 / 예술 (藝術)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%88%EC%88%A0
+
+美 / 아름다울 미 / 미술 (美術)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%B8%EC%88%A0
+
+樂 / 풍류 악 / 음악 (音樂)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%8C%EC%95%85
+
+獨 / 홀로 독 / 독립 (獨立)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%85%EB%A6%BD
+
+立 / 설 립 / 독립 (獨立)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%85%EB%A6%BD
+
+創 / 비롯할 창 / 독창 (獨創)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%85%EC%B0%BD
+
+造 / 지을 조 / 창조 (創造)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B0%BD%EC%A1%B0
+
+品 / 물건 품 / 작품 (作品)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%91%ED%92%88
+
+製 / 만들 제 / 제작 (製作)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%9C%EC%9E%91
+
+特 / 특별할 특 / 특징 (特徵)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8A%B9%EC%A7%95
+
+徵 / 나타낼 징 / 특징 (特徵)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8A%B9%EC%A7%95
+
+別 / 나눌 별 / 특별 (特別)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8A%B9%EB%B3%84
+
+普 / 널리 보 / 보통 (普通)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%ED%86%B5
+
+共 / 함께 공 / 공통 (共通)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%B5%ED%86%B5
+
+同 / 같을 동 / 공동 (共同)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%B5%EB%8F%99
+
+有 / 있을 유 / 공유 (共有)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%B5%EC%9C%A0
+
+感 / 감동할 감 / 공감 (共感)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%B5%EA%B0%90
+
+覺 / 깨달을 각 / 감각 (感覺)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%90%EA%B0%81
+
+鑑 / 거울 감 / 감상 (鑑賞)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%90%EC%83%81
+
+印 / 도장 인 / 인상 (印象)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%B8%EC%83%81
+
+象 / 형상 상 / 인상 (印象)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%B8%EC%83%81
+
+想 / 생각할 상 / 상상 (想像)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EC%83%81
+
+像 / 형상 상 / 상상 (想像)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EC%83%81
+
+現 / 나타날 현 / 현실 (現實)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%84%EC%8B%A4
+
+際 / 사이 제 / 실제 (實際)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%8B%A4%EC%A0%9C
+
+挑 / 돋울 도 / 도전 (挑戰)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%84%EC%A0%84
+
+驗 / 시험할 험 / 경험 (經驗)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%BD%ED%97%98
+
+體 / 몸 체 / 체험 (體驗)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B2%B4%ED%97%98
+
+硏 / 갈 연 / 연구 (硏究)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EA%B5%AC
+
+探 / 더듬을 탐 / 탐구 (探究)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%83%90%EA%B5%AC
+
+索 / 찾을 색 / 탐색 (探索)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%83%90%EC%83%89
+
+觀 / 볼 관 / 관찰 (觀察)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EC%B0%B0
+
+察 / 살필 찰 / 관찰 (觀察)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EC%B0%B0
+
+點 / 점 점 / 관점 (觀點)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EC%A0%90
+
+關 / 빗장 관 / 관심 (關心)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EC%8B%AC
+
+連 / 이을 련 / 연결 (連結)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EA%B2%B0
+
+結 / 맺을 결 / 연결 (連結)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EA%B2%B0
+
+絡 / 이을 락 / 연락 (連絡)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EB%9D%BD
+
+續 / 이을 속 / 연속 (連續)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EC%86%8D
+
+相 / 서로 상 / 상속 (相續)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EC%86%8D
+
+對 / 마주볼 대 / 상대 (相對)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EB%8C%80
+
+話 / 말할 화 / 대화 (對話)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8C%80%ED%99%94
+
+討 / 의논할 토 / 토론 (討論)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%86%A0%EB%A1%A0
+
+論 / 말할 론 / 토론 (討論)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%86%A0%EB%A1%A0
+
+議 / 말할 의 / 논의 (論議)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%85%BC%EC%9D%98
+
+推 / 밀 추 / 추론 (推論)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B6%94%EB%A1%A0
+
+測 / 측량할 측 / 추측 (推測)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B6%94%EC%B8%A1
+
+追 / 쫓을 추 / 추억 (追憶)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B6%94%EC%96%B5
+
+跡 / 자취 적 / 추적 (追跡)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B6%94%EC%A0%81
+
+歷 / 지날 력 / 역사 (歷史)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%AD%EC%82%AC
+
+能 / 능할 능 / 능력 (能力)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8A%A5%EB%A0%A5
+
+力 / 힘 력 / 능력 (能力)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8A%A5%EB%A0%A5
+
+勞 / 수고할 로 / 노동 (勞動)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%85%B8%EB%8F%99
+
+勤 / 부지런할 근 / 근로 (勤勞)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%BC%EB%A1%9C
+
+成 / 이룰 성 / 성공 (成功)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%B1%EA%B3%B5
+
+功 / 공 공 / 성공 (成功)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%B1%EA%B3%B5
+
+失 / 잃을 실 / 실패 (失敗)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%8B%A4%ED%8C%A8
+
+發 / 필 발 / 발전 (發展)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%9C%EC%A0%84
+
+展 / 펼칠 전 / 발전 (發展)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%9C%EC%A0%84
+
+表 / 겉 표 / 발표 (發表)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%9C%ED%91%9C
+
+代 / 대신할 대 / 대표 (代表)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8C%80%ED%91%9C
+
+標 / 표시할 표 / 표준 (標準)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%91%9C%EC%A4%80
+
+目 / 눈 목 / 목표 (目標)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AA%A9%ED%91%9C
+
+的 / 과녁 적 / 목적 (目的)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AA%A9%EC%A0%81
+
+重 / 무거울 중 / 중요 (重要)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A4%91%EC%9A%94
+
+要 / 중요할 요 / 중요 (重要)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A4%91%EC%9A%94
+
+必 / 반드시 필 / 필요 (必要)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%84%EC%9A%94
+
+求 / 찾을 구 / 청구 (請求)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B2%AD%EA%B5%AC
+
+案 / 책상 안 / 제안 (提案)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%9C%EC%95%88
+
+供 / 이바지할 공 / 제공 (提供)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%9C%EA%B3%B5
+
+給 / 줄 급 / 공급 (供給)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%B5%EA%B8%89
+
+資 / 재물 자 / 자료 (資料)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%90%EB%A3%8C
+
+料 / 헤아릴 료 / 자료 (資料)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%90%EB%A3%8C
+
+報 / 갚을 보 / 정보 (情報)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EB%B3%B4
+
+告 / 알릴 고 / 보고 (報告)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EA%B3%A0
+
+傳 / 전할 전 / 전송 (傳送)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EC%86%A1
+
+送 / 보낼 송 / 전송 (傳送)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EC%86%A1
+
+達 / 통달할 달 / 전달 (傳達)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EB%8B%AC
+
+配 / 짝 배 / 배송 (配送)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%B0%EC%86%A1
+
+置 / 둘 치 / 배치 (配置)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%B0%EC%B9%98
+
+設 / 베풀 설 / 설치 (設置)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%A4%EC%B9%98
+
+構 / 얽을 구 / 구조 (構造)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B5%AC%EC%A1%B0
+
+素 / 본디 소 / 요소 (要素)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9A%94%EC%86%8C
+
+類 / 무리 류 / 종류 (種類)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A2%85%EB%A5%98
+
+形 / 모양 형 / 형태 (形態)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%95%ED%83%9C
+
+態 / 모양 태 / 형태 (形態)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%95%ED%83%9C
+
+狀 / 형상 상 / 상태 (狀態)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%ED%83%9C
+
+條 / 가지 조 / 조건 (條件)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B0%EA%B1%B4
+
+次 / 버금 차 / 목차 (目次)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AA%A9%EC%B0%A8
+
+順 / 좇을 순 / 순서 (順序)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%9C%EC%84%9C
+
+序 / 차례 서 / 순서 (順序)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%9C%EC%84%9C
+
+節 / 마디 절 / 절차 (節次)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%88%EC%B0%A8
+
+段 / 층계 단 / 단계 (段階)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8B%A8%EA%B3%84
+
+過 / 지날 과 / 과정 (過程)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%BC%EC%A0%95
+
+程 / 법 정 / 과정 (過程)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%BC%EC%A0%95
+
+斷 / 끊을 단 / 중단 (中斷)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A4%91%EB%8B%A8
+
+判 / 판단할 판 / 판단 (判斷)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8C%90%EB%8B%A8
+
+果 / 실과 과 / 결과 (結果)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%B0%EA%B3%BC
+
+原 / 근본 원 / 원인 (原因)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%EC%9D%B8
+
+因 / 인할 인 / 원인 (原因)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%EC%9D%B8
+
+本 / 밑 본 / 원본 (原本)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%EB%B3%B8
+
+基 / 터 기 / 기본 (基本)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EB%B3%B8
+
+臺 / 대 대 / 토대 (土臺)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%86%A0%EB%8C%80
+
+離 / 떠날 리 / 분리 (分離)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B6%84%EB%A6%AC
+
+區 / 구분할 구 / 구분 (區分)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B5%AC%EB%B6%84
+
+域 / 경계 역 / 구역 (區域)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B5%AC%EC%97%AD
+
+領 / 옷깃 령 / 영역 (領域)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%81%EC%97%AD
+
+範 / 법 범 / 범위 (範圍)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B2%94%EC%9C%84
+
+限 / 한정할 한 / 한계 (限界)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%9C%EA%B3%84
+
+界 / 지경 계 / 한계 (限界)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%9C%EA%B3%84
+
+制 / 억제할 제 / 제한 (制限)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%9C%ED%95%9C
+
+統 / 거느릴 통 / 통제 (統制)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%86%B5%EC%A0%9C
+
+合 / 합할 합 / 통합 (統合)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%86%B5%ED%95%A9
+
+總 / 거느릴 총 / 총합 (總合)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B4%9D%ED%95%A9
+
+部 / 떼 부 / 부분 (部分)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B6%80%EB%B6%84
+
+個 / 낱 개 / 개별 (個別)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%9C%EB%B3%84
+
+性 / 성품 성 / 개성 (個性)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%9C%EC%84%B1
+
+正 / 바를 정 / 정확 (正確)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%ED%99%95
+
+確 / 굳을 확 / 정확 (正確)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%ED%99%95
+
+整 / 가지런할 정 / 정리 (整理)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EB%A6%AC
+
+修 / 닦을 수 / 수정 (修正)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%98%EC%A0%95
+
+補 / 기울 보 / 보수 (補修)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EC%88%98
+
+完 / 완전할 완 / 보완 (補完)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EC%99%84
+
+了 / 마칠 료 / 완료 (完了)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%99%84%EB%A3%8C
+
+終 / 끝낼 종 / 종료 (終了)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A2%85%EB%A3%8C
+
+最 / 가장 최 / 최종 (最終)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B5%9C%EC%A2%85
+
+善 / 착할 선 / 최선 (最善)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B5%9C%EC%84%A0
+
+選 / 가릴 선 / 선택 (選擇)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%A0%ED%83%9D
+
+投 / 던질 투 / 투표 (投票)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%88%AC%ED%91%9C
+
+志 / 뜻 지 / 의지 (意志)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%98%EC%A7%80
+
+向 / 향할 향 / 지향 (志向)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%80%ED%96%A5
+
+方 / 모 방 / 방향 (方向)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%A9%ED%96%A5
+
+式 / 법 식 / 방식 (方式)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%A9%EC%8B%9D
+
+樣 / 모양 양 / 양식 (樣式)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%96%91%EC%8B%9D
+
+模 / 본뜰 모 / 모양 (模樣)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AA%A8%EC%96%91
+
+圖 / 그림 도 / 도형 (圖形)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%84%ED%98%95
+
+博 / 넓을 박 / 박물관 (博物館)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%95%EB%AC%BC%EA%B4%80
+
+物 / 만물 물 / 박물관 (博物館)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%95%EB%AC%BC%EA%B4%80
+
+示 / 보일 시 / 전시 (展示)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EC%8B%9C
+
+覽 / 볼 람 / 관람 (觀覽)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EB%9E%8C
+
+檢 / 검사할 검 / 검색 (檢索)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%80%EC%83%89
+
+調 / 고를 조 / 조사 (調査)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B0%EC%82%AC
+
+均 / 고를 균 / 균형 (均衡)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%A0%ED%98%95
+
+比 / 견줄 비 / 비교 (比較)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B9%84%EA%B5%90
+
+差 / 어긋날 차 / 차이 (差異)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B0%A8%EC%9D%B4
+
+異 / 다를 이 / 차이 (差異)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B0%A8%EC%9D%B4
+
+量 / 헤아릴 량 / 수량 (數量)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%98%EB%9F%89
+
+容 / 담을 용 / 용량 (容量)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9A%A9%EB%9F%89
+
+內 / 안 내 / 내용 (內容)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%82%B4%EC%9A%A9
+
+面 / 낯 면 / 표면 (表面)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%91%9C%EB%A9%B4
+
+指 / 손가락 지 / 지정 (指定)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%80%EC%A0%95
+
+政 / 정사 정 / 정책 (政策)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EC%B1%85
+
+策 / 꾀 책 / 정책 (政策)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EC%B1%85
+
+說 / 말씀 설 / 설득 (說得)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%A4%EB%93%9D
+
+證 / 증거 증 / 증명 (證明)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A6%9D%EB%AA%85
+
+根 / 뿌리 근 / 근거 (根據)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%BC%EA%B1%B0
+
+認 / 알 인 / 확인 (確認)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%95%EC%9D%B8
+
+識 / 알 식 / 인식 (認識)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%B8%EC%8B%9D
+
+常 / 항상 상 / 상식 (常識)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EC%8B%9D
+
+度 / 법도 도 / 정도 (程度)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EB%8F%84
+
+溫 / 따뜻할 온 / 온도 (溫度)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%A8%EB%8F%84
+
+速 / 빠를 속 / 속도 (速度)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%86%8D%EB%8F%84
+
+加 / 더할 가 / 가속 (加速)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%80%EC%86%8D
+
+擴 / 넓힐 확 / 확장 (擴張)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%95%EC%9E%A5
+
+張 / 베풀 장 / 확장 (擴張)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%95%EC%9E%A5
+
+充 / 가득찰 충 / 확충 (擴充)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%95%EC%B6%A9
+
+不 / 아닐 부 / 부족 (不足)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B6%80%EC%A1%B1
+
+足 / 발 족 / 부족 (不足)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B6%80%EC%A1%B1
+
+餘 / 남을 여 / 여유 (餘裕)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%AC%EC%9C%A0
+
+裕 / 넉넉할 유 / 여유 (餘裕)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%AC%EC%9C%A0
+
+等 / 무리 등 / 균등 (均等)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%A0%EB%93%B1
+
+登 / 오를 등 / 등장 (登場)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%93%B1%EC%9E%A5
+
+貯 / 쌓을 저 / 저장 (貯藏)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%80%EC%9E%A5
+
+保 / 지킬 보 / 보관 (保管)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EA%B4%80
+
+管 / 대롱 관 / 보관 (保管)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EA%B4%80
+
+存 / 있을 존 / 보존 (保存)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EC%A1%B4
+
+護 / 보호할 호 / 보호 (保護)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%ED%98%B8
+
+防 / 막을 방 / 예방 (豫防)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%88%EB%B0%A9
+
+許 / 허락할 허 / 허가 (許可)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%97%88%EA%B0%80
+
+可 / 옳을 가 / 허가 (許可)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%97%88%EA%B0%80
+
+權 / 권세 권 / 권한 (權限)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B6%8C%ED%95%9C
+
+利 / 이로울 리 / 권리 (權利)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B6%8C%EB%A6%AC
+
+任 / 맡길 임 / 책임 (責任)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B1%85%EC%9E%84
+
+直 / 곧을 직 / 정직 (正直)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EC%A7%81
+
+眞 / 참 진 / 진실 (眞實)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%84%EC%8B%A4
+
+精 / 정교할 정 / 정성 (精誠)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EC%84%B1
+
+密 / 빽빽할 밀 / 정밀 (精密)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EB%B0%80
+
+巧 / 공교할 교 / 정교 (精巧)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EA%B5%90
+
+熟 / 익힐 숙 / 숙련 (熟練)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%99%EB%A0%A8
+
+未 / 아닐 미 / 미숙 (未熟)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%B8%EC%88%99
+
+來 / 올 래 / 미래 (未來)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%B8%EB%9E%98
+
+在 / 있을 재 / 현재 (現在)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%84%EC%9E%AC
+
+律 / 법 률 / 자율 (自律)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%90%EC%9C%A8
+
+法 / 법 법 / 법률 (法律)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B2%95%EB%A5%A0
+
+裁 / 마름질할 재 / 재판 (裁判)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%AC%ED%8C%90
+
+談 / 말씀 담 / 상담 (相談)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EB%8B%B4
+
+接 / 사귈 접 / 면접 (面接)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%A9%B4%EC%A0%91
+
+近 / 가까울 근 / 접근 (接近)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%91%EA%B7%BC
+
+處 / 곳 처 / 근처 (近處)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%BC%EC%B2%98
+
+遠 / 멀 원 / 원격 (遠隔)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%EA%B2%A9
+
+隔 / 막을 격 / 원격 (遠隔)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%EA%B2%A9
+
+期 / 기약할 기 / 기간 (期間)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EA%B0%84
+
+算 / 셀 산 / 예산 (豫算)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%88%EC%82%B0
+
+換 / 바꿀 환 / 환산 (換算)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%98%EC%82%B0
+
+轉 / 구를 전 / 전환 (轉換)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%ED%99%98
+
+變 / 변할 변 / 변경 (變更)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%80%EA%B2%BD
+
+化 / 될 화 / 변화 (變化)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%80%ED%99%94
+
+改 / 고칠 개 / 개선 (改善)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%9C%EC%84%A0
+
+編 / 엮을 편 / 개편 (改編)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%9C%ED%8E%B8
+
+組 / 짤 조 / 조직 (組織)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B0%EC%A7%81
+
+織 / 짤 직 / 조직 (組織)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B0%EC%A7%81
+
+反 / 돌이킬 반 / 반대 (反對)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%98%EB%8C%80
+
+應 / 응당 응 / 반응 (反應)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%98%EC%9D%91
+
+適 / 맞을 적 / 적응 (適應)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%81%EC%9D%91
+
+活 / 살 활 / 활용 (活用)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%9C%EC%9A%A9
+
+環 / 고리 환 / 환경 (環境)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%98%EA%B2%BD
+
+境 / 지경 경 / 환경 (環境)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%98%EA%B2%BD
+
+源 / 근원 원 / 자원 (資源)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%90%EC%9B%90
+
+産 / 낳을 산 / 재산 (財産)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%AC%EC%82%B0
+
+消 / 다할 소 / 소비 (消費)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%86%8C%EB%B9%84
+
+貿 / 바꿀 무 / 무역 (貿易)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AC%B4%EC%97%AD
+
+賣 / 팔 매 / 매매 (賣買)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%A7%A4%EB%A7%A4
+
+買 / 살 매 / 매매 (賣買)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%A7%A4%EB%A7%A4
+
+與 / 줄 여 / 급여 (給與)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%89%EC%97%AC
+
+償 / 갚을 상 / 보상 (補償)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B4%EC%83%81
+
+損 / 덜 손 / 손해 (損害)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%86%90%ED%95%B4
+
+益 / 더할 익 / 이익 (利益)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%B4%EC%9D%B5
+
+元 / 으뜸 원 / 원금 (元金)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%EA%B8%88
+
+割 / 벨 할 / 할인 (割引)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%A0%EC%9D%B8
+
+納 / 바칠 납 / 납부 (納付)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%82%A9%EB%B6%80
+
+蓄 / 쌓을 축 / 저축 (貯蓄)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%80%EC%B6%95
+
+積 / 포갤 적 / 적금 (積金)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%81%EA%B8%88
+
+額 / 이마 액 / 잔액 (殘額)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%94%EC%95%A1
+
+還 / 돌아올 환 / 상환 (償還)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%ED%99%98
+
+返 / 돌이킬 반 / 반환 (返還)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%98%ED%99%98
+
+除 / 덜 제 / 삭제 (削除)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%82%AD%EC%A0%9C
+
+維 / 벼리 유 / 유지 (維持)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%A0%EC%A7%80
+
+持 / 가질 지 / 유지 (維持)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%A0%EC%A7%80
+
+營 / 경영할 영 / 운영 (運營)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9A%B4%EC%98%81
+
+就 / 나아갈 취 / 취업 (就業)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B7%A8%EC%97%85
+
+養 / 기를 양 / 휴양 (休養)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%9C%B4%EC%96%91
+
+衛 / 호위할 위 / 위생 (衛生)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%84%EC%83%9D
+
+淸 / 맑을 청 / 청결 (淸潔)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B2%AD%EA%B2%B0
+
+洗 / 씻을 세 / 세탁 (洗濯)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%B8%ED%83%81
+
+純 / 순수할 순 / 순수 (純粹)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%9C%EC%88%98
+
+靜 / 고요할 정 / 정숙 (靜肅)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EC%88%99
+
+念 / 생각 념 / 염려 (念慮)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%BC%EB%A0%A4
+
+尊 / 존귀할 존 / 존중 (尊重)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B4%EC%A4%91
+
+傾 / 기울 경 / 경청 (傾聽)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%BD%EC%B2%AD
+
+謙 / 사양할 겸 / 겸손 (謙遜)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%B8%EC%86%90
+
+步 / 걸을 보 / 양보 (讓步)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%96%91%EB%B3%B4
+
+愛 / 사랑 애 / 우애 (友愛)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9A%B0%EC%95%A0
+
+味 / 맛 미 / 취미 (趣味)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B7%A8%EB%AF%B8
+
+奮 / 떨칠 분 / 흥분 (興奮)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%9D%A5%EB%B6%84
+
+勵 / 힘쓸 려 / 격려 (激勵)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%A9%EB%A0%A4
+
+稱 / 일컬을 칭 / 칭찬 (稱讚)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B9%AD%EC%B0%AC
+
+祝 / 빌 축 / 축하 (祝賀)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B6%95%ED%95%98
+
+困 / 괴로울 곤 / 빈곤 (貧困)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B9%88%EA%B3%A4
+
+難 / 어려울 난 / 난관 (難關)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%82%9C%EA%B4%80
+
+機 / 틀 기 / 위기 (危機)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%84%EA%B8%B0
+
+險 / 험할 험 / 위험 (危險)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%84%ED%97%98
+
+降 / 내릴 강 / 승강장 (乘降場)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%8A%B9%EA%B0%95%EC%9E%A5
+
+橋 / 다리 교 / 철교 (鐵橋)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B2%A0%EA%B5%90
+
+海 / 바다 해 / 항해 (航海)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%AD%ED%95%B4
+
+港 / 항구 항 / 항구 (港口)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%AD%EA%B5%AC
+
+宇 / 집 우 / 우주 (宇宙)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9A%B0%EC%A3%BC
+
+太 / 클 태 / 태양 (太陽)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%83%9C%EC%96%91
+
+河 / 물 하 / 은하 (銀河)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%80%ED%95%98
+
+線 / 실 선 / 광선 (光線)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%91%EC%84%A0
+
+石 / 돌 석 / 암석 (巖石)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%95%94%EC%84%9D
+
+熱 / 뜨거울 열 / 열기 (熱氣)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B4%EA%B8%B0
+
+冷 / 차가울 냉 / 냉기 (冷氣)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%83%89%EA%B8%B0
+
+景 / 볕 경 / 설경 (雪景)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%A4%EA%B2%BD
+
+望 / 바랄 망 / 전망 (展望)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EB%A7%9D
+
+待 / 기다릴 대 / 기대 (期待)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EB%8C%80
+
+遵 / 좇을 준 / 준수 (遵守)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A4%80%EC%88%98
+
+智 / 슬기 지 / 지혜 (智慧)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%80%ED%98%9C
+
+惠 / 은혜 혜 / 혜택 (惠澤)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%9C%ED%83%9D
+
+耐 / 견딜 내 / 인내 (忍耐)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%B8%EB%82%B4
+
+民 / 백성 민 / 민주 (民主)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%BC%EC%A3%BC
+
+流 / 흐를 류 / 교류 (交流)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B5%90%EB%A5%98
+
+移 / 옮길 이 / 이동 (移動)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%B4%EB%8F%99
+
+着 / 붙을 착 / 정착 (定着)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%95%EC%B0%A9
+
+建 / 세울 건 / 건립 (建立)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B1%B4%EB%A6%BD
+
+色 / 빛 색 / 색채 (色彩)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%89%EC%B1%84
+
+彫 / 새길 조 / 조각 (彫刻)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B0%EA%B0%81
+
+慣 / 버릇 관 / 관습 (慣習)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EC%8A%B5
+
+例 / 법식 례 / 관례 (慣例)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B4%80%EB%A1%80
+
+禮 / 예도 례 / 예의 (禮儀)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%88%EC%9D%98
+
+曲 / 굽을 곡 / 곡선 (曲線)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%A1%EC%84%A0
+
+簡 / 대쪽 간 / 간단 (簡單)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%84%EB%8B%A8
+
+複 / 겹칠 복 / 복잡 (複雜)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B5%EC%9E%A1
+
+雜 / 섞일 잡 / 복잡 (複雜)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B5%EC%9E%A1
+
+回 / 돌 회 / 회복 (回復)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%9A%8C%EB%B3%B5
+
+永 / 길 영 / 영원 (永遠)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%81%EC%9B%90
+
+具 / 갖출 구 / 구체 (具體)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B5%AC%EC%B2%B4
+
+裝 / 차려 입을 장 / 장치 (裝置)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%A5%EC%B9%98
+
+服 / 옷 복 / 복장 (服裝)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%B5%EC%9E%A5
+
+衣 / 옷 의 / 의복 (衣服)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%98%EB%B3%B5
+
+皮 / 가죽 피 / 피부 (皮膚)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%94%BC%EB%B6%80
+
+筋 / 힘줄 근 / 근육 (筋肉)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%BC%EC%9C%A1
+
+血 / 피 혈 / 혈액 (血液)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%88%EC%95%A1
+
+呼 / 부를 호 / 호흡 (呼吸)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%98%B8%ED%9D%A1
+
+痛 / 아플 통 / 통증 (痛症)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%86%B5%EC%A6%9D
+
+療 / 병고칠 료 / 치료 (治療)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B9%98%EB%A3%8C
+
+助 / 도울 조 / 조력 (助力)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A1%B0%EB%A0%A5
+
+援 / 도울 원 / 지원 (支援)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%80%EC%9B%90
+
+放 / 놓을 방 / 해방 (解放)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%B4%EB%B0%A9
+
+開 / 열 개 / 개방 (開放)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%9C%EB%B0%A9
+
+效 / 본받을 효 / 유효 (有效)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%A0%ED%9A%A8
+
+率 / 비율 률 / 효율 (效率)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%9A%A8%EC%9C%A8
+
+影 / 그림자 영 / 영향 (影響)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%81%ED%96%A5
+
+映 / 비칠 영 / 영상 (映像)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%98%81%EC%83%81
+
+寫 / 베낄 사 / 사진 (寫眞)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%82%AC%EC%A7%84
+
+爭 / 다툴 쟁 / 경쟁 (競爭)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%BD%EC%9F%81
+
+敏 / 민첩할 민 / 민첩 (敏捷)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%BC%EC%B2%A9
+
+睡 / 졸 수 / 수면 (睡眠)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%98%EB%A9%B4
+
+快 / 쾌할 쾌 / 쾌적 (快適)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%BE%8C%EC%A0%81
+
+歡 / 기뻐할 환 / 환희 (歡喜)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%98%ED%9D%AC
+
+親 / 친할 친 / 친구 (親舊)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B9%9C%EA%B5%AC
+
+緩 / 느릴 완 / 완화 (緩和)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%99%84%ED%99%94
+
+急 / 급할 급 / 완급 (緩急)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%99%84%EA%B8%89
+
+優 / 넉넉할 우 / 우선순위 (優先順位)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84
+
+卓 / 높을 탁 / 탁월 (卓越)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%83%81%EC%9B%94
+
+越 / 넘을 월 / 탁월 (卓越)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%83%81%EC%9B%94
+
+折 / 꺾을 절 / 절충 (折衷)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%88%EC%B6%A9
+
+鍊 / 쇠불릴 련 / 수련 (修鍊)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%88%98%EB%A0%A8
+
+堅 / 굳을 견 / 견고 (堅固)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%AC%EA%B3%A0
+
+園 / 동산 원 / 화원 (花園)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%94%EC%9B%90
+
+微 / 작을 미 / 미생물 (微生物)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%B8%EC%83%9D%EB%AC%BC
+
+細 / 가늘 세 / 세포 (細胞)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%B8%ED%8F%AC
+
+露 / 이슬 로 / 노출 (露出)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%85%B8%EC%B6%9C
+
+草 / 풀 초 / 초목 (草木)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B4%88%EB%AA%A9
+
+村 / 마을 촌 / 농촌 (農村)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%86%8D%EC%B4%8C
+
+穀 / 곡식 곡 / 곡물 (穀物)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%A1%EB%AC%BC
+
+腐 / 썩을 부 / 두부 (豆腐)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%91%90%EB%B6%80
+
+醱 / 술 괼 발 / 발효 (醱酵)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%9C%ED%9A%A8
+
+視 / 볼 시 / 시각 (視覺)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%8B%9C%EA%B0%81
+
+弱 / 약할 약 / 약화 (弱化)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%95%BD%ED%99%94
+
+槪 / 대개 개 / 개략 (槪略)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%9C%EB%9E%B5
+
+核 / 씨 핵 / 핵심 (核心)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%B5%EC%8B%AC
+
+初 / 처음 초 / 초기 (初期)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B4%88%EA%B8%B0
+
+散 / 흩을 산 / 산책 (散策)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%82%B0%EC%B1%85
+
+擔 / 질 담 / 분담 (分擔)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B6%84%EB%8B%B4
+
+奉 / 받들 봉 / 봉사 (奉仕)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B4%89%EC%82%AC
+
+獻 / 바칠 헌 / 헌신 (獻身)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%97%8C%EC%8B%A0
+
+寄 / 부칠 기 / 기여 (寄與)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EC%97%AC
+
+祈 / 빌 기 / 기원 (祈願)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EC%9B%90
+
+突 / 부딪칠 돌 / 충돌 (衝突)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B6%A9%EB%8F%8C
+
+極 / 다할 극 / 극대 (極大)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%B9%EB%8C%80
+
+絶 / 끊을 절 / 절정 (絶頂)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%88%EC%A0%95
+
+哀 / 슬플 애 / 비애 (悲哀)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B9%84%EC%95%A0
+
+歎 / 탄식할 탄 / 감탄 (感歎)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%90%ED%83%84
+
+聲 / 소리 성 / 탄성 (歎聲)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%83%84%EC%84%B1
+
+柔 / 부드러울 유 / 유연 (柔軟)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%A0%EC%97%B0
+
+包 / 꾸릴 포 / 포용 (包容)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8F%AC%EC%9A%A9
+
+括 / 묶을 괄 / 포괄 (包括)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8F%AC%EA%B4%84
+
+圓 / 둥글 원 / 원활 (圓滑)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9B%90%ED%99%9C
+
+半 / 반 반 / 반경 (半徑)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%98%EA%B2%BD
+
+導 / 이끌 도 / 선도 (先導)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%84%A0%EB%8F%84
+
+委 / 맡길 위 / 위임 (委任)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%84%EC%9E%84
+
+專 / 오로지 전 / 전문 (專門)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EB%AC%B8
+
+演 / 펼칠 연 / 연주 (演奏)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EC%A3%BC
+
+舞 / 춤출 무 / 무대 (舞臺)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AC%B4%EB%8C%80
+
+無 / 없을 무 / 무한 (無限)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AC%B4%ED%95%9C
+
+白 / 흰 백 / 공백 (空白)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%B5%EB%B0%B1
+
+兒 / 아이 아 / 아동 (兒童)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%95%84%EB%8F%99
+
+故 / 옛 고 / 연고 (緣故)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B0%EA%B3%A0
+
+著 / 나타날 저 / 저자 (著者)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%80%EC%9E%90
+
+述 / 이을 술 / 저술 (著述)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%80%EC%88%A0
+
+詩 / 시 시 / 시인 (詩人)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%8B%9C%EC%9D%B8
+
+古 / 옛 고 / 고전 (古典)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B3%A0%EC%A0%84
+
+隱 / 숨을 은 / 은유 (隱喩)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9D%80%EC%9C%A0
+
+縮 / 줄어들 축 / 압축 (壓縮)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%95%95%EC%B6%95
+
+稀 / 드물 희 / 희석 (稀釋)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%9D%AC%EC%84%9D
+
+軸 / 굴대 축 / 중심축 (中心軸)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A4%91%EC%8B%AC%EC%B6%95
+
+龜 / 터질 균 / 균열 (龜裂)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B7%A0%EC%97%B4
+
+致 / 이를 치 / 경치 (景致)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B2%BD%EC%B9%98
+
+棄 / 버릴 기 / 기권 (棄權)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B8%B0%EA%B6%8C
+
+伴 / 짝 반 / 반려 (伴侶)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B0%98%EB%A0%A4
+
+非 / 아닐 비 / 비범 (非凡)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B9%84%EB%B2%94
+
+飛 / 날 비 / 비상 (飛翔)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B9%84%EC%83%81
+
+躍 / 뛸 약 / 비약 (飛躍)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B9%84%EC%95%BD
+
+評 / 평론할 평 / 평판 (評判)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8F%89%ED%8C%90
+
+勢 / 권세 세 / 열세 (劣勢)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%B4%EC%84%B8
+
+電 / 번개 전 / 전기 (電氣)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EA%B8%B0
+
+田 / 밭 전 / 전원 (田園)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A0%84%EC%9B%90
+
+列 / 줄 렬 / 병렬 (竝列)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%B3%91%EB%A0%AC
+
+妙 / 묘할 묘 / 미묘 (微妙)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AF%B8%EB%AC%98
+
+逆 / 거스를 역 / 역행 (逆行)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%97%AD%ED%96%89
+
+沒 / 가라 앉을 몰 / 몰입 (沒入)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AA%B0%EC%9E%85
+
+深 / 깊을 심 / 심층 (深層)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%8B%AC%EC%B8%B5
+
+朗 / 밝을 랑 / 명랑 (明朗)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%AA%85%EB%9E%91
+
+筆 / 붓 필 / 필기 (筆記)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%95%84%EA%B8%B0
+
+威 / 위엄 위 / 위엄 (威嚴)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9C%84%EC%97%84
+
+摩 / 갈 마 / 마찰 (摩擦)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%A7%88%EC%B0%B0
+
+參 / 참여할 참 / 동참 (同參)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EB%8F%99%EC%B0%B8
+
+席 / 자리 석 / 참석 (參席)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%B0%B8%EC%84%9D
+
+再 / 두 번 재 / 재회 (再會)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%9E%AC%ED%9A%8C
+
+疾 / 병 질 / 질주 (疾走)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%A7%88%EC%A3%BC
+
+潑 / 뿌릴 발 / 활발 (活潑)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%99%9C%EB%B0%9C
+
+葛 / 칡 갈 / 갈등 (葛藤)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EA%B0%88%EB%93%B1
+
+昇 / 해 돋을 승 / 상승 (上昇)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%EC%83%81%EC%8A%B9
+
+鄕 / 시골 향 / 향수 (鄕愁)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%96%A5%EC%88%98
+
+犧 / 희생 희 / 희생 (犧牲)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%9D%AC%EC%83%9D
+
+抱 / 안을 포 / 포부 (抱負)
+https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=%ED%8F%AC%EB%B6%80

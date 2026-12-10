@@ -1,5 +1,7 @@
 import { ADDITIONAL_WORLD_QUOTES } from './wisdom-quotes.ts'
 import { INTERNATIONAL_PROVERBS } from './wisdom-proverbs.ts'
+import { EXTENDED_WORLD_QUOTES } from './wisdom-library.ts'
+import { EXTENDED_WORLD_PROVERBS } from './wisdom-proverb-library.ts'
 
 export interface Wisdom {
   id: string
@@ -96,5 +98,22 @@ export function interleaveWisdom(...collections: readonly (readonly Wisdom[])[])
   })).flat()
 }
 
-export const WORLD_QUOTES: readonly Wisdom[] = interleaveWisdom(ORIGINAL_WORLD_QUOTES, ADDITIONAL_WORLD_QUOTES)
-export const WORLD_PROVERBS: readonly Wisdom[] = interleaveWisdom(KOREAN_PROVERBS, INTERNATIONAL_PROVERBS)
+// Space each author/language across the full cycle, even when group sizes differ.
+// Keep the original opening item and all bookmark IDs stable.
+function spreadByAuthor(collection: readonly Wisdom[]): Wisdom[] {
+  const first = collection[0]
+  if (!first) return []
+  const groups = new Map<string, Wisdom[]>()
+  for (const item of collection.slice(1)) {
+    const group = groups.get(item.author) ?? []
+    group.push(item)
+    groups.set(item.author, group)
+  }
+  const spaced = [...groups.values()].flatMap(group => group.map((item, index) => ({
+    item, position: (index + 0.5) / group.length,
+  }))).sort((a, b) => a.position - b.position)
+  return [first, ...spaced.map(({ item }) => item)]
+}
+
+export const WORLD_QUOTES: readonly Wisdom[] = spreadByAuthor([...ORIGINAL_WORLD_QUOTES, ...ADDITIONAL_WORLD_QUOTES, ...EXTENDED_WORLD_QUOTES])
+export const WORLD_PROVERBS: readonly Wisdom[] = spreadByAuthor([...KOREAN_PROVERBS, ...INTERNATIONAL_PROVERBS, ...EXTENDED_WORLD_PROVERBS])
