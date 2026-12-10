@@ -51,7 +51,8 @@ export interface CalendarEvent { id: string; title: string; date: string; startT
 export interface NewsPreferences { interests: string[]; excludedKeywords: string[]; excludedSources: string[]; hideRead: boolean }
 export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'hanja' | 'dday'
 export type WidgetWidth = 4 | 6 | 8 | 12
-export interface WidgetConfig { id: WidgetId; visible: boolean; width: WidgetWidth }
+export interface PanelPlacement { column: number; row: number; height: number }
+export interface WidgetConfig { id: WidgetId; visible: boolean; width: WidgetWidth; placement?: PanelPlacement }
 export type ThemeFont = 'system' | 'batang' | 'dodum' | 'cinzel'
 export type ThemePattern = 'stars' | 'leaves' | 'runes' | 'scales' | 'honeycomb'
 export interface ThemeDesign {

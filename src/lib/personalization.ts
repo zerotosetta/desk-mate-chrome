@@ -30,7 +30,12 @@ export function parseLayout(value: unknown): WidgetConfig[] {
     if (!item || typeof item !== 'object') continue
     const fallback = DEFAULT_LAYOUT.find(widget => widget.id === item.id)
     if (!fallback || result.some(widget => widget.id === item.id)) continue
-    result.push({ id: fallback.id, visible: typeof item.visible === 'boolean' ? item.visible : true, width: [4, 6, 8, 12].includes(item.width) ? item.width : fallback.width })
+    const width = [4, 6, 8, 12].includes(item.width) ? item.width : fallback.width
+    const p = item.placement
+    const placement = p && Number.isInteger(p.column) && p.column >= 0 && p.column <= 12 - width && p.column % 2 === 0 &&
+      Number.isInteger(p.row) && p.row >= 0 && p.row <= 200 && Number.isInteger(p.height) && p.height >= 1 && p.height <= 14
+      ? { column: p.column, row: p.row, height: p.height } : undefined
+    result.push({ id: fallback.id, visible: typeof item.visible === 'boolean' ? item.visible : true, width, ...(placement ? { placement } : {}) })
   }
   for (const widget of DEFAULT_LAYOUT) {
     if (result.some(item => item.id === widget.id)) continue

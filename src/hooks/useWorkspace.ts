@@ -57,17 +57,22 @@ export function useWorkspace() {
   }, [merge])
   // Separate note keys prevent edits to different notes in different tabs from
   // replacing the collection. Writes to the same key stay ordered.
-  const write = useCallback((key: string, value: unknown) => {
-    merge({ [key]: value })
+  const write = useCallback((key: string, value: unknown, optimistic = true) => {
+    // Layout drafts apply only after durable storage; their failures stay in the
+    // wizard so canceling cannot leave a discarded layout in the global retry queue.
+    if (optimistic) merge({ [key]: value })
     pendingKeys.current.set(key, (pendingKeys.current.get(key) ?? 0) + 1)
     setPending(count => count + 1)
     const previous = queues.current.get(key) ?? Promise.resolve()
+    let succeeded = false
     const job = previous.then(async () => {
       try {
         if (value === undefined) await storage.remove(key)
         else await storage.set(key, value)
+        if (!optimistic) merge({ [key]: value })
+        succeeded = true
         failed.current.delete(key)
-      } catch { failed.current.set(key, value) }
+      } catch { if (optimistic) failed.current.set(key, value) }
       finally {
         const remaining = (pendingKeys.current.get(key) ?? 1) - 1
         if (remaining) pendingKeys.current.set(key, remaining)
@@ -78,7 +83,7 @@ export function useWorkspace() {
     })
     queues.current.set(key, job)
     void job.then(() => { if (queues.current.get(key) === job) queues.current.delete(key) })
-    return job.then(() => !failed.current.has(key))
+    return job.then(() => succeeded)
   }, [merge])
   const settings = parseSettings(values.settings)
   const notes = Object.entries(values).filter(([key, value]) => key.startsWith('note:') && isNote(value)).map(([, value]) => value as Note).sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt)
@@ -134,7 +139,7 @@ export function useWorkspace() {
     deleteEvent: (id: string) => write(`event:${id}`, undefined),
     updateNewsPreferences: (preferences: NewsPreferences) => write('newsPreferences', parseNewsPreferences(preferences)),
     markRead: (id: string, read = true) => write(`read:${encodeURIComponent(id)}`, read ? Date.now() : undefined),
-    updateLayout: (layout: WidgetConfig[]) => write('layout', parseLayout(layout)),
+    updateLayout: (layout: WidgetConfig[]) => write('layout', parseLayout(layout), false),
     toggleBookmark: (article: Article) => {
       const key = `bookmark:${encodeURIComponent(article.id)}`
       write(key, valuesRef.current[key] ? undefined : article)

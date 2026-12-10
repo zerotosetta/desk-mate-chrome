@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { CircleAlert, Leaf, Maximize2, Minimize2, PanelsTopLeft, SlidersHorizontal } from 'lucide-react'
+import { CircleAlert, Leaf, Maximize2, Minimize2, PanelsTopLeft, Plus, SlidersHorizontal } from 'lucide-react'
 import { useWorkspace } from './hooks/useWorkspace'
 import { useWeather } from './hooks/useWeather'
 import { WeatherEffects } from './components/WeatherEffects'
@@ -22,6 +22,7 @@ import { HanjaPanel } from './components/HanjaPanel'
 import { DDayPanel } from './components/DDayPanel'
 import { CalendarOverlay } from './components/CalendarOverlay'
 import { groupSidebarWidgets } from './lib/personalization'
+import { gridReadingOrder, panelGrid } from './lib/panelGrid'
 import type { WidgetConfig } from './types'
 import { themeBackdropStyle, themeStyle } from './lib/themes'
 import '@fontsource/gowun-batang/400.css'
@@ -40,6 +41,10 @@ import './PanelReadability.css'
 export default function App() {
   const workspace = useWorkspace()
   const [dialog, setDialog] = useState<'customize' | 'feeds' | 'layout' | 'themes' | 'weather' | 'wisdom' | null>(null)
+  const [layoutStep, setLayoutStep] = useState(0)
+  const placedLayout = workspace.layout.some(item => item.placement)
+  const visiblePanels = workspace.layout.filter(item => item.visible)
+  const openLayout = (step: number) => { setLayoutStep(step); setDialog('layout') }
   const weather = useWeather(workspace.weatherPreferences, workspace.ready)
   const [weatherPreview, setWeatherPreview] = useState<WeatherEffect | null>(null)
   const [focused, setFocused] = useState(false)
@@ -54,7 +59,7 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [dialog])
-  const renderWidget = (widget: WidgetConfig) => <div key={widget.id} className={`widget widget-${widget.id}`} data-widget={widget.id} hidden={!widget.visible} style={{ gridColumn: `span ${widget.width}` }}>
+  const renderWidget = (widget: WidgetConfig) => <div key={widget.id} className={`widget widget-${widget.id}`} data-widget={widget.id} hidden={!widget.visible} style={placedLayout && widget.placement ? { gridColumn: `${widget.placement.column + 1} / span ${widget.width}`, gridRow: `${widget.placement.row + 1} / span ${widget.placement.height}` } : { gridColumn: `span ${widget.width}` }}>
     {widget.id === 'search' && <GoogleSearch hidden={false} />}
     {widget.id === 'shortcuts' && <ShortcutsPanel workspace={workspace} />}
     {widget.id === 'tasks' && <TodosPanel workspace={workspace} />}
@@ -74,21 +79,22 @@ export default function App() {
       </header>
       <div className="workspace-toolbar">
         <div className="workspace-date-weather"><time className="header-date" dateTime={today.toLocaleDateString('en-CA')}>{today.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}</time><WeatherButton workspace={workspace} weather={weather} onClick={() => { setWeatherPreview(null); setDialog('weather') }} /></div>
-        <div className="header-actions"><button className={`icon-button focus-button ${focused ? 'active' : ''}`} aria-label={focused ? '집중 모드 종료' : '집중 모드'} aria-pressed={focused} title={focused ? '집중 모드 종료 (Esc)' : '집중 모드'} onClick={() => setFocused(value => !value)}>{focused ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button><button className="customize-button layout-button" aria-label="화면 편집" title="화면 편집" disabled={!workspace.ready} onClick={() => setDialog('layout')}><PanelsTopLeft size={15} /><span>화면 편집</span></button><button className="customize-button" disabled={!workspace.ready} onClick={() => setDialog('customize')}><SlidersHorizontal size={15} />내 공간 꾸미기</button></div>
+        <div className="header-actions"><button className={`icon-button focus-button ${focused ? 'active' : ''}`} aria-label={focused ? '집중 모드 종료' : '집중 모드'} aria-pressed={focused} title={focused ? '집중 모드 종료 (Esc)' : '집중 모드'} onClick={() => setFocused(value => !value)}>{focused ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button><button className="customize-button panel-add-button" aria-label="패널 추가" title="패널 추가" disabled={!workspace.ready} onClick={() => openLayout(1)}><Plus size={15} /><span>패널 추가</span></button><button className="customize-button layout-button" aria-label="화면 편집" title="패널 배치 마법사" disabled={!workspace.ready} onClick={() => openLayout(0)}><PanelsTopLeft size={15} /><span>화면 편집</span></button><button className="customize-button" disabled={!workspace.ready} onClick={() => setDialog('customize')}><SlidersHorizontal size={15} />내 공간 꾸미기</button></div>
       </div>
       {(workspace.saveError || workspace.loadError) && <div className="storage-error" role="alert"><CircleAlert size={17} /><span>{workspace.loadError ? '저장된 데이터를 불러오지 못했어요. 페이지를 다시 열어 주세요.' : '변경 내용을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.'}</span><button onClick={workspace.loadError ? () => window.location.reload() : workspace.retry}>다시 시도</button></div>}
       <main id="main">
         <Hero settings={workspace.settings} customImage={workspace.customImage} ready={workspace.ready} theme={workspace.activeTheme} themeAssets={workspace.themeAssets} onCustomize={() => setDialog(workspace.activeTheme ? 'themes' : 'customize')} calendar={<CalendarOverlay workspace={workspace} />} savedWisdomIds={new Set(workspace.wisdomBookmarks.map(({ wisdom }) => wisdom.id))} onBookmarkWisdom={id => void workspace.toggleWisdomBookmark(id)} onOpenWisdomBookmarks={() => setDialog('wisdom')} />
-        <div className="dashboard widget-grid" hidden={focused} style={{ '--panel-title-step': `${panelText.title}px`, '--panel-body-step': `${panelText.body}px`, '--panel-caption-step': `${panelText.caption}px` } as CSSProperties}>
-          {groupSidebarWidgets(workspace.layout).map(group => group.length === 1 ? renderWidget(group[0]!) :
+        <div className={`dashboard widget-grid ${placedLayout ? 'placed-grid' : ''}`} hidden={focused} style={{ '--panel-title-step': `${panelText.title}px`, '--panel-body-step': `${panelText.body}px`, '--panel-caption-step': `${panelText.caption}px` } as CSSProperties}>
+          {placedLayout ? gridReadingOrder(panelGrid(workspace.layout)).filter(item => item.visible).map(renderWidget) : groupSidebarWidgets(visiblePanels).map(group => group.length === 1 ? renderWidget(group[0]!) :
             <div className="widget-stack" key={group.map(widget => widget.id).join('-')} hidden={group.every(widget => !widget.visible)}>{group.map(renderWidget)}</div>)}
+          {!visiblePanels.length && <div className="dashboard-empty"><p>필요한 패널을 더해 나만의 새 탭을 만들어보세요.</p><button className="secondary-button" disabled={!workspace.ready} onClick={() => openLayout(1)}><Plus size={15} />첫 패널 추가</button></div>}
         </div>
       </main>
       <footer className="page-footer"><span><Leaf size={13} strokeWidth={1.5} />잠깐의 여백이, 새로운 시작이 되도록.</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><span>YOUR SPACE. YOUR PACE.</span></footer>
     </div>
     {dialog === 'customize' && <CustomizeDialog workspace={workspace} onClose={() => setDialog(null)} onThemes={() => setDialog('themes')} />}
     {dialog === 'feeds' && <FeedsDialog workspace={workspace} onClose={() => setDialog(null)} />}
-    {dialog === 'layout' && <LayoutDialog workspace={workspace} onClose={() => setDialog(null)} />}
+    {dialog === 'layout' && <LayoutDialog workspace={workspace} initialStep={layoutStep} onClose={() => setDialog(null)} />}
     {dialog === 'themes' && <ThemeDialog workspace={workspace} onClose={() => setDialog(null)} />}
     {dialog === 'weather' && <WeatherDialog workspace={workspace} weather={weather} preview={weatherPreview} onPreview={setWeatherPreview} onClose={() => { setWeatherPreview(null); setDialog(null) }} />}
     {dialog === 'wisdom' && <WisdomBookmarksDialog workspace={workspace} onClose={() => setDialog(null)} />}

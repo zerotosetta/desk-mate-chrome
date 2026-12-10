@@ -2,6 +2,13 @@
 .widget { min-width: 0; container-type: inline-size; }
 .widget-stack { grid-column: span 4; min-width: 0; display: grid; gap: 30px; }
 .widget-stack > .widget { grid-column: 1 / -1 !important; }
+.dashboard.widget-grid.placed-grid { grid-auto-rows: 78px; gap: 20px; }
+.placed-grid > .widget { height: 100%; min-height: 0; overflow: auto; scrollbar-width: thin; padding-right: 3px; overscroll-behavior: contain; }
+.placed-grid > .dashboard-empty { grid-row: span 2; }
+@media (max-width: 820px) {
+  .dashboard.widget-grid.placed-grid { grid-auto-rows: auto; gap: 28px; }
+  .placed-grid > .widget { grid-column: 1 / -1 !important; grid-row: auto !important; height: auto; overflow: visible; padding-right: 0; }
+}
 .widget-search .google-search { margin: 0 auto; width: min(720px, 100%); }
 .widget .section-heading { gap: 12px; flex-wrap: wrap; }
 .widget .section-actions { margin-left: auto; }

@@ -1,0 +1,57 @@
+import { chromium, expect, test } from '@playwright/test'
+import { resolve } from 'node:path'
+import { mkdir } from 'node:fs/promises'
+
+test('grid persists offline in Chrome storage, synchronizes tabs, supports dark themes and touch dragging', async () => {
+  const extension = resolve('dist')
+  const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, viewport: { width: 1440, height: 1000 }, args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`] })
+  try {
+    await context.setOffline(true)
+    const page = await context.newPage(), errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto('chrome://newtab/')
+    await page.getByRole('button', { name: '첫 메모 쓰기', exact: true }).click()
+    await page.getByRole('textbox', { name: '메모 내용', exact: true }).fill('오프라인에서도 보존할 메모')
+    const second = await context.newPage(); await second.goto('chrome://newtab/')
+    await page.getByRole('button', { name: '화면 편집', exact: true }).click()
+    await page.getByRole('button', { name: '업무에 집중 배치 선택', exact: true }).click()
+    await page.locator('.layout-steps').getByRole('button', { name: /격자에 배치/ }).click()
+    await page.getByRole('button', { name: '배치 적용', exact: true }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(second.locator('.dashboard')).toHaveClass(/placed-grid/)
+    const layout = await page.evaluate(async () => (await chrome.storage.local.get('teum:layout'))['teum:layout'])
+    expect(layout).toHaveLength(7)
+    if (!Array.isArray(layout)) throw new Error('Expected a persisted panel layout')
+    expect(layout.filter((item: { visible: boolean }) => item.visible)).toHaveLength(5)
+    expect(layout.every((item: { placement?: unknown }) => item.placement)).toBe(true)
+    await page.reload()
+    await expect(page.getByRole('textbox', { name: '메모 내용', exact: true })).toHaveValue('오프라인에서도 보존할 메모')
+    await expect(page.locator('.widget-news')).toHaveCount(0)
+    await page.getByRole('button', { name: '내 공간 꾸미기', exact: true }).click()
+    await page.getByRole('button', { name: '테마 세트 관리', exact: true }).click()
+    await page.getByRole('button', { name: '달빛 엘프의 숲 적용', exact: true }).click()
+    await page.getByRole('button', { name: '완료', exact: true }).click()
+    await page.getByRole('button', { name: '화면 편집', exact: true }).click()
+    await mkdir('artifacts/layout', { recursive: true })
+    await page.getByRole('dialog').screenshot({ path: 'artifacts/layout/presets-dark.png' })
+    await page.locator('.layout-steps').getByRole('button', { name: /패널 고르기/ }).click()
+    await page.getByRole('dialog').screenshot({ path: 'artifacts/layout/catalog-dark.png' })
+    await page.locator('.layout-steps').getByRole('button', { name: /격자에 배치/ }).click()
+    await page.getByRole('dialog').screenshot({ path: 'artifacts/layout/grid-dark.png' })
+    await page.setViewportSize({ width: 390, height: 900 })
+    const tasks = page.locator('[data-grid-panel=tasks]')
+    await tasks.scrollIntoViewIfNeeded()
+    const tile = (await tasks.boundingBox())!, canvas = (await page.getByRole('group', { name: '격자 배치 캔버스' }).boundingBox())!
+    const session = await context.newCDPSession(page)
+    await session.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 })
+    const x = tile.x + 20, y = tile.y + 20, dx = (canvas.width + 6) / 12 * 2
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    for (let i = 1; i <= 5; i++) await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - dx * i / 5, y }] })
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect(tasks).toHaveCSS('grid-column', '7 / span 4')
+    await page.getByRole('button', { name: '배치 적용', exact: true }).click()
+    await expect(second.locator('.widget-tasks')).toHaveCSS('grid-column', '7 / span 4')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect(errors).toEqual([])
+  } finally { await context.close() }
+})
