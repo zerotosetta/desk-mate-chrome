@@ -36,4 +36,3 @@ export function presetLayout(id: LayoutPresetId, current: WidgetConfig[]): Widge
     ...DEFAULT_LAYOUT.filter(item => !panels.some(([id]) => id === item.id)).map(item => ({ ...item, visible: false })),
   ]
 }
-
