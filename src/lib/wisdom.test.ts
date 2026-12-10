@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { KOREAN_PROVERBS, WORLD_QUOTES } from '../data/wisdom'
+import { interleaveWisdom, KOREAN_PROVERBS, WORLD_PROVERBS, WORLD_QUOTES } from '../data/wisdom'
 import { DAILY_WISDOM, dailyWisdom, savedWisdom, WISDOM_BOOKMARK_PREFIX } from './wisdom'
 
 describe('daily sayings', () => {
@@ -19,16 +19,34 @@ describe('daily sayings', () => {
     expect(savedWisdom(values)[0]!.wisdom).toBe(second)
   })
   it('provides a complete alternating cycle with traceable quotes', () => {
-    expect(WORLD_QUOTES.length).toBeGreaterThanOrEqual(30)
-    expect(KOREAN_PROVERBS).toHaveLength(WORLD_QUOTES.length)
+    expect(WORLD_QUOTES).toHaveLength(90)
+    expect(WORLD_PROVERBS).toHaveLength(90)
+    expect(DAILY_WISDOM).toHaveLength(180)
+    expect(KOREAN_PROVERBS).toHaveLength(30)
+    expect(new Set(WORLD_QUOTES.map(item => item.author)).size).toBeGreaterThanOrEqual(14)
+    expect(new Set(WORLD_PROVERBS.map(item => item.author)).size).toBe(8)
     expect(new Set(DAILY_WISDOM.map(item => item.id)).size).toBe(DAILY_WISDOM.length)
     expect(new Set(DAILY_WISDOM.map(item => item.text)).size).toBe(DAILY_WISDOM.length)
-    for (const quote of WORLD_QUOTES) {
+    for (const quote of [...WORLD_QUOTES, ...WORLD_PROVERBS.filter(item => item.author !== '한국 속담')]) {
       expect(quote.original?.trim()).toBeTruthy()
       expect(quote.author.trim()).toBeTruthy()
       expect(quote.source.trim()).toBeTruthy()
       expect(new URL(quote.sourceUrl!).protocol).toBe('https:')
     }
+  })
+
+  it('keeps all entries when collections have different lengths, including empty collections', () => {
+    const [first, second, third] = WORLD_QUOTES
+    const [proverb] = WORLD_PROVERBS
+    expect(interleaveWisdom([first!, second!, third!], [proverb!])).toEqual([first, proverb, second, third])
+    expect(interleaveWisdom([], [first!])).toEqual([first])
+    expect(interleaveWisdom()).toEqual([])
+  })
+
+  it('preserves bookmarks from the original collection alongside newly added sayings', () => {
+    const ids = ['confucius-learning', 'tagore-movement', 'proverb-first-step', 'proverb-sincerity', 'bronte-free-will', 'proverb-da-flowers']
+    const values = Object.fromEntries(ids.map((id, index) => [WISDOM_BOOKMARK_PREFIX + id, index]))
+    expect(savedWisdom(values).map(item => item.wisdom.id)).toEqual([...ids].reverse())
   })
 
   it('keeps the saying all day and changes exactly at local midnight', () => {

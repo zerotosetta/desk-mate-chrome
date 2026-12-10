@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
-import { WORLD_QUOTES, KOREAN_PROVERBS } from '../src/data/wisdom.ts'
-const DAILY_WISDOM = WORLD_QUOTES.flatMap((quote, index) => [quote, KOREAN_PROVERBS[index]!])
+import { interleaveWisdom, WORLD_QUOTES, WORLD_PROVERBS } from '../src/data/wisdom.ts'
+const DAILY_WISDOM = interleaveWisdom(WORLD_QUOTES, WORLD_PROVERBS)
 
 test.use({ timezoneId: 'Asia/Seoul' })
 test.beforeEach(async ({ context }) => {

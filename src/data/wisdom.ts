@@ -1,3 +1,6 @@
+import { ADDITIONAL_WORLD_QUOTES } from './wisdom-quotes.ts'
+import { INTERNATIONAL_PROVERBS } from './wisdom-proverbs.ts'
+
 export interface Wisdom {
   id: string
   kind: 'quote' | 'proverb'
@@ -16,7 +19,7 @@ const epictetus = 'https://classics.mit.edu/Epictetus/epicench.html'
 const meditations = 'https://classics.mit.edu/Antoninus/meditations.'
 const tagore = 'https://en.wikisource.org/wiki/Stray_Birds'
 
-export const WORLD_QUOTES: readonly Wisdom[] = [
+const ORIGINAL_WORLD_QUOTES: readonly Wisdom[] = [
   { id: 'confucius-learning', kind: 'quote', text: '배우고 때때로 익히니, 또한 기쁘지 않은가.', author: '공자', source: '논어 · 학이 1', sourceUrl: analects + 'I', original: '學而時習之，不亦說乎。' },
   { id: 'emerson-peace', kind: 'quote', text: '내게 평온을 가져다줄 수 있는 사람은 나 자신이다.', author: '랠프 월도 에머슨', source: '자기 신뢰 · 마지막 문단', sourceUrl: emerson, original: 'Nothing can bring you peace but yourself.' },
   { id: 'epictetus-control', kind: 'quote', text: '우리에게 달린 일이 있고, 달려 있지 않은 일도 있다.', author: '에픽테토스', source: '엥케이리디온 · 1절', sourceUrl: epictetus, original: 'Some things are in our control and others not.' },
@@ -82,3 +85,16 @@ export const KOREAN_PROVERBS: readonly Wisdom[] = [
   ['empty-cart', '빈 수레가 요란하다.'],
   ['sincerity', '지성이면 감천이다.'],
 ].map(([id, text]) => ({ id: `proverb-${id}`, kind: 'proverb', text: text!, author: '한국 속담', source: '전승 속담' }))
+
+// Keep every entry when collections grow at different rates. IDs remain stable
+// for saved bookmarks; fresh and existing entries share the daily rotation.
+export function interleaveWisdom(...collections: readonly (readonly Wisdom[])[]): Wisdom[] {
+  const length = Math.max(0, ...collections.map(collection => collection.length))
+  return Array.from({ length }, (_, index) => collections.flatMap(collection => {
+    const item = collection[index]
+    return item ? [item] : []
+  })).flat()
+}
+
+export const WORLD_QUOTES: readonly Wisdom[] = interleaveWisdom(ORIGINAL_WORLD_QUOTES, ADDITIONAL_WORLD_QUOTES)
+export const WORLD_PROVERBS: readonly Wisdom[] = interleaveWisdom(KOREAN_PROVERBS, INTERNATIONAL_PROVERBS)

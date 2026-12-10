@@ -1,8 +1,10 @@
+import { COMMON_HANJA } from './hanja-common.ts'
+
 export interface HanjaExample {
   word: string
   hanja: string
   meaning: string
-  dictionaryId: number
+  dictionaryId?: number
 }
 export interface Hanja {
   character: string
@@ -12,9 +14,9 @@ export interface Hanja {
   example: HanjaExample
 }
 
-// Readings and word spellings checked against the National Institute of Korean
-// Language's Basic Korean Dictionary. Explanations below are project-written;
-// source entry IDs remain attached to every example. See DAILY_HANJA_SOURCES.txt.
+// Original word pairs checked against the National Institute of Korean
+// Language's Basic Korean Dictionary. Explanations are project-written.
+// Expanded vocabulary uses exact entry IDs or search links; see DAILY_HANJA_SOURCES.txt.
 const examples = {
   learning: { word: '학문', hanja: '學問', meaning: '한 분야를 깊이 공부하고 쌓아 가는 지식.', dictionaryId: 84269 },
   reading: { word: '독서', hanja: '讀書', meaning: '책 속의 글을 읽는 일.', dictionaryId: 48896 },
@@ -64,8 +66,11 @@ export const DAILY_HANJA: readonly Hanja[] = [
   { character: '進', meaning: '나아갈', reading: '진', description: '앞으로 움직이거나 발전한다는 뜻이에요.', example: examples.progress },
   { character: '時', meaning: '때', reading: '시', description: '어떤 일이 일어나는 때를 가리켜요.', example: examples.time },
   { character: '間', meaning: '사이', reading: '간', description: '두 곳의 사이, 또는 그동안의 틈을 나타내요.', example: examples.time },
+  ...COMMON_HANJA,
 ]
 
 export function hanjaDictionaryUrl(example: HanjaExample): string {
-  return `https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=${example.dictionaryId}`
+  return example.dictionaryId
+    ? `https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=${example.dictionaryId}`
+    : `https://krdict.korean.go.kr/kor/dicMarinerSearch/search?mainSearchWord=${encodeURIComponent(example.word)}`
 }
