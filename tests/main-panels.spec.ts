@@ -77,7 +77,8 @@ test('auto content grows and shrinks with its successors; fixed panels scroll at
   const fixed = (await notes.boundingBox())!.height
   await body.fill('내용이 많아도 고정 높이\n'.repeat(65))
   expect((await notes.boundingBox())!.height).toBe(fixed)
-  await expect(notes.locator('.direct-panel-content')).toHaveCSS('overflow-y', 'auto')
+  await expect(body).toHaveCSS('overflow-y', 'auto')
+  await expect(notes.locator('.direct-panel-content')).toHaveCSS('overflow-y', 'hidden')
   await page.getByRole('combobox', { name: '메모 높이 방식', exact: true }).selectOption('auto'); await idle(page)
   await expect.poll(async () => (await notes.boundingBox())!.height).toBeGreaterThan(fixed + 800)
   await page.reload()

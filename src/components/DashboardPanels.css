@@ -13,16 +13,26 @@
 .direct-panel-toolbar option { background: var(--surface, #fdfefb); color: var(--ink); }
 .direct-panel-content { display: flow-root; min-width: 0; }
 .direct-panel[data-height-mode="auto"] > .direct-panel-content { flex: 0 0 auto; overflow: visible; }
-.direct-panel[data-height-mode="fixed"] > .direct-panel-content { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: thin; overscroll-behavior: contain; padding-right: 3px; }
-.direct-panel[data-height-mode="fixed"] > .direct-panel-content > section { display: flex; flex-direction: column; min-height: 100%; }
-.direct-panel[data-height-mode="fixed"] .section-heading { flex-shrink: 0; }
-.direct-panel[data-height-mode="fixed"] :is(.personal-card, .note-paper, .news-card) { flex: 1 0 auto; }
-.direct-panel[data-height-mode="fixed"] .news-card { display: flex; flex-direction: column; }
-.direct-panel[data-height-mode="fixed"] .news-footer { margin-top: auto; }
+.direct-panel[data-height-mode="fixed"] > .direct-panel-content { flex: 1 1 0; min-height: 0; max-width: 100%; overflow: hidden; }
+/* Every flex ancestor must be allowed to shrink. The section/card can scroll as a
+   fallback when a panel is too short to fit even its controls; content never escapes. */
+.direct-panel[data-height-mode="fixed"] > .direct-panel-content > section { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; overflow: auto; scrollbar-width: thin; }
+.direct-panel[data-height-mode="fixed"] :is(.section-heading, .note-save-state) { flex: 0 0 auto; }
+.direct-panel[data-height-mode="fixed"] :is(.personal-card, .note-paper, .news-card) { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; min-width: 0; max-width: 100%; overflow: auto; scrollbar-width: thin; }
+.direct-panel[data-height-mode="fixed"] :is(.personal-card, .note-paper, .news-card) > :not(.panel-scroll-region, .note-body) { flex: 0 0 auto; }
+.direct-panel[data-height-mode="fixed"] .panel-scroll-region { flex: 1 1 0; min-height: 48px; min-width: 0; max-height: none; overflow: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.direct-panel[data-height-mode="fixed"] .panel-scroll-region:focus-visible { outline-offset: -3px; }
+.direct-panel[data-height-mode="fixed"] .todo-list { align-content: start; }
+.direct-panel[data-height-mode="fixed"] .folder-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.direct-panel[data-height-mode="fixed"] .folder-tabs > button { flex-shrink: 0; }
+.direct-panel[data-height-mode="fixed"] .note-body { flex: 1 1 0; height: 0; min-height: 64px; resize: none; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.direct-panel[data-height-mode="fixed"] .empty-note { justify-content: start; }
+.direct-panel[data-height-mode="fixed"] .hanja-card-top { padding-bottom: 8px; }
+.direct-panel[data-height-mode="fixed"] .hanja-footer { padding-top: 12px; }
 .direct-panel.widget-search[data-height-mode="fixed"][data-panel-height="1"] .google-search { padding: 0 6px 0 10px; }
 .direct-panel.widget-search[data-height-mode="fixed"][data-panel-height="1"] .google-search button { width: 28px; height: 28px; }
 .direct-panel.widget-search[data-height-mode="fixed"][data-panel-height="1"] .google-search input { padding-block: 3px; }
-.direct-panel .todo-list, .direct-panel .dday-list { max-height: none; overflow-y: visible; }
+.direct-panel[data-height-mode="auto"] :is(.todo-list, .dday-list) { max-height: none; overflow-y: visible; }
 .direct-panel[data-height-mode="auto"] .note-body { flex: none; resize: none; overflow-y: hidden; }
 .direct-panel-resize { position: absolute; right: -4px; bottom: -5px; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 9px; color: var(--muted); background: var(--surface, #fdfefb); cursor: nwse-resize; touch-action: none; z-index: 2; }
 .direct-panel-resize:hover, .direct-panel-resize:focus-visible { color: var(--ink); border-color: var(--ink); }
