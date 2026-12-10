@@ -1,5 +1,5 @@
 import { groupSidebarWidgets } from './personalization'
-import type { PanelPlacement, WidgetConfig, WidgetId, WidgetWidth } from '../types'
+import type { PanelHeightMode, PanelPlacement, WidgetConfig, WidgetId, WidgetWidth } from '../types'
 
 export type GridPanel = WidgetConfig & { placement: PanelPlacement }
 export const PANEL_HEIGHTS: Record<WidgetId, number> = { search: 1, shortcuts: 3, tasks: 3, news: 9, dday: 3, hanja: 5, notes: 6 }
@@ -32,7 +32,7 @@ function firstSpace(panel: GridPanel, placed: GridPanel[]): GridPanel {
 
 // Legacy layouts keep their adjacent sidebar stack when first opened in the grid.
 export function panelGrid(layout: WidgetConfig[]): GridPanel[] {
-  const result = layout.map(item => ({ ...item, placement: { column: 0, row: 0, height: PANEL_HEIGHTS[item.id], ...item.placement } }))
+  const result = layout.map(item => ({ ...item, heightMode: item.heightMode ?? (item.placement ? 'fixed' as const : 'auto' as const), placement: { column: 0, row: 0, height: PANEL_HEIGHTS[item.id], ...item.placement } }))
   const visible = result.filter(item => item.visible)
   const placed: GridPanel[] = []
   if (layout.some(item => item.visible && item.placement)) {
@@ -53,17 +53,17 @@ export function panelGrid(layout: WidgetConfig[]): GridPanel[] {
 }
 
 // Keep the moved panel under the pointer and shift overlapping panels downward.
-export function placePanel(layout: WidgetConfig[], id: WidgetId, patch: Partial<PanelPlacement> & { width?: WidgetWidth }): GridPanel[] {
+export function placePanel(layout: WidgetConfig[], id: WidgetId, patch: Partial<PanelPlacement> & { width?: WidgetWidth; heightMode?: PanelHeightMode }): GridPanel[] {
   const grid = panelGrid(layout)
   const current = grid.find(item => item.id === id && item.visible)
   if (!current) return grid
   const width = patch.width ?? current.width
-  const desired = { ...current, width, placement: {
+  const desired = { ...current, width, heightMode: patch.heightMode ?? current.heightMode, placement: {
     column: clamp(Math.round((patch.column ?? current.placement.column) / 2) * 2, 0, 12 - width),
     row: clamp(Math.round(patch.row ?? current.placement.row), 0, 80),
     height: clamp(Math.round(patch.height ?? current.placement.height), 1, 14),
   } }
-  const placed = [desired]
+  const placed: GridPanel[] = [desired]
   for (const item of grid.filter(item => item.visible && item.id !== id).sort((a, b) => a.placement.row - b.placement.row || a.placement.column - b.placement.column)) placed.push(vacant(item, placed))
   return grid.map(item => placed.find(other => other.id === item.id) ?? item)
 }

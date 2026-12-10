@@ -52,7 +52,8 @@ export interface NewsPreferences { interests: string[]; excludedKeywords: string
 export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'hanja' | 'dday'
 export type WidgetWidth = 4 | 6 | 8 | 12
 export interface PanelPlacement { column: number; row: number; height: number }
-export interface WidgetConfig { id: WidgetId; visible: boolean; width: WidgetWidth; placement?: PanelPlacement }
+export type PanelHeightMode = 'auto' | 'fixed'
+export interface WidgetConfig { id: WidgetId; visible: boolean; width: WidgetWidth; placement?: PanelPlacement; heightMode?: PanelHeightMode }
 export type ThemeFont = 'system' | 'batang' | 'dodum' | 'cinzel'
 export type ThemePattern = 'stars' | 'leaves' | 'runes' | 'scales' | 'honeycomb'
 export interface ThemeDesign {

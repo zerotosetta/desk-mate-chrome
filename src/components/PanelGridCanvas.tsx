@@ -54,7 +54,7 @@ export function PanelGridCanvas({ layout, compact = false, selected, onSelect, o
     setGhost({ ...geometry, id: active.id })
   }
   function finish() {
-    if (drag.current && candidate.current) onChange?.(placePanel(drag.current.layout, drag.current.id, candidate.current))
+    if (drag.current && candidate.current) onChange?.(placePanel(drag.current.layout, drag.current.id, drag.current.kind === 'resize' ? { ...candidate.current, heightMode: 'fixed' } : { column: candidate.current.column, row: candidate.current.row }))
     drag.current = null; candidate.current = null; setGhost(null)
   }
   function cancel() { drag.current = null; candidate.current = null; setGhost(null) }
@@ -71,7 +71,7 @@ export function PanelGridCanvas({ layout, compact = false, selected, onSelect, o
         <button type="button" className="panel-grid-resize" aria-label={`${WIDGET_NAMES[panel.id]} 크기 조절`} title="끌어서 크기 조절 · 방향키로도 조절할 수 있어요" onPointerDown={event => begin(event, panel, 'resize')} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel} onKeyDown={event => {
           if (!event.key.startsWith('Arrow') || !onChange) return
           event.preventDefault(); onSelect?.(panel.id)
-          if (event.key === 'ArrowUp' || event.key === 'ArrowDown') onChange(placePanel(layout, panel.id, { height: panel.placement.height + (event.key === 'ArrowDown' ? 1 : -1) }))
+          if (event.key === 'ArrowUp' || event.key === 'ArrowDown') onChange(placePanel(layout, panel.id, { height: panel.placement.height + (event.key === 'ArrowDown' ? 1 : -1), heightMode: 'fixed' }))
           else { const index = GRID_WIDTHS.indexOf(panel.width); const width = GRID_WIDTHS[index + (event.key === 'ArrowRight' ? 1 : -1)]; if (width) onChange(placePanel(layout, panel.id, { width })) }
         }}><ArrowDownRight size={15} /></button>
       </>}

@@ -8,22 +8,13 @@ import { WeatherButton, WeatherDialog } from './components/WeatherControl'
 import type { WeatherEffect } from './lib/weather'
 import { Hero } from './components/Hero'
 import { WisdomBookmarksDialog } from './components/WisdomBookmarksDialog'
-import { GoogleSearch } from './components/GoogleSearch'
 import { GoogleToolbar } from './components/GoogleToolbar'
-import { NewsPanel } from './components/NewsPanel'
-import { NotesPanel } from './components/NotesPanel'
+import { DashboardPanels } from './components/DashboardPanels'
 import { CustomizeDialog } from './components/CustomizeDialog'
 import { FeedsDialog } from './components/FeedsDialog'
-import { ShortcutsPanel } from './components/ShortcutsPanel'
-import { TodosPanel } from './components/TodosPanel'
 import { LayoutDialog } from './components/LayoutDialog'
 import { ThemeDialog } from './components/ThemeDialog'
-import { HanjaPanel } from './components/HanjaPanel'
-import { DDayPanel } from './components/DDayPanel'
 import { CalendarOverlay } from './components/CalendarOverlay'
-import { groupSidebarWidgets } from './lib/personalization'
-import { gridReadingOrder, panelGrid } from './lib/panelGrid'
-import type { WidgetConfig } from './types'
 import { themeBackdropStyle, themeStyle } from './lib/themes'
 import '@fontsource/gowun-batang/400.css'
 import '@fontsource/gowun-batang/700.css'
@@ -37,13 +28,12 @@ import './components/CalendarOverlay.css'
 import './components/Weather.css'
 import './components/WisdomBookmarks.css'
 import './PanelReadability.css'
+import './components/DashboardPanels.css'
 
 export default function App() {
   const workspace = useWorkspace()
   const [dialog, setDialog] = useState<'customize' | 'feeds' | 'layout' | 'themes' | 'weather' | 'wisdom' | null>(null)
   const [layoutStep, setLayoutStep] = useState(0)
-  const placedLayout = workspace.layout.some(item => item.placement)
-  const visiblePanels = workspace.layout.filter(item => item.visible)
   const openLayout = (step: number) => { setLayoutStep(step); setDialog('layout') }
   const weather = useWeather(workspace.weatherPreferences, workspace.ready)
   const [weatherPreview, setWeatherPreview] = useState<WeatherEffect | null>(null)
@@ -59,15 +49,6 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [dialog])
-  const renderWidget = (widget: WidgetConfig) => <div key={widget.id} className={`widget widget-${widget.id}`} data-widget={widget.id} hidden={!widget.visible} style={placedLayout && widget.placement ? { gridColumn: `${widget.placement.column + 1} / span ${widget.width}`, gridRow: `${widget.placement.row + 1} / span ${widget.placement.height}` } : { gridColumn: `span ${widget.width}` }}>
-    {widget.id === 'search' && <GoogleSearch hidden={false} />}
-    {widget.id === 'shortcuts' && <ShortcutsPanel workspace={workspace} />}
-    {widget.id === 'tasks' && <TodosPanel workspace={workspace} />}
-    {widget.id === 'news' && <NewsPanel workspace={workspace} onManage={() => setDialog('feeds')} />}
-    {widget.id === 'notes' && <NotesPanel workspace={workspace} />}
-    {widget.id === 'hanja' && <HanjaPanel />}
-    {widget.id === 'dday' && <DDayPanel workspace={workspace} />}
-  </div>
   return <div className={`app theme-${workspace.settings.accent} ${workspace.activeTheme ? 'theme-set' : ''} ${focused ? 'focus-mode' : ''} ${workspace.settings.clearPanels ? 'clear-panels' : ''}`} style={workspace.activeTheme ? themeStyle(workspace.activeTheme.design) : undefined} data-theme-id={workspace.activeTheme?.id}>
     {workspace.activeTheme && <div className="theme-page-backdrop" aria-hidden="true" style={themeBackdropStyle(workspace.activeTheme.design, workspace.themeAssets)} />}
     <WeatherEffects effect={dialog === 'weather' && weatherPreview ? weatherPreview : weather.effect} intensity={workspace.weatherPreferences.intensity} />
@@ -84,11 +65,7 @@ export default function App() {
       {(workspace.saveError || workspace.loadError) && <div className="storage-error" role="alert"><CircleAlert size={17} /><span>{workspace.loadError ? '저장된 데이터를 불러오지 못했어요. 페이지를 다시 열어 주세요.' : '변경 내용을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.'}</span><button onClick={workspace.loadError ? () => window.location.reload() : workspace.retry}>다시 시도</button></div>}
       <main id="main">
         <Hero settings={workspace.settings} customImage={workspace.customImage} ready={workspace.ready} theme={workspace.activeTheme} themeAssets={workspace.themeAssets} onCustomize={() => setDialog(workspace.activeTheme ? 'themes' : 'customize')} calendar={<CalendarOverlay workspace={workspace} />} savedWisdomIds={new Set(workspace.wisdomBookmarks.map(({ wisdom }) => wisdom.id))} onBookmarkWisdom={id => void workspace.toggleWisdomBookmark(id)} onOpenWisdomBookmarks={() => setDialog('wisdom')} />
-        <div className={`dashboard widget-grid ${placedLayout ? 'placed-grid' : ''}`} hidden={focused} style={{ '--panel-title-step': `${panelText.title}px`, '--panel-body-step': `${panelText.body}px`, '--panel-caption-step': `${panelText.caption}px` } as CSSProperties}>
-          {placedLayout ? gridReadingOrder(panelGrid(workspace.layout)).filter(item => item.visible).map(renderWidget) : groupSidebarWidgets(visiblePanels).map(group => group.length === 1 ? renderWidget(group[0]!) :
-            <div className="widget-stack" key={group.map(widget => widget.id).join('-')} hidden={group.every(widget => !widget.visible)}>{group.map(renderWidget)}</div>)}
-          {!visiblePanels.length && <div className="dashboard-empty"><p>필요한 패널을 더해 나만의 새 탭을 만들어보세요.</p><button className="secondary-button" disabled={!workspace.ready} onClick={() => openLayout(1)}><Plus size={15} />첫 패널 추가</button></div>}
-        </div>
+        <DashboardPanels workspace={workspace} hidden={focused} style={{ '--panel-title-step': `${panelText.title}px`, '--panel-body-step': `${panelText.body}px`, '--panel-caption-step': `${panelText.caption}px` } as CSSProperties} onManage={() => setDialog('feeds')} onAdd={() => openLayout(1)} />
       </main>
       <footer className="page-footer"><span><Leaf size={13} strokeWidth={1.5} />잠깐의 여백이, 새로운 시작이 되도록.</span><a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><span>YOUR SPACE. YOUR PACE.</span></footer>
     </div>

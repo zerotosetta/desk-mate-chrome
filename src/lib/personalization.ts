@@ -35,7 +35,7 @@ export function parseLayout(value: unknown): WidgetConfig[] {
     const placement = p && Number.isInteger(p.column) && p.column >= 0 && p.column <= 12 - width && p.column % 2 === 0 &&
       Number.isInteger(p.row) && p.row >= 0 && p.row <= 200 && Number.isInteger(p.height) && p.height >= 1 && p.height <= 14
       ? { column: p.column, row: p.row, height: p.height } : undefined
-    result.push({ id: fallback.id, visible: typeof item.visible === 'boolean' ? item.visible : true, width, ...(placement ? { placement } : {}) })
+    result.push({ id: fallback.id, visible: typeof item.visible === 'boolean' ? item.visible : true, width, ...(placement ? { placement } : {}), ...(item.heightMode === 'auto' || item.heightMode === 'fixed' ? { heightMode: item.heightMode } : {}) })
   }
   for (const widget of DEFAULT_LAYOUT) {
     if (result.some(item => item.id === widget.id)) continue
