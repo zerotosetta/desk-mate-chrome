@@ -4,12 +4,16 @@ import type { Workspace } from '../hooks/useWorkspace'
 import { useLocalDay } from '../hooks/useLocalDay'
 import { dateKey, dateLabel } from '../lib/calendar'
 import { calendarDDays, dDayColors, dDayDescription, dDayLabel, daysUntil } from '../lib/dday'
+import { AmountDialog } from './GoalActions'
 import { EventDialog } from './EventDialog'
 import './DDayPanel.css'
 
 export function DDayPanel({ workspace }: { workspace: Workspace }) {
   const today = dateKey(useLocalDay())
   const [opened, setOpened] = useState<{ date: string; eventId?: string } | null>(null)
+  const [amountId, setAmountId] = useState('')
+  const amountEvent = workspace.events.find(event => event.id === amountId)
+  const amountGoal = workspace.goals.find(goal => goal.id === amountEvent?.goalLink?.goalId)
   const [saving, setSaving] = useState(false)
   const items = calendarDDays(workspace.events, today)
   const hasCompleted = workspace.events.some(event => event.showDDay === true && event.completedAt != null)
@@ -17,6 +21,11 @@ export function DDayPanel({ workspace }: { workspace: Workspace }) {
   const surface = workspace.activeTheme?.design.surfaceColor ?? (workspace.settings.clearPanels ? '#ffffff' : '#fdfefb')
   async function complete(id: string, checked: boolean) {
     if (saving) return
+    const event = workspace.events.find(item => item.id === id)
+    if (checked && workspace.goals.some(goal => goal.id === event?.goalLink?.goalId && goal.kind === 'amount')) {
+      setAmountId(id)
+      return
+    }
     setSaving(true)
     try { await workspace.setEventCompleted(id, checked) } finally { setSaving(false) }
   }
@@ -34,6 +43,7 @@ export function DDayPanel({ workspace }: { workspace: Workspace }) {
         </li>
       })}</ul> : <div className="dday-empty panel-scroll-region"><CalendarHeart size={28} strokeWidth={1.3} /><p>{workspace.ready ? hasCompleted ? '진행 중인 D-day가 없어요.' : '캘린더 일정에서 D-day 표시를 체크해 주세요.' : '기억할 날을 불러오는 중이에요.'}</p><span>{hasCompleted ? '완료한 일정과 코멘트는 캘린더에 남아 있어요.' : '체크한 일정의 날짜가 이곳에 함께 표시돼요.'}</span></div>}
     </div>
+    {amountEvent && amountGoal && <AmountDialog workspace={workspace} event={amountEvent} goal={amountGoal} onClose={() => setAmountId('')} />}
     {opened && <EventDialog initialDate={opened.date} initialEventId={opened.eventId} startNew={false} workspace={workspace} onClose={() => setOpened(null)} />}
   </section>
 }

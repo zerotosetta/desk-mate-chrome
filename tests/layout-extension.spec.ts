@@ -10,6 +10,8 @@ test('grid persists offline in Chrome storage, synchronizes tabs, supports dark 
     const page = await context.newPage(), errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto('chrome://newtab/')
+    await expect(page.getByRole('button', { name: '목표 추가', exact: true })).toBeEnabled()
+    await expect(page.getByRole('button', { name: '시간표 일정 추가', exact: true })).toBeEnabled()
     await mkdir('artifacts/main-panels', { recursive: true })
     await page.screenshot({ path: 'artifacts/main-panels/default.png', fullPage: true })
     await page.getByRole('button', { name: '첫 메모 쓰기', exact: true }).click()
@@ -22,7 +24,7 @@ test('grid persists offline in Chrome storage, synchronizes tabs, supports dark 
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(second.locator('.dashboard')).toHaveClass(/placed-grid/)
     const layout = await page.evaluate(async () => (await chrome.storage.local.get('teum:layout'))['teum:layout'])
-    expect(layout).toHaveLength(7)
+    expect(layout).toHaveLength(9)
     if (!Array.isArray(layout)) throw new Error('Expected a persisted panel layout')
     expect(layout.filter((item: { visible: boolean }) => item.visible)).toHaveLength(5)
     expect(layout.every((item: { placement?: unknown }) => item.placement)).toBe(true)

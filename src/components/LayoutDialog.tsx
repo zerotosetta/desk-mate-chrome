@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, CalendarClock, Check, CheckSquare, LayoutGrid, Link, Monitor, Newspaper, NotebookPen, Plus, RotateCcw, Search, Smartphone, Undo2, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, CalendarClock, Check, CheckSquare, Clock, Flag, LayoutGrid, Link, Monitor, Newspaper, NotebookPen, Plus, RotateCcw, Search, Smartphone, Undo2, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Dialog } from './Dialog'
 import { PanelGridCanvas } from './PanelGridCanvas'
@@ -12,7 +12,7 @@ import type { Workspace } from '../hooks/useWorkspace'
 import type { PanelHeightMode, WidgetId, WidgetWidth } from '../types'
 import './LayoutDialog.css'
 
-const ICONS: Record<WidgetId, LucideIcon> = { search: Search, shortcuts: Link, tasks: CheckSquare, news: Newspaper, dday: CalendarClock, hanja: BookOpen, notes: NotebookPen }
+const ICONS: Record<WidgetId, LucideIcon> = { search: Search, shortcuts: Link, tasks: CheckSquare, goals: Flag, timetable: Clock, news: Newspaper, dday: CalendarClock, hanja: BookOpen, notes: NotebookPen }
 const STEPS = ['시작 배치', '패널 고르기', '격자에 배치']
 
 function MobileOrder({ panels }: { panels: GridPanel[] }) {

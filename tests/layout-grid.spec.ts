@@ -116,7 +116,7 @@ test('wizard fits mobile in every step and returns keyboard focus', async ({ pag
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (name === '패널 고르기') {
       await page.getByRole('button', { name: '좁은 화면 미리보기', exact: true }).click()
-      await expect(page.getByRole('list', { name: '좁은 화면 패널 순서' }).locator('li')).toHaveCount(7)
+      await expect(page.getByRole('list', { name: '좁은 화면 패널 순서' }).locator('li')).toHaveCount(9)
     }
   }
   await page.getByRole('button', { name: 'Google 검색 격자 패널', exact: true }).click()

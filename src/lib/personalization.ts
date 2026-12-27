@@ -1,9 +1,11 @@
 import type { Article, ArtId, NewsPreferences, Shortcut, ShortcutFolder, Todo, WidgetConfig, WidgetId } from '../types'
 
-export const WIDGET_NAMES: Record<WidgetId, string> = { search: 'Google 검색', shortcuts: '사이트 바로가기', tasks: '오늘의 할 일', news: '뉴스', notes: '메모', hanja: '오늘의 한자', dday: 'D-day' }
+export const WIDGET_NAMES: Record<WidgetId, string> = { search: 'Google 검색', shortcuts: '사이트 바로가기', tasks: '오늘의 할 일', news: '뉴스', notes: '메모', hanja: '오늘의 한자', dday: 'D-day', goals: '올해의 목표', timetable: '원형 시간표' }
 export const DEFAULT_LAYOUT: WidgetConfig[] = [
   { id: 'search', visible: true, width: 12 }, { id: 'shortcuts', visible: true, width: 8 },
-  { id: 'tasks', visible: true, width: 4 }, { id: 'news', visible: true, width: 8 },
+  { id: 'tasks', visible: true, width: 4 },
+  { id: 'goals', visible: true, width: 6 }, { id: 'timetable', visible: true, width: 6 },
+  { id: 'news', visible: true, width: 8 },
   { id: 'dday', visible: true, width: 4 }, { id: 'hanja', visible: true, width: 4 }, { id: 'notes', visible: true, width: 4 },
 ]
 export const DEFAULT_NEWS: NewsPreferences = { interests: [], excludedKeywords: [], excludedSources: [], hideRead: false }
@@ -37,8 +39,13 @@ export function parseLayout(value: unknown): WidgetConfig[] {
       ? { column: p.column, row: p.row, height: p.height } : undefined
     result.push({ id: fallback.id, visible: typeof item.visible === 'boolean' ? item.visible : true, width, ...(placement ? { placement } : {}), ...(item.heightMode === 'auto' || item.heightMode === 'fixed' ? { heightMode: item.heightMode } : {}) })
   }
+  const emptyLayout = result.length > 0 && result.every(item => !item.visible)
   for (const widget of DEFAULT_LAYOUT) {
     if (result.some(item => item.id === widget.id)) continue
+    if (emptyLayout && (widget.id === 'goals' || widget.id === 'timetable')) {
+      result.push({ ...widget, visible: false })
+      continue
+    }
     // Insert new sidebar cards without resetting existing visibility, order or widths.
     const sidebarIndex = widget.id === 'dday' ? result.findIndex(item => item.id === 'hanja' || item.id === 'notes') :
       widget.id === 'hanja' ? result.findIndex(item => item.id === 'notes') : -1

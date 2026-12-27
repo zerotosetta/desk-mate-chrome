@@ -6,7 +6,7 @@ import { LAYOUT_PRESETS, presetLayout } from './layoutWizard'
 
 function valid(layout: GridPanel[]) {
   const visible = layout.filter(item => item.visible)
-  expect(new Set(layout.map(item => item.id)).size).toBe(7)
+  expect(new Set(layout.map(item => item.id)).size).toBe(DEFAULT_LAYOUT.length)
   for (const item of visible) {
     expect(item.placement.column % 2).toBe(0)
     expect(item.placement.column).toBeGreaterThanOrEqual(0)
@@ -48,7 +48,7 @@ describe('panel grid placement', () => {
       let grid = panelGrid(presetLayout(preset.id, DEFAULT_LAYOUT))
       for (const panel of DEFAULT_LAYOUT) grid = addGridPanel(grid, panel.id)
       for (let i = 0; i < 40; i++) {
-        grid = placePanel(grid, DEFAULT_LAYOUT[i % 7]!.id, { column: (i * 7) % 20 - 4, row: i % 6 - 2, height: i % 20 - 3, width: [4, 6, 8, 12][i % 4] as 4 | 6 | 8 | 12 })
+        grid = placePanel(grid, DEFAULT_LAYOUT[i % DEFAULT_LAYOUT.length]!.id, { column: (i * 7) % 20 - 4, row: i % 6 - 2, height: i % 20 - 3, width: [4, 6, 8, 12][i % 4] as 4 | 6 | 8 | 12 })
         valid(grid)
       }
       expect(panelGrid(parseLayout(grid))).toEqual(grid)
@@ -62,7 +62,7 @@ describe('panel grid placement', () => {
     expect(parseLayout(layout)).toEqual(layout)
     const grid = placePanel(panelGrid(DEFAULT_LAYOUT), 'notes', { column: 0, row: 0 })
     expect(gridReadingOrder(grid)[0]?.id).toBe('notes')
-    expect(gridReadingOrder(grid).map(item => item.id)).toHaveLength(7)
+    expect(gridReadingOrder(grid).map(item => item.id)).toHaveLength(DEFAULT_LAYOUT.length)
     const overlapping = panelGrid(DEFAULT_LAYOUT.map(item => ({ ...item, width: 12, placement: { column: 0, row: 200, height: 14 } })))
     valid(overlapping)
     expect(panelGrid(parseLayout(overlapping))).toEqual(overlapping)

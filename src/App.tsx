@@ -29,6 +29,7 @@ import './components/Weather.css'
 import './components/WisdomBookmarks.css'
 import './PanelReadability.css'
 import './components/DashboardPanels.css'
+import './components/Planner.css'
 
 export default function App() {
   const workspace = useWorkspace()

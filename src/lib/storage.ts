@@ -27,6 +27,34 @@ export const storage = {
     if (isExtension()) await chrome.storage.local.set({ [PREFIX + key]: value })
     else localStorage.setItem(PREFIX + key, JSON.stringify(value))
   },
+  async apply(changes: StorageChanges): Promise<void> {
+    const entries = Object.entries(changes)
+    if (!isExtension()) {
+      // Chrome commits a multi-key set at once. Keep the local preview consistent
+      // too if a quota error interrupts creation of a goal and its occurrences.
+      const previous = new Map<string, string | null>()
+      try {
+        for (const [key, value] of entries) {
+          const name = PREFIX + key
+          const old = localStorage.getItem(name)
+          if (value === undefined) localStorage.removeItem(name)
+          else localStorage.setItem(name, JSON.stringify(value))
+          previous.set(name, old)
+        }
+      } catch (error) {
+        for (const [name, old] of [...previous].reverse()) {
+          if (old == null) localStorage.removeItem(name)
+          else localStorage.setItem(name, old)
+        }
+        throw error
+      }
+      return
+    }
+    const updates = Object.fromEntries(entries.filter(([, v]) => v !== undefined).map(([key, v]) => [PREFIX + key, v]))
+    const removals = entries.filter(([, v]) => v === undefined).map(([key]) => PREFIX + key)
+    if (Object.keys(updates).length) await chrome.storage.local.set(updates)
+    if (removals.length) await chrome.storage.local.remove(removals)
+  },
   async remove(key: string): Promise<void> {
     if (isExtension()) await chrome.storage.local.remove(PREFIX + key)
     else localStorage.removeItem(PREFIX + key)

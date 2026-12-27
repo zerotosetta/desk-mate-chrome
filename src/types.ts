@@ -47,9 +47,25 @@ export interface Shortcut { id: string; title: string; url: string; folderId: st
 export interface ShortcutFolder { id: string; name: string; position: number }
 export interface Todo { id: string; text: string; pinned: boolean; createdAt: number; completedAt: number | null }
 export type EventColor = 'blue' | 'sage' | 'rose'
-export interface CalendarEvent { id: string; title: string; date: string; startTime: string | null; endTime: string | null; description: string; color: EventColor; updatedAt: number; showDDay?: boolean; completedAt?: number | null; comment?: string }
+export type GoalKind = 'once' | 'habit' | 'amount'
+export type GoalPeriod = 'day' | 'week' | 'month'
+export interface Goal {
+  id: string
+  title: string
+  year: number
+  kind: GoalKind
+  period: GoalPeriod
+  target: number
+  unit: string
+  due: string | null
+  finished: boolean
+  createdAt: number
+}
+export interface GoalLink { goalId: string; count: boolean; amount?: number; date?: string }
+export interface GoalLog { id: string; goalId: string; date: string; amount: number }
+export interface CalendarEvent { id: string; title: string; date: string; startTime: string | null; endTime: string | null; description: string; color: EventColor; updatedAt: number; showDDay?: boolean; completedAt?: number | null; comment?: string; goalLink?: GoalLink; seriesId?: string }
 export interface NewsPreferences { interests: string[]; excludedKeywords: string[]; excludedSources: string[]; hideRead: boolean }
-export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'hanja' | 'dday'
+export type WidgetId = 'search' | 'shortcuts' | 'tasks' | 'news' | 'notes' | 'hanja' | 'dday' | 'goals' | 'timetable'
 export type WidgetWidth = 4 | 6 | 8 | 12
 export interface PanelPlacement { column: number; row: number; height: number }
 export type PanelHeightMode = 'auto' | 'fixed'

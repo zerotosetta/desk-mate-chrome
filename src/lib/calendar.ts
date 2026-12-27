@@ -56,6 +56,10 @@ export function isCalendarEvent(value: unknown): value is CalendarEvent {
     (item.startTime === null || isTime(item.startTime)) &&
     (item.endTime === null || isTime(item.endTime) && isTime(item.startTime) && item.endTime > item.startTime) &&
     typeof item.description === 'string' && item.description.length <= 1000 && ['blue', 'sage', 'rose'].includes(item.color ?? '') &&
+    (item.seriesId === undefined || typeof item.seriesId === 'string' && item.seriesId.length > 0 && item.seriesId.length <= 100) &&
+    (item.goalLink === undefined || (!!item.goalLink && typeof item.goalLink.goalId === 'string' && item.goalLink.goalId.length > 0 && item.goalLink.goalId.length <= 100 &&
+      typeof item.goalLink.count === 'boolean' && (item.goalLink.date === undefined || isDateKey(item.goalLink.date)) &&
+      (item.goalLink.amount === undefined || Number.isFinite(item.goalLink.amount) && item.goalLink.amount > 0 && item.goalLink.amount <= 1e9))) &&
     (item.showDDay === undefined || typeof item.showDDay === 'boolean') &&
     (item.completedAt == null || typeof item.completedAt === 'number' && Number.isFinite(item.completedAt) && item.completedAt >= 0 && item.completedAt <= 8.64e15) &&
     (item.comment === undefined || typeof item.comment === 'string' && item.comment.length <= 1000) &&

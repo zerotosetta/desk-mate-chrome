@@ -2,7 +2,7 @@ import { groupSidebarWidgets } from './personalization'
 import type { PanelHeightMode, PanelPlacement, WidgetConfig, WidgetId, WidgetWidth } from '../types'
 
 export type GridPanel = WidgetConfig & { placement: PanelPlacement }
-export const PANEL_HEIGHTS: Record<WidgetId, number> = { search: 1, shortcuts: 3, tasks: 3, news: 9, dday: 3, hanja: 5, notes: 6 }
+export const PANEL_HEIGHTS: Record<WidgetId, number> = { search: 1, shortcuts: 3, tasks: 3, goals: 5, timetable: 5, news: 9, dday: 3, hanja: 5, notes: 6 }
 export const GRID_WIDTHS: WidgetWidth[] = [4, 6, 8, 12]
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 

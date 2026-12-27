@@ -5,6 +5,8 @@ export const PANEL_DESCRIPTIONS: Record<WidgetId, { description: string; categor
   search: { description: '새 탭에서 바로 시작하는 Google 검색', category: '도구' },
   shortcuts: { description: '자주 가는 사이트와 폴더를 가까이에', category: '도구' },
   tasks: { description: '오늘 할 일을 적고 하나씩 완료하기', category: '업무' },
+  goals: { description: '한 번의 도전부터 꾸준한 실천까지 기록하기', category: '업무' },
+  timetable: { description: '하루 일정을 원으로 보고 목표와 연결하기', category: '업무' },
   news: { description: '관심 있는 소식을 10개씩 모아보기', category: '정보' },
   dday: { description: '다가오는 일정과 남은 날짜 확인하기', category: '업무' },
   hanja: { description: '매일 한 글자와 다양한 예시 단어', category: '정보' },

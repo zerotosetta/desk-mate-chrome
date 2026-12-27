@@ -1,0 +1,160 @@
+.planner-panel, .planner-dialog {
+  --planner-contrast: var(--on-accent, #fff);
+  --planner-serif: var(--font-display, 'Gowun Batang', Georgia, serif);
+  --planner-muted: color-mix(in srgb, var(--ink) 76%, var(--surface, white));
+  --planner-line: color-mix(in srgb, var(--ink) 19%, var(--surface, white));
+  --planner-tint: color-mix(in srgb, var(--accent) 9%, var(--surface, #fdfefb));
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.planner-panel { container: planner / inline-size; font-size: calc(14px + var(--panel-body-step, 0px)); }
+.planner-panel .section-heading { align-items: center; margin-bottom: 14px; }
+.planner-panel .section-heading h2 { font: 700 calc(21px + var(--panel-title-step, 0px))/1.4 var(--planner-serif); }
+.planner-panel .section-heading .text-button { font-size: calc(13px + var(--panel-caption-step, 0px)); font-weight: 600; color: var(--accent); }
+.planner-card { border-color: var(--planner-line); padding: 0 clamp(12px, 3.6cqw, 24px); }
+.direct-panel[data-height-mode=auto] .planner-card { min-height: 496px; }
+.planner-panel :is(.primary-button, .secondary-button), .planner-dialog :is(.primary-button, .secondary-button) { font-size: calc(13px + var(--panel-caption-step, 0px)); padding: 9px 15px; font-weight: 600; }
+.planner-panel .primary-button, .planner-dialog .primary-button { color: var(--planner-contrast); }
+.planner-panel .icon-button { color: var(--planner-muted); }
+.planner-panel button { min-width: 0; }
+.goal-summary, .goal-summary label, .goal-item, .goal-main, .goal-line, .plan-date, .timetable-entry, .timetable-action, .timetable-action > div, .goal-symbol, .goal-quick, .planner-actions, .practice-entry, .practice-summary, .schedule-preview h3 { display: flex; align-items: center; }
+.goal-summary { flex-wrap: wrap; gap: 8px 22px; border-bottom: 1px solid var(--planner-line); padding: 13px 3px; justify-content: space-between; }
+.goal-summary label { position: relative; font: bold clamp(33px, 9cqw, 52px)/1.25 Georgia, serif; letter-spacing: -1.6px; gap: 13px; }
+.goal-summary select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.goal-summary label:focus-within { outline: 2px solid var(--accent); border-radius: 6px; }
+.goal-summary > span { font: 700 calc(16px + var(--panel-body-step, 0px))/1.5 var(--planner-serif); border-left: 1px solid var(--planner-line); padding-left: 4cqw; }
+.goal-summary b { color: var(--accent); }
+.planner-empty { min-height: 392px; padding: 20px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.planner-empty > svg { color: var(--accent); margin-bottom: 6px; }
+.planner-empty strong { font: 700 calc(18px + var(--panel-body-step, 0px))/1.45 var(--planner-serif); }
+.planner-empty p, .timetable-agenda > p, .timetable-action > span { font-size: calc(13px + var(--panel-caption-step, 0px)); color: var(--planner-muted); }
+.planner-empty button { margin-top: 10px; }
+.goal-list { padding: 4px 0; }
+.goal-item { gap: 6px; min-height: 98px; padding: 10px 4px; position: relative; }
+.goal-item + .goal-item { border-top: 1px solid var(--border); }
+.goal-item.is-selected::before { content: ''; position: absolute; inset: 4px -8px; background: var(--planner-tint); border-radius: 10px; pointer-events: none; }
+.goal-item > * { position: relative; }
+.goal-main { text-align: left; gap: clamp(10px, 2.6cqw, 18px); flex: 1; padding: 4px 0; }
+.goal-symbol { width: clamp(38px, 9cqw, 51px); aspect-ratio: 1; justify-content: center; flex: none; border-radius: 50%; color: #566582; background: #e5e9f4; }
+.goal-habit .goal-symbol { color: #506b36; background: #e1ebd4; }
+.goal-amount .goal-symbol { color: #4b747e; background: #dfedef; }
+.is-achieved .goal-symbol { color: #926319; background: #fcf0d8; }
+.goal-copy { display: grid; gap: 7px; min-width: 0; flex: 1; }
+.goal-line { flex-wrap: wrap; gap: 3px 8px; justify-content: space-between; }
+.goal-line strong { font: 700 calc(18px + var(--panel-body-step, 0px))/1.5 var(--planner-serif); }
+.goal-line strong svg { color: var(--accent); margin-left: 7px; vertical-align: middle; }
+.goal-line > span { font-size: calc(13px + var(--panel-caption-step, 0px)); color: var(--planner-muted); }
+.goal-once .goal-line { flex-direction: column; align-items: start; }
+.goal-week, .practice-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.goal-week span { width: min(100%, 27px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: calc(12px + var(--panel-caption-step, 0px)); }
+.goal-week .current-day { outline: 1px solid var(--accent); outline-offset: 1px; }
+.goal-week .practiced, .planner-tabs [aria-pressed=true], .practice-days [aria-pressed=true], .goal-quick[aria-checked=true] { background: var(--accent); color: var(--planner-contrast); }
+.goal-copy progress { width: 100%; height: 10px; border: 0; appearance: none; }
+.goal-copy progress::-webkit-progress-bar { background: color-mix(in srgb, var(--ink) 10%, transparent); border-radius: 8px; }
+.goal-copy progress::-webkit-progress-value { background: #90a9c1; border-radius: 8px; }
+.goal-quick { flex: none; color: var(--accent); width: 29px; height: 29px; border-radius: 7px; border: 1.4px solid currentColor; padding: 0; justify-content: center; margin-right: 2px; }
+.goal-quick:hover, .practice-days button:hover, .planner-tabs button:hover { box-shadow: 0 0 0 2px var(--accent-light); }
+.plan-date { justify-content: center; gap: clamp(6px, 2cqw, 18px); padding: 13px 0; border-bottom: 1px solid var(--border); font: 700 calc(19px + var(--panel-title-step, 0px))/1.5 var(--planner-serif); }
+.date-disclosure { padding: 0; }
+.plan-date .text-button { font: 600 13px/1.5 sans-serif; }
+.timetable-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(158px, 1fr); align-items: center; gap: 12px; padding-block: 8px; min-height: 291px; }
+.time-dial { position: relative; width: 100%; max-width: 350px; margin: auto; aspect-ratio: 1; container-type: inline-size; }
+.time-dial > svg { display: block; width: 100%; font: 600 14px Georgia, serif; }
+.open-slot, .time-arc { cursor: pointer; }
+.open-slot:hover { opacity: .09; }
+.time-arc:hover { filter: brightness(.93); }
+.time-arc:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2.4; }
+.dial-handle { cursor: grab; touch-action: none; }
+.dial-handle:active { cursor: grabbing; }
+.dial-center { position: absolute; width: 39%; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; font-size: 4.7cqw; line-height: 1.32; }
+.dial-center strong { display: block; font: bold 11.5cqw/1.2 Georgia, serif; letter-spacing: -.4cqw; margin-bottom: 1cqw; }
+.dial-center > svg { color: var(--accent); height: 7cqw; }
+.dial-center span { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dial-center small { display: block; font-size: 4cqw; color: var(--planner-muted); margin-top: 1cqw; }
+.timetable-agenda { border-left: 1px solid var(--planner-line); padding-left: clamp(8px, 2cqw, 18px); max-height: 286px; overflow: auto; scrollbar-width: thin; }
+.timetable-entry { gap: 9px; width: 100%; min-height: 38px; text-align: left; padding: 7px 8px; border-radius: 7px; }
+.timetable-entry i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.timetable-entry time { min-width: 3em; }
+.timetable-entry span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timetable-entry svg, .timetable-action > div svg { color: var(--accent); }
+.timetable-entry:hover, .timetable-entry[aria-pressed=true] { background: var(--planner-tint); }
+.timetable-entry[aria-pressed=true] { font-weight: 700; }
+.timetable-entry:focus-visible { outline-offset: -2px; }
+.timetable-action { border-top: 1px solid var(--planner-line); padding-block: 12px; gap: 8px; min-height: 68px; }
+.timetable-action > div { flex: 1; min-width: 0; gap: 8px; font-weight: 600; }
+.timetable-action .slot-status { display: inline-block; }
+.timetable-action small { display: block; font-weight: 400; color: var(--planner-muted); font-size: calc(12px + var(--panel-caption-step, 0px)); }
+.timetable-action button { flex: none; }
+.timetable-week { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0; justify-content: center; }
+.timetable-week .practice-days { flex: 1 1 250px; }
+.practice-days button { font-size: 13px; min-width: 0; border-radius: 7px; padding: 6px 2px; border: 1px solid var(--planner-line); }
+.practice-days span { display: block; }
+.dialog.planner-dialog { background: var(--surface, #fdfefb); }
+.dialog.planner-dialog.with-preview { width: min(1020px, calc(100% - 32px)); }
+.planner-dialog .dialog-header { margin-bottom: 18px; }
+.planner-dialog .dialog-header h2 { font: 700 24px/1.4 var(--planner-serif); margin: 0; }
+.planner-dialog .dialog-header p { color: var(--planner-muted); font-size: 13px; margin-top: 4px; }
+.planner-dialog .eyebrow { display: none; }
+.goal-editor { display: grid; align-items: start; gap: 30px; }
+.with-preview .goal-editor { grid-template-columns: 1fr 1fr; }
+.planner-form, .planner-form label, .calendar-goal-fields, .calendar-delete-plan { display: flex; flex-direction: column; gap: 14px; font-size: 14px; min-width: 0; }
+.planner-form label { gap: 6px; font-weight: 500; }
+.planner-form input:not([type=checkbox]), .planner-form select, .calendar-goal-fields select, .timetable-week input { width: 100%; min-width: 0; max-width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--planner-line, var(--border)); border-radius: 7px; background: var(--surface, #fff); font: inherit; color: var(--ink); }
+.planner-form :is(input, select), .timetable-week input { accent-color: var(--accent); }
+.timetable-week input { width: auto; font-size: 13px; }
+.planner-tabs { display: flex; border: 1px solid var(--planner-line); border-radius: 8px; }
+.planner-tabs button { flex: 1; padding: 9px 4px; border-radius: 6px; font-size: 14px; font-weight: 600; }
+.planner-tabs button + button { border-left: 1px solid var(--planner-line); }
+.planner-pair { display: flex; flex-wrap: wrap; gap: 12px; }
+.planner-pair > * { flex: 1 1 128px; }
+.planner-form label.planner-switch, .planner-form label.planner-check, .calendar-dialog label.planner-check, .calendar-goal-fields label > span { display: flex; gap: 8px; align-items: center; flex-direction: row; cursor: pointer; color: var(--ink); }
+.planner-form label.planner-switch { padding-top: 14px; border-top: 1px solid var(--planner-line); font-size: 16px; font-weight: 700; }
+.planner-check input { accent-color: var(--accent); width: 17px; height: 17px; flex: none; margin: 0; }
+.planner-switch input { appearance: none; width: 43px; height: 24px; border-radius: 18px; background: var(--muted); margin: 0 0 0 auto; cursor: pointer; }
+.planner-switch input::after { content: ''; display: block; border-radius: 50%; width: 18px; height: 18px; margin: 3px; background: white; }
+.planner-switch input:checked { background: var(--accent); }
+.planner-switch input:checked::after { transform: translateX(19px); }
+.planner-form p:not(.inline-error), .practice-history p, .schedule-preview small { font-size: 13px; color: var(--planner-muted); }
+.planner-actions { border-top: 1px solid var(--planner-line, var(--border)); padding-top: 16px; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+.planner-actions button:last-child { margin-left: auto; }
+.planner-actions button:not(.primary-button) { color: var(--accent); font-weight: 600; }
+.schedule-preview { min-width: 0; padding: 18px; border: 1px solid var(--planner-line); border-radius: 13px; text-align: center; }
+.schedule-preview h3 { font: 700 19px var(--planner-serif); gap: 8px; text-align: left; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.schedule-preview h3 small { margin-left: auto; font: 13px sans-serif; }
+.schedule-preview .plan-date { border: 0; }
+.schedule-preview p { border-top: 1px solid var(--border); padding: 14px 0 4px; font-size: 14px; }
+.practice-summary, .calendar-delete-plan { background: var(--planner-tint, var(--accent-light)); padding: 12px; border-radius: 8px; font-size: 13px; gap: 6px; margin: 14px 0; flex-wrap: wrap; justify-content: space-between; }
+.practice-summary button { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.practice-history { margin-top: 20px; font-size: 14px; }
+.practice-history h3 { font-size: 15px; margin-bottom: 10px; }
+.practice-entry { gap: 4px; border-top: 1px solid var(--border); padding: 6px 0; }
+.practice-entry span { flex: 1; }
+@container planner (max-width: 490px) {
+  .timetable-body { grid-template-columns: minmax(0, 1fr); }
+  .timetable-agenda { border: 0; padding-left: 0; max-height: 195px; }
+  .timetable-agenda > p { text-align: center; padding-bottom: 12px; }
+  .goal-item { gap: 1px; min-height: 82px; }
+  .direct-panel[data-height-mode=auto] .planner-card { min-height: 0; }
+  .planner-empty { min-height: 238px; }
+  .goal-main { padding-block: 8px; }
+  .goal-line strong { font-size: calc(16px + var(--panel-body-step, 0px)); }
+  .goal-summary { gap: 10px; }
+  .goal-summary > span { padding-left: 0; border-left: 0; font-size: calc(14px + var(--panel-body-step, 0px)); }
+  .timetable-action { flex-wrap: wrap; }
+  .plan-date { gap: 2px; font-size: calc(16px + var(--panel-title-step, 0px)); }
+}
+@container planner (max-width: 305px) {
+  .goal-symbol { display: none; }
+  .timetable-action > div { flex-basis: 100%; }
+  .goal-week { gap: 1px; }
+}
+@media (max-width: 800px) {
+  .with-preview .goal-editor { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .planner-dialog .dialog-content { padding: 20px 16px; }
+  .schedule-preview { padding: 12px; }
+  .schedule-preview .plan-date { gap: 1px; font-size: 16px; }
+  .planner-tabs button { font-size: 13px; }
+}

@@ -14,6 +14,9 @@ import { TodosPanel } from './TodosPanel'
 import { NewsPanel } from './NewsPanel'
 import { NotesPanel } from './NotesPanel'
 import { HanjaPanel } from './HanjaPanel'
+import { GoalsPanel } from './GoalsPanel'
+import { TimetablePanel } from './TimetablePanel'
+import { usePlanner } from '../hooks/usePlanner'
 import { DDayPanel } from './DDayPanel'
 
 type Drag = {
@@ -55,6 +58,7 @@ function PanelFrame({ panel, lines, disabled, busy, moving, children, onMeasure,
 }
 
 export function DashboardPanels({ workspace, hidden, style, onManage, onAdd }: { workspace: Workspace; hidden: boolean; style: CSSProperties; onManage: () => void; onAdd: () => void }) {
+  const planner = usePlanner(workspace)
   const board = useRef<HTMLDivElement>(null)
   const latest = useRef(workspace)
   useLayoutEffect(() => { latest.current = workspace }, [workspace])
@@ -179,6 +183,8 @@ export function DashboardPanels({ workspace, hidden, style, onManage, onAdd }: {
         {panel.id === 'news' && <NewsPanel workspace={workspace} onManage={onManage} />}
         {panel.id === 'notes' && <NotesPanel workspace={workspace} autoGrow={panel.heightMode === 'auto'} />}
         {panel.id === 'hanja' && <HanjaPanel />}
+        {panel.id === 'goals' && <GoalsPanel workspace={workspace} planner={planner} />}
+        {panel.id === 'timetable' && <TimetablePanel workspace={workspace} planner={planner} />}
         {panel.id === 'dday' && <DDayPanel workspace={workspace} />}
       </PanelFrame>)}
       {ghost && !preview?.mobile && <div className="direct-panel-ghost" style={position(ghost, lines)} aria-hidden="true"><span>{WIDGET_NAMES[ghost.id]} · {ghost.width / 2}칸 너비{ghost.heightMode === 'auto' ? ' · 자동 높이' : ` · ${ghost.placement.height}칸 높이`}</span></div>}
