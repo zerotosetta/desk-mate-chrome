@@ -1,4 +1,4 @@
-# 틈 · teum
+# Woori station
 
 아트, 뉴스, 메모가 함께하는 Chrome 새 탭 확장 프로그램입니다. React + TypeScript + Vite로 만들었으며, Manifest V3의 `chrome_url_overrides.newtab`으로 기본 새 탭을 대체합니다.
 

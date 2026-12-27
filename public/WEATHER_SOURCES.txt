@@ -1,4 +1,4 @@
-Weather data and location search — 틈 / teum
+Weather data and location search — Woori station
 Updated: 2026-12-04
 
 Weather data: Open-Meteo, https://open-meteo.com/
@@ -9,7 +9,7 @@ Open-Meteo data licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Licence details: https://open-meteo.com/en/licence
 GeoNames licence: CC BY 4.0, https://www.geonames.org/about.html
 
-Teum translates WMO weather labels into Korean, rounds displayed temperatures,
+Woori station translates WMO weather labels into Korean, rounds displayed temperatures,
 rounds saved/requested coordinates to two decimal places and renders ambient
 rain, snow or fog according to the current weather code. No weather imagery
 or remote executable code is downloaded. Current conditions are based on

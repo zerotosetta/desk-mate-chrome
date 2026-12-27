@@ -32,4 +32,4 @@ Local data disclosures: locally processed email, user-generated notes, calendar 
 
 Third-party availability: RSS sources may temporarily fail; cached results remain visible with an error message and refresh control. No artificial news is included in the release.
 
-Branding: 틈 is an independent extension, not an official Google, Woori Bank or news-provider product. Fantasy and Wibee concept artwork were generated with an image-generation tool; prompts and source references are included in themes/GENERATED.json. Woori/Wibee names and character rights remain with their respective owners. Font licenses and third-party package notices are included in the ZIP.
+Branding: Woori station is an independent extension, not an official Google, Woori Bank or news-provider product. Fantasy and Wibee concept artwork were generated with an image-generation tool; prompts and source references are included in themes/GENERATED.json. Woori/Wibee names and character rights remain with their respective owners. Font licenses and third-party package notices are included in the ZIP.

@@ -44,7 +44,7 @@ export function NotesPanel({ workspace, autoGrow = false }: { workspace: Workspa
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    const title = Array.from(active.title || '틈-메모').map(character => character.charCodeAt(0) < 32 ? '_' : character).join('')
+    const title = Array.from(active.title || 'Woori station-메모').map(character => character.charCodeAt(0) < 32 ? '_' : character).join('')
     link.download = `${title.replace(/[<>:"/\\|?*]/g, '_').slice(0, 60)}.txt`
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)

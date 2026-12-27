@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "틈 — 나만의 새 탭",
-  "short_name": "틈",
+  "name": "Woori station",
+  "short_name": "Woori station",
   "version": "1.0.0",
   "description": "자연과 판타지 테마, 날씨 효과, 뉴스, 달력, 메모와 사이트 바로가기를 한곳에. 나의 취향과 하루를 담는 Chrome 새 탭입니다.",
   "minimum_chrome_version": "120",

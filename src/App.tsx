@@ -56,7 +56,7 @@ export default function App() {
     <a className="skip-link" href="#main">본문으로 건너뛰기</a>
     <div className="page-shell">
       <header className="topbar google-topbar">
-        <div className="brand" aria-label="틈, 나만의 새 탭"><img src="favicon.svg" alt="" width="31" height="31" /><span className="brand-word">teum<span>.</span></span><span className="brand-divider" /><span className="brand-caption">일상에 작은 틈</span></div>
+        <div className="brand" aria-label="Woori station, 나만의 새 탭"><img src="favicon.svg" alt="" width="31" height="31" /><span className="brand-word">Woori station</span><span className="brand-divider" /><span className="brand-caption">나만의 새 탭</span></div>
         <GoogleToolbar />
       </header>
       <div className="workspace-toolbar">
